@@ -33,7 +33,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
       Object.values(counts).some(x=>x>3)||p.cardIds.some(id=>cardType(getCard(id))!=='SUPER'&&cardType(getCard(id))!=='COUNTER')||
       (p.hyperCardIds||[]).some(id=>cardType(getCard(id))!=='HYPER');
    });
-   if(wrong)throw Error('Power Deck no cumple el reglamento oficial (20 a 35; H≤3; máximo 3 copias): '+(wrong.name||'sin nombre')+'. Las cartas faltantes no se sustituyen automáticamente.');
+   if(wrong)throw Error('Power Deck no cumple el reglamento oficial (20+2H a 30+2H; H≤3; máximo 3 copias): '+(wrong.name||'sin nombre')+'. Las cartas faltantes no se sustituyen automáticamente.');
   const rng=randomFactory(config.seed),players=config.players.map((p,i)=>({...p,id:'AUTO-'+(i+1),participantId:p.participantId||'P'+(i+1),seat:i+1,sourceDeckId:p.id,playerNumber:i+1,
    difficulty:'expert',style:Object.entries(styleKeys).sort((a,b)=>{
     const n=lst=>p.cardIds.filter(x=>lst.includes(code(x))).length;return n(b[1])-n(a[1]);
@@ -57,7 +57,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    if(['Efecto asistido','Efecto vinculado','Entendí la referencia'].includes(action)){const id=card?.id;if(id)counts[id]=(counts[id]||0)+1;}
   }
   const sharedInitial=partyMode?rng.shuffle(config.players[0].cardIds):null;
-  if(partyMode&&(!sharedInitial.length||sharedInitial.length<players.length*4||sharedInitial.some(id=>getCard(id)?.cardClass!=='PARTY'||cardType(getCard(id))==='HYPER')))throw Error('Deck general Party inválido.');
+  if(partyMode&&(sharedInitial.length!==84||sharedInitial.length<players.length*4||new Set(sharedInitial).size!==28||[...new Set(sharedInitial)].some(id=>sharedInitial.filter(x=>x===id).length!==3)||sharedInitial.some(id=>getCard(id)?.cardClass!=='PARTY'||cardType(getCard(id))==='HYPER')))throw Error('Deck general Party inválido.');
   if(partyMode){game.sharedPower=sharedInitial;game.sharedDiscard=[];game.sharedOwners=sharedInitial.map(()=>players[0].id);}
   for(const p of players){
    const list=partyMode?sharedInitial.splice(0,initialPower):rng.shuffle(p.cardIds);
@@ -308,7 +308,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     }else if(modal.type==='assisted-choice'){
      const options=fx.choiceOptions().filter(o=>!o.disabled);
      if(!options.length){fx.cancelChoice();if(modal)issue('Decisión asistida no finalizada tras cancelación segura.');break}
-     const p=my(),chosen=chooseSwapOption(p,options)||(p.difficulty==='beginner'?options[random(options.length)]:[...options].sort((a,b)=>Number(b.score||0)-Number(a.score||0))[0]);
+     const chosenState=fx.choiceState?.(),p=players.find(x=>x.id===chosenState?.pid)||my(),chosen=chooseSwapOption(p,options)||(p.difficulty==='beginner'?options[random(options.length)]:[...options].sort((a,b)=>Number(b.score||0)-Number(a.score||0))[0]);
      fx.chooseOption(chosen.value);
     }else if(modal.type==='linked-picker'){
      const opts=[...links.modalMarkup().matchAll(/data-action="linked-option" data-id="([^"]+)"/g)].map(x=>x[1]);
@@ -465,7 +465,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
   }
   function legalHyper(pid,i){
    const s=get(pid),id=s.hand[i],c=code(id);
-   if(!id||s.activeHyper.includes(i)||s.activeHyper.length>=3||(s.usedHyperThisTurn||[]).includes(id))return false;
+   if(!id||s.activeHyper.includes(i)||s.activeHyper.length>=3||(s.usedHyperThisTurn||[]).includes(id)||!fx.canPlay(id,pid))return false;
    if(links.supported.has(c))return links.eligible(pid,i);
    const copies=s.activeHyper.filter(j=>s.hand[j]===id).length;
    if(copies>=1)return false;
@@ -485,6 +485,8 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    if(c==='003')return s.hand.some((x,i)=>i!==index&&!s.activeHyper.includes(i)&&
      ['014','015','018','019','020','036'].includes(code(x)));
    if(c==='049')return mainPayoutAvailable(pid);
+   if(c==='071')return s.loanDue==null&&(s.chips>=24||s.chips<2&&s.hand.some(x=>['031','074'].includes(code(x))));
+   if(c==='072')return comboList(pid).length>0;
    return true;
   }
   function selectAction(p){
@@ -599,7 +601,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     if(denied.has(j)){log(item.playerId,'Efecto negado',getCard(item.cardId)?.name||item.cardId);continue}
     if(kind==='033'){if(j>0){denied.add(j-1);log(item.playerId,'Efecto asistido','He Dicho Que No: negó la Power Card anterior de la cadena.',getCard(item.cardId));}continue}
     if(kind==='024'){react(p.id);continue}
-    resolve.push({...item,copyOrigin:base,originAllowed:!denied.has(0),triggerPlayerId:j>0?base.playerId:null,triggerCardId:j>0?base.cardId:null});
+    resolve.push({...item,copyOrigin:base,originAllowed:!denied.has(0),hadCounter:stack.length>1,triggerPlayerId:j>0?base.playerId:null,triggerCardId:j>0?base.cardId:null});
    }
    for(const item of stack)if(code(item.cardId)!=='040'||denied.has(stack.indexOf(item)))manual.giveBack(item.cardId,item.ownerId);
    for(const x of resolve)fx.enqueue(x);
@@ -663,7 +665,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     links.onPokerOut(p.id,spent);s.chips+=pick.points;s.chargeReplacement+=spent.length;
     log(p.id,'Cobro automático',pick.name+' +'+pick.points+' fichas con '+spent.map(x=>x.rank+'/'+x.suit).join(', '));
     if(s.activeHyper.some(i=>code(s.hand[i])==='072')){s.collectorTypes??=[];if(!s.collectorTypes.includes(pick.name)){s.collectorTypes.push(pick.name);s.chips++;}}
-    if(pick.points>=3){for(const rival of players.filter(x=>x.id!==p.id)){const st=get(rival.id),i=st.hand.findIndex(cid=>code(cid)==='068');if(i>=0){const item=manual.take(rival.id,i);manual.giveBack(item.cardId,item.ownerId);drawPoker(rival.id,st,'La Última Palabra');break;}}}
+    if(pick.points>=3){for(const rival of players.filter(x=>x.id!==p.id&&(!game.eligiblePlayers||game.eligiblePlayers.includes(x.id)))){const st=get(rival.id),i=st.hand.findIndex(cid=>code(cid)==='068');if(i>=0){const item=manual.take(rival.id,i);manual.giveBack(item.cardId,item.ownerId);drawPoker(rival.id,st,'La Última Palabra');break;}}}
    }
   }
   function endPhaseDiscard(p){
@@ -794,7 +796,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
   audit();
   const ranking=[...players].sort((a,b)=>get(b.id).chips-get(a.id).chips),top=get(ranking[0].id).chips;
   const totals=eventCount,endedAt=Date.now();
-  const result={seed:config.seed,version:context.version||'1.19.8',mode:soloTraining?'AI_SOLO_TRAIN':'AUTO_SIM',battleMode:rush?'RUSH':'BLITZ',goal:target,
+  const result={seed:config.seed,version:context.version||'1.19.8',mode:soloTraining?'AI_SOLO_TRAIN':'AUTO_SIM',battleMode:partyMode?'PARTY':rush?'RUSH':'BLITZ',goal:target,
    rounds,startedAt,endedAt,durationMs:endedAt-startedAt,pokerDeckCount:config.pokerDeckCount||1,finished:game.finished,
    outcome,cancelled:!!config.cancel?.cancelled,winnerIds:finalWinners.length?finalWinners:ranking.filter(p=>get(p.id).chips===top).map(x=>x.id),
    incidents,effectCounts:counts,eventsCount:totals,

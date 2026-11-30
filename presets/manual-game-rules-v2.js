@@ -174,7 +174,7 @@ window.POKER_BLITZ_MANUAL_RULES = function createManualRules(ctx){
       if(denied.has(i))ctx.log(item.playerId,'Efecto negado',c?.name+' fue cancelada por la cadena.',c);
       else if(sim.mode==='ASSISTED'){
         ctx.log(item.playerId,'Efecto autorizado','Resolución asistida: '+(c?.name||'carta')+'.',c);
-        if(item.cardId!=='catalog_v3_024'&&item.cardId!=='catalog_v3_033')ctx.assistedResolved?.({...item,copyOrigin:chain.stack[0],originAllowed:!denied.has(0),triggerPlayerId:i>0?chain.stack[0].playerId:null,triggerCardId:i>0?chain.stack[0].cardId:null});
+        if(item.cardId!=='catalog_v3_024'&&item.cardId!=='catalog_v3_033')ctx.assistedResolved?.({...item,copyOrigin:chain.stack[0],originAllowed:!denied.has(0),hadCounter:chain.stack.length>1,triggerPlayerId:i>0?chain.stack[0].playerId:null,triggerCardId:i>0?chain.stack[0].cardId:null});
       }else ctx.log(item.playerId,'Efecto autorizado','Aplica manualmente '+(c?.name||'la carta')+' con las herramientas de prueba.',c);
       if(!(sim.mode==='ASSISTED'&&item.cardId==='catalog_v3_040'&&!denied.has(i)))giveBack(item.cardId,item.ownerId);
     }

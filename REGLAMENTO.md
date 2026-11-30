@@ -13,7 +13,7 @@ Mano inicial 4 Power Cards y 7 Poker Cards. Inicio: repón hasta 4 PWC, sin lím
 Par 1 ficha; trío 3; escalera o color 5; póker 7. No se reutilizan PKC. Los naipes cobrados vuelven al Poker Deck, sin reposición inmediata. Las fichas gastadas no cuentan para ganar. Completa la ronda cuando alguien llegue a 30; gana quien tenga más fichas entre quienes alcanzaron la meta. Hasta tres rondas adicionales entre empatados, luego empate.
 
 ## Respuestas
-CounterCards solo durante turno ajeno y ante su disparador. Una respuesta por evento, sin cadenas. La Última Palabra responde a cobros de 3+ fichas; No Es Conmigo a selección perjudicial; Cortocircuito a una activación Hyper si hay otra Hyper activa. Los encantamientos en Battle protegen PKC de otros efectos, pero permiten cobrar combinaciones. El Prestamista mantiene deuda pendiente hasta pagarla (no puede reactivarse).
+CounterCards solo durante turno ajeno y ante su disparador. Una respuesta por evento, sin cadenas. La Última Palabra responde a cobros de 3+ fichas; No Es Conmigo a selección perjudicial; Cortocircuito a una activación Hyper si hay otra Hyper activa. Los encantamientos en Battle protegen PKC de otros efectos, pero permiten cobrar combinaciones. El Prestamista mantiene la parte impagada de su deuda hasta pagarla (no puede reactivarse). Secuaz de Fichas excluye otra copia de Secuaz o Espejador Experto para impedir ciclos de copia.
 
 ## Catálogo
 El texto oficial de los 62 efectos está en app-v2.0.0.html. Las doce nuevas cartas tienen iconografía provisional, sin ilustración definitiva.

@@ -9,7 +9,7 @@ const html=fs.readFileSync(path.join(root,entry[0]),'utf8');
 const presets=fs.readFileSync(path.join(root,'presets/default-decks.js'),'utf8');
 const decks=JSON.parse(presets.match(/window\.POKER_BLITZ_DEFAULT_DECKS=(\[[\s\S]+\]);/)[1]);
 const names=['Sibaris','Midas','Vórtice','Fortuna','Astra','Némesis','Arkan','Aceron','Regulus','Maverick'];
-assert.equal(decks.length,10,'Expected ten character decks');
+assert.equal(decks.length,11,'Expected ten character decks and one additional preset');
 for(let i=0;i<10;i++)assert(decks[i].name.toLowerCase().includes(names[i].toLowerCase()),'Wrong dialogue order: '+names[i]);
 const graphic=fs.readFileSync(path.join(root,'assets/poker_character_dialogues.webp'));
 assert(graphic.length>30000,'Missing dialogue-panel artwork');

@@ -16,7 +16,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
   const ids=(s)=>new Set(s);
   const usable=ids(['004','006','007','009','010','011','012','013','014','015','016','017','018','019','020','021','022','023','026','031','032','033','034','036','037','039','040','041','045','047','052','053','054','055','056','057','061','063','065','066','067','068','069','070','073','074','075','076']);
   const hypers=ids(['001','003','025','029','030','035','042','043','044','046','049','062','071','072']);
-  let queue=[],pending=null,pendingShield=null,deferred=[],rollingEffect=null;
+  let queue=[],pending=null,pendingShield=null,deferred=[],rollingEffect=null,currentItem=null;
   function supported(id){const match=String(id||'').match(/catalog_v3_(\d{3})/);const code=match?.[1];return !!code&&(usable.has(code)||hypers.has(code));}
   function copyCandidates(pid){const s=pile(pid);if(!s)return [];return (s.assistedPlayedSupers||[]).filter(x=>x.turn===s.turnsTaken&&x.round===sim().round&&x.cardId!=='catalog_v3_017'&&supported(x.cardId)&&canPlay(x.cardId,pid)).map(x=>x.cardId);}
   function canPlay(id,pid){if(!supported(id))return false;const s=pile(pid);if(!s)return false;const num=String(id).slice(-3),freePoker=s.pokerHand.filter(c=>!links()?.protectedCard(pid,c)).length;const freePower=s.hand.filter(x=>x===id).length?Math.max(0,s.hand.length-s.activeHyper.length-1):s.hand.length-s.activeHyper.length;
@@ -45,7 +45,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     if(num==='023'&&!active(pid,'062')&&freePoker<3)return false;
      if(num==='023'&&!s.pokerHand.some(c=>!links()?.protectedCard(pid,c)))return false;
     if(num==='026'&&(!opponents(pid).length||!s.pokerHand.some(c=>!links()?.protectedCard(pid,c))))return false;
-    if(num==='055'&&!opponents(pid).some(p=>pile(p.id).chips>=5&&pile(p.id).hand.some((cid,i)=>!pile(p.id).activeHyper.includes(i)&&ctx.type(card(cid))==='SUPER'&&cid!=='catalog_v3_055'&&canPlay(cid,pid))))return false;
+    if(num==='055'&&!opponents(pid).some(p=>pile(p.id).chips>=5&&pile(p.id).hand.some((cid,i)=>!pile(p.id).activeHyper.includes(i)&&ctx.type(card(cid))==='SUPER'&&!['catalog_v3_055','catalog_v3_017'].includes(cid)&&canPlay(cid,pid))))return false;
     if(num==='056'&&!opponents(pid).some(p=>pile(p.id).pokerHand.filter(c=>!links()?.protectedCard(p.id,c)).length>=3))return false;
     if(num==='047'&&!active(pid,'046')&&freePoker<4)return false;
     if(num==='047'&&!opponents(pid).some(p=>pile(p.id).pokerHand.filter(c=>!links()?.protectedCard(p.id,c)).length>=2))return false;
@@ -76,7 +76,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     const options=title==='El gran tifón'?sim().decks.filter(p=>!sim().eligiblePlayers||sim().eligiblePlayers.includes(p.id)):opponents(pid);
     const players=eligible?options.filter(p=>eligible(p.id,pile(p.id))):options;
     if(!players.length){log(pid,'','Este efecto necesita otro jugador. No hay objetivo válido.');return true}
-    pending={kind:'target',players,title,callback,sourcePid:pid};
+    pending={kind:'target',players,title,callback,sourcePid:pid,hadCounter:!!currentItem?.hadCounter||!!sim().chain?.stack?.[1]};
     ctx.setModal({type:'assisted-target'});ctx.render();return false;
   }
   function openChoice(p){pending=p;ctx.setModal({type:'assisted-choice'});ctx.render();return false;}
@@ -134,6 +134,9 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
   function choiceMarkup(){
     const p=pending,options=choiceOptions(),who=sim().decks.find(x=>x.id===p.enemy);
     const title=({
+      deal:p.phase==='offer'?'Negocios Turbios · selecciona tu oferta':'Negocios Turbios · J'+(who?.playerNumber||'?')+' decide si acepta '+(card(pile(p.pid).hand[p.offer])?.name||''),
+      cut:'Cortocircuito · elige HyperCard activa',
+      'pay-poker':'Selecciona las Poker Cards del efecto',
       spy:'Espía vs Espía: '+(p.phase==='attack'?'elige carta rival':'el rival elige una carta tuya'),
       peek:'Ojo del Más Allá: '+(p.phase==='take'?'elige carta para robar':'elige la siguiente carta que irá arriba del mazo'),
       color:'Mi Color Favorito: declara un símbolo',
@@ -281,15 +284,15 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
   }
   function choose(id){
     if(!pending||pending.kind!=='target'||!pending.players.some(p=>p.id===id))return;
-    const origin=pending.sourcePid,st=pile(id),negative=!['Negocios Turbios','Compartir es ganar','La Ley del Equilibrio'].includes(pending.title),shieldIndex=st.hand.findIndex((cid,i)=>(cid==='catalog_v3_004'||negative&&cid==='catalog_v3_067')&&!st.activeHyper.includes(i));
-    if(!sim().autoMode&&!pending.shieldOffered&&id!==origin&&shieldIndex>=0){
+    const origin=pending.sourcePid,st=pile(id),negative=!['Negocios Turbios','Compartir es ganar'].includes(pending.title),shieldIndex=st.hand.findIndex((cid,i)=>(cid==='catalog_v3_004'||negative&&cid==='catalog_v3_067')&&!st.activeHyper.includes(i));
+    if(!sim().autoMode&&!pending.shieldOffered&&id!==origin&&shieldIndex>=0&&!pending.hadCounter){
       pending.shieldOffered=true;
       pendingShield={id,sourcePid:origin};
-      sim().pendingShield={defenderId:id,sourcePid:origin};
+      sim().pendingShield={defenderId:id,sourcePid:origin,allowedIds:negative?['004','067']:['004']};
       ctx.setModal(null);ctx.render();return;
     }
-    const f=pending.callback,sourcePid=pending.sourcePid;pending=null;ctx.setModal(null);
-    if(sim().autoMode&&negative){const i=st.hand.findIndex((cid,j)=>cid==='catalog_v3_067'&&!st.activeHyper.includes(j));if(i>=0){const it=ctx.manual().take(id,i);ctx.manual().giveBack(it.cardId,it.ownerId);log(id,'067','Evitó efecto dirigido.');drain();return;}}
+    const f=pending.callback,sourcePid=pending.sourcePid,hadCounter=pending.hadCounter,wasSpy=pending.title.toLowerCase()==='espía vs espía';pending=null;ctx.setModal(null);
+    if(sim().autoMode&&negative&&sourcePid!==id&&!hadCounter){const i=st.hand.findIndex((cid,j)=>cid==='catalog_v3_067'&&!st.activeHyper.includes(j));if(i>=0){const it=ctx.manual().take(id,i);ctx.manual().giveBack(it.cardId,it.ownerId);log(id,'067','Evitó efecto dirigido.');if(active(sourcePid,'025')&&!pile(sourcePid).shieldCardsTriggered){pile(sourcePid).shieldCardsTriggered=true;draw(sourcePid,1);}if(wasSpy){openChoice({kind:'spy',pid:id,enemy:sourcePid,owner:sourcePid,phase:'retaliation'});return;}drain();return;}}
     // Escudo de Cartas triggers when a CounterCard is played, not on target selection.
     if(active(id,'050')){
       const st=pile(id);st.assistedDefenses??={};const stamp=String(sim().round);
@@ -297,7 +300,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     }
     // Reglamento oficial: Escudo Resplandeciente se juega SOLO cuando el defensor
     // ha sido seleccionado para un efecto. En simulación, el objetivo ya se conoce.
-    if(sim().autoMode&&sourcePid&&sourcePid!==id&&sim().chain?.stack?.[0]){
+    if(sim().autoMode&&sourcePid&&sourcePid!==id&&!hadCounter&&sim().chain?.stack?.[0]){
       const st=pile(id),i=st.hand.findIndex((cid,j)=>cid==='catalog_v3_004'&&!st.activeHyper.includes(j));
       if(i>=0&&canPlay('catalog_v3_004',id)){
         const shield=ctx.manual().take(id,i);
@@ -348,7 +351,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
         if(played){
           ctx.manual().giveBack(played.cardId,played.ownerId);
           markUsed(played.cardId,choice.id);
-          if(played.cardId==='catalog_v3_067'){pending=null;log(choice.id,'067','Evitó efecto dirigido.');ctx.setModal(null);drain();return;}
+          if(played.cardId==='catalog_v3_067'){const spy=pending.title.toLowerCase()==='espía vs espía';pending=null;log(choice.id,'067','Evitó efecto dirigido.');ctx.setModal(null);if(active(choice.sourcePid,'025')&&!pile(choice.sourcePid).shieldCardsTriggered){pile(choice.sourcePid).shieldCardsTriggered=true;draw(choice.sourcePid,1);}if(spy){openChoice({kind:'spy',pid:choice.id,enemy:choice.sourcePid,owner:choice.sourcePid,phase:'retaliation'});return;}drain();return;}
           log(choice.id,'004','Escudo Resplandeciente: defensa activada al ser seleccionado.');
           sim().redirectNextTarget={defender:choice.id,attacker:choice.sourcePid};
           if(active(choice.sourcePid,'025')&&!pile(choice.sourcePid).shieldCardsTriggered){
@@ -368,7 +371,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     if(pending)return;
     while(queue.length||deferred.length){
       if(!queue.length&&deferred.length)queue.push(...deferred.splice(0));
-      const item=queue.shift(),result=apply(item);
+      const item=queue.shift();currentItem=item;const result=apply(item);
       if(result===false)return;
       links()?.cleanup();
     }
@@ -456,7 +459,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
       case '010':return doTarget('Operación táctica',enemy=>{const n=swapPoker(pid,enemy,Math.min(3,s.pokerHand.length,pile(enemy).pokerHand.length));log(pid,id,'Intercambió '+n+' Poker Cards al azar con el jugador seleccionado.');},enemy=>pile(enemy).pokerHand.length>0);
       case '012':return doTarget('Espía vs Espía',enemy=>openChoice({kind:'spy',pid,enemy,owner:pid,phase:'attack'}));
       case '013':return doTarget('Intercambio forzado',enemy=>openForcedSwap(pid,enemy),enemy=>pile(enemy).pokerHand.some(c=>!links()?.protectedCard(enemy,c)));
-      case '055':return doTarget('Secuaz de fichas',enemy=>{const v=pile(enemy),eligible=v.hand.map((cid,i)=>({cid,i})).filter(x=>!v.activeHyper.includes(x.i)&&ctx.type(card(x.cid))==='SUPER'&&x.cid!=='catalog_v3_055'&&canPlay(x.cid,pid));if(!eligible.length)return;const x=eligible[random(eligible.length)],taken=ctx.manual().take(enemy,x.i);ctx.manual().giveBack(taken.cardId,taken.ownerId);queue.unshift({...taken,playerId:pid,copied:true});log(pid,id,'Activó '+card(taken.cardId).name+' como propia.');},enemy=>pile(enemy).chips>=5&&pile(enemy).hand.some((cid,i)=>!pile(enemy).activeHyper.includes(i)&&ctx.type(card(cid))==='SUPER'&&cid!=='catalog_v3_055'&&canPlay(cid,pid)));
+      case '055':return doTarget('Secuaz de fichas',enemy=>{const v=pile(enemy),eligible=v.hand.map((cid,i)=>({cid,i})).filter(x=>!v.activeHyper.includes(x.i)&&ctx.type(card(x.cid))==='SUPER'&&!['catalog_v3_055','catalog_v3_017'].includes(x.cid)&&canPlay(x.cid,pid));if(!eligible.length)return;const x=eligible[random(eligible.length)],taken=ctx.manual().take(enemy,x.i);ctx.manual().giveBack(taken.cardId,taken.ownerId);queue.unshift({...taken,playerId:pid,copied:true});log(pid,id,'Activó '+card(taken.cardId).name+' como propia.');},enemy=>pile(enemy).chips>=5&&pile(enemy).hand.some((cid,i)=>!pile(enemy).activeHyper.includes(i)&&ctx.type(card(cid))==='SUPER'&&!['catalog_v3_055','catalog_v3_017'].includes(cid)&&canPlay(cid,pid)));
       case '056':return doTarget('Falso limitador',enemy=>{const st=pile(enemy),discarded=popPoker(enemy,3,pid).length;if(discarded===3)st.nextDrawBonus=(st.nextDrawBonus||0)+1;log(pid,id,'Rival descartó '+discarded+'/3 Poker Cards y '+(discarded===3?'recibirá 1 Power Card adicional en su próxima Draw Phase.':'no completó el descarte requerido.'));},enemy=>pile(enemy).pokerHand.filter(c=>!links()?.protectedCard(enemy,c)).length>=3);
       case '047':{const paid=active(pid,'046')?0:popPoker(pid,4).length;const received=draw(pid,5);log(pid,id,'Coste pagado: '+paid+' Poker Cards (0 si tenía Maldición activa); robó '+received+'.');return doTarget('El hueso',enemy=>{let hasAce=false;const count=swapPoker(pid,enemy,2,own=>{if(own.rank==='A')hasAce=true;});const discarded=hasAce?popPoker(enemy,2,pid).length:0;log(pid,id,'Intercambió '+count+' Poker Cards; '+(hasAce?'entregó un As y obligó a descartar '+discarded+' Poker Cards.':'sin As entregado.'));},enemy=>pile(enemy).pokerHand.filter(c=>!links()?.protectedCard(enemy,c)).length>=2)}
       case '051':return doTarget('El gran tifón',enemy=>{const st=pile(enemy);if(!st.activeHyper.length){log(pid,id,'El rival no tiene HyperCards activas.');return}const i=st.activeHyper.at(-1),item=ctx.manual().take(enemy,i);ctx.manual().giveBack(item.cardId,item.ownerId);recalc(enemy);log(pid,id,'Devolvió una HyperCard rival a su propietario.')},enemy=>pile(enemy).activeHyper.length>0);
@@ -484,6 +487,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
   function activate(index){
     const simState=sim(),player=simState.decks[simState.activeIndex],pid=player.id,s=pile(pid),id=s.hand[index],key=String(id||'').replace('catalog_v3_','');
     if(links()?.supported.has(key)&&key!=='040'){links().open(index);return;}
+    if(key==='071'&&s.loanDue!=null){ctx.toast('Debes pagar la deuda pendiente antes de activar El Prestamista.');return;}
     if(!hypers.has(key)){ctx.toast('Este efecto Hyper todavía no dispone de resolución asistida; no se consumió la carta.');return}
     if(s.currentPhase!=='MAIN'||s.activeHyper.length>=3||s.activeHyper.includes(index)||(s.usedHyperThisTurn||[]).includes(id))return;
     const allowedCopies={};const copies=s.activeHyper.filter(i=>s.hand[i]===id).length;
@@ -500,7 +504,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     if(!(s.usedHyperThisTurn??=[]).includes(id))s.usedHyperThisTurn.push(id);
     log(pid,id,'HyperCard activada realmente. Coste: '+removed.length+' Power Cards y '+discarded.length+' Poker Cards. Se actualizan efectos persistentes.');
     if(key==='003')s.destinyDieUsed=false;
-    if(key==='071'){if(s.loanDue!=null)return;s.loanDue=s.turnsTaken+1;addChips(pid,2);}
+    if(key==='071'){s.loanDue=s.turnsTaken+1;s.loanBalance=3;addChips(pid,2);}
     if(key==='072')s.collectorTypes=[];
     if(['046','062'].includes(key)){
       simState.assistedPending??=[];
@@ -522,7 +526,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     }
     links()?.phase(phase,pid);
     if(phase!=='END')return;
-    const debtor=pile(pid);if(debtor.loanDue!=null&&debtor.turnsTaken>=debtor.loanDue){const paid=Math.min(3,debtor.chips);addChips(pid,-paid,false);if(paid===3)delete debtor.loanDue;else debtor.loanDue=debtor.turnsTaken+1;log(pid,'071','Pagó '+paid+' fichas de deuda; si no completó el pago, se mantiene deuda pendiente.');}
+    const debtor=pile(pid);if(debtor.loanDue!=null&&debtor.turnsTaken>=debtor.loanDue){const paid=Math.min(debtor.loanBalance??3,debtor.chips);addChips(pid,-paid,false);debtor.loanBalance=(debtor.loanBalance??3)-paid;if(!debtor.loanBalance)delete debtor.loanDue;else debtor.loanDue=debtor.turnsTaken+1;log(pid,'071','Pagó '+paid+' fichas de deuda; si no completó el pago, se mantiene deuda pendiente.');}
     const bonuses=all.filter(e=>e.type==='HYPER_END_CHIP'&&e.actor===pid&&e.turn===pile(pid).turnsTaken);
     for(const e of bonuses){
       const gained=addChips(pid,e.n||1,false);

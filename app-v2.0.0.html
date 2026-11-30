@@ -833,7 +833,7 @@ window.STARTER_CARDS = [
   const RULES_SECTIONS = [
     {title:'0. Modalidades V2',html:'<p>Blitz Party: mazo general de 84 PWC (28 tipos × 3), sin HyperCards ni encantamientos. Blitz Battle: decks individuales, catálogo completo de 62 cartas, Hyper Zone. Las dos modalidades tienen meta de 30 fichas. El color indica clase; el icono indica tipo.</p>'},
     {title:"1. Objetivo",html:`<p>Alcanza la meta de fichas y termina la ronda con más fichas que tus rivales.</p>`},
-    {title:"2. Preparación",html:`<p>Construye un Power Deck de 20 + 2H a 30 + 2H SuperCards o CounterCards (H = HyperCards, hasta tres) (máximo tres copias de cada carta). Elige hasta tres HyperCards diferentes, con una copia de cada una; no afectan al tamaño del Power Deck. Mano inicial: cuatro Power Cards y siete Poker Cards.</p>`},
+    {title:"2. Preparación",html:`<p>En Party, baraja las 84 PWC en un único mazo y usa la pila de descarte común. En Battle, construye un Power Deck de 20 + 2H a 30 + 2H SuperCards o CounterCards (H = HyperCards, hasta tres) (máximo tres copias de cada carta). Elige hasta tres HyperCards diferentes, con una copia de cada una; no afectan al tamaño del Power Deck. Mano inicial: cuatro Power Cards y siete Poker Cards.</p>`},
     {title:"3. Turno único",html:`<p>Al comienzo, roba Power Cards hasta cuatro, además de las adicionales por efectos. Durante el turno, juega o descarta Power Cards, activa HyperCards y cobra combinaciones libremente, sin reposición inmediata. Al terminar, repón Poker Cards hasta siete en total, incluidas las encantadas, y aplica efectos de fin de turno.</p>`},
     {title:"4. Cobros",html:`<p>Par: 1 ficha. Trío: 3. Escalera de cinco: 5. Color de cinco: 5. Póker de cuatro: 7. Cada combinación se cobra separadamente; ninguna Poker Card puede cobrarse dos veces.</p>`},
     {title:"5. Power Cards",html:`<p>Las SuperCards se juegan durante tu turno. Las CounterCards responden al rival, sin cadenas de CounterCards. Puedes activar varias HyperCards diferentes por turno, pero cada HyperCard una sola vez. Se desactivan al cerrar el turno y regresan a Hyper Zone; los efectos programados permanecen pendientes.</p>`},
@@ -883,7 +883,7 @@ window.STARTER_CARDS = [
   const defaultState = () => ({
     cards: starterCards, decks: defaultDecks(), handSize:4, defaultPresetVersion:3, testBackground:'verde',
     printSettings:{rows:3,columns:3,gapMm:4,marginMm:10,pageSize:'A4'},
-    randomizationSettings:{mode:'MIXED'}, testHistory:[], starterCatalogVersion:11, characterIllustrationVersion:2
+    randomizationSettings:{mode:'MIXED'}, testHistory:[], starterCatalogVersion:12, characterIllustrationVersion:2
   });
   let presetRepairNeedsSave=false;
   let state = loadState();
@@ -981,7 +981,7 @@ window.STARTER_CARDS = [
         printSettings:{...base.printSettings,...saved.printSettings},
         randomizationSettings:{...base.randomizationSettings,...saved.randomizationSettings},
         testHistory:Array.isArray(saved.testHistory)?saved.testHistory:[],
-        starterCatalogVersion:11,
+        starterCatalogVersion:12,
         characterIllustrationVersion:CHARACTER_ART_VERSION
       };
     }catch(e){console.error(e);return defaultState();}
@@ -1072,10 +1072,10 @@ window.STARTER_CARDS = [
     const media=officialCardIds.has(card.id)&&Number(card.id.slice(-3))<=64
       ?`<img class="pb-original-card-art" src="assets/cards/${card.id}.webp" alt="Ilustración original de ${esc(card.name)}">`
       :builtIn?atlasArtHTML(card,ox,oy,zoom,tint):(img?`<img src="${esc(img)}" alt="" style="--ox:${ox};--oy:${oy};--zoom:${zoom};--filter:${tint}">`:'');
-    return `<div class="card-preview ${descClass} ${extra}" style="--accent:${esc(card.accentColor||'#18E0E5')};background:${esc(card.cardBackgroundColor||'#F1F1F1')}"><div class="card-title"><span title="${cardTypeLabel(card)}" aria-label="${cardTypeLabel(card)}" style="margin-right:5px">${cardType(card)==='HYPER'?'◆':cardType(card)==='COUNTER'?'⬟':'ϟ'}</span>${esc(card.name)}</div><div class="card-media"><div class="card-media-inner" style="--inset:${inset}">${media||`<div style="display:grid;place-items:center;height:100%;font-size:clamp(24px,8vw,72px);color:${esc(card.accentColor)}">${cardType(card)==='HYPER'?'◆':cardType(card)==='COUNTER'?'⬟':'ϟ'}</div>`}</div></div><div class="card-divider"></div><div class="card-desc">${esc(card.description)}</div></div>`;
+    return `<div class="card-preview ${descClass} ${extra}" style="--accent:${esc(card.accentColor||'#18E0E5')};background:${esc(card.cardBackgroundColor||'#F1F1F1')}"><div class="card-title"><span title="${cardTypeLabel(card)}" aria-label="${cardTypeLabel(card)}" style="margin-right:5px">${powerTypeIcon(card)}</span>${esc(card.name)}</div><div class="card-media"><div class="card-media-inner" style="--inset:${inset}">${media||`<div style="display:grid;place-items:center;height:100%;font-size:clamp(24px,8vw,72px);color:${esc(card.accentColor)}">${powerTypeIcon(card)}</div>`}</div></div><div class="card-divider"></div><div class="card-desc">${esc(card.description)}</div></div>`;
   }
   function hueFromHex(hex){if(!/^#[0-9a-f]{6}$/i.test(hex||''))return 0;const r=parseInt(hex.slice(1,3),16)/255,g=parseInt(hex.slice(3,5),16)/255,b=parseInt(hex.slice(5,7),16)/255,max=Math.max(r,g,b),min=Math.min(r,g,b),d=max-min;if(!d)return 0;let h=max===r?((g-b)/d)%6:max===g?(b-r)/d+2:(r-g)/d+4;return Math.round(h*60<0?h*60+360:h*60)-50;}
-  function getCard(id){return state.cards.find(c=>c.id===id)} function getDeck(id){return state.decks.find(d=>d.id===id)}
+  function getCard(id){return state.cards.find(c=>c.id===id)||starterCards.find(c=>c.id===id)} function getDeck(id){return state.decks.find(d=>d.id===id)}
   function trainedPolicy(deck){
     const trainer=window.POKER_BLITZ_TRAINING;
     if(!trainer||!deck?.aiTraining||deck.aiTraining.fingerprint!==trainer.fingerprint(deck))return null;
@@ -1088,9 +1088,10 @@ window.STARTER_CARDS = [
     }))},onProgress)};
   }
   function cardType(card){if(card?.type)return card.type;const c=String(card?.accentColor||'').toUpperCase();if(['#FFC31A','#FFE052','#FFCC00','#F9B900'].includes(c))return 'HYPER';if(['#FF0A68','#F56B94','#E6005C','#FF006E'].includes(c))return 'COUNTER';return 'SUPER'}
+  function powerTypeIcon(card){const t=cardType(card),p=t==='HYPER'?'<path d="M12 2 22 12 12 22 2 12Z"/><path d="M12 7v10M7 12h10"/>':t==='COUNTER'?'<path d="M12 2 21 6v6c0 5-4 8-9 10-5-2-9-5-9-10V6Z"/><path d="m8 12 3 3 5-6"/>':'<path d="m13 2-9 12h7l-1 8 10-13h-8z"/>';return '<svg viewBox="0 0 24 24" width="1em" height="1em" style="vertical-align:-.12em" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">'+p+'</svg>';}
   function cardTypeLabel(card){return cardType(card)==='HYPER'?'HyperCard':cardType(card)==='COUNTER'?'CounterCard':'SuperCard'}
-  function typeMatches(card,filter){return !filter||filter==='ALL'||cardType(card)===filter}
-  function typeFilterOptions(selected){return [['ALL','Todas'],['SUPER','SuperCards'],['COUNTER','CounterCards'],['HYPER','HyperCards']].map(([v,l])=>`<option value="${v}" ${selected===v?'selected':''}>${l}</option>`).join('')}
+  function typeMatches(card,filter){return !filter||filter==='ALL'||cardType(card)===filter||card.cardClass===filter}
+  function typeFilterOptions(selected){return [['ALL','Todas'],['SUPER','SuperCards'],['COUNTER','CounterCards'],['HYPER','HyperCards'],['PARTY','Clase Party'],['BATTLE','Clase Battle']].map(([v,l])=>`<option value="${v}" ${selected===v?'selected':''}>${l}</option>`).join('')}
   function dieTransform(value){return ({1:'rotateX(0deg) rotateY(0deg)',2:'rotateY(-90deg)',3:'rotateX(90deg)',4:'rotateX(-90deg)',5:'rotateY(90deg)',6:'rotateY(180deg)'})[value]||'rotateX(0deg) rotateY(0deg)'}
   function deckCharacterPhoto(deck,cls='character-photo'){
     if(!deck?.characterImage)return '';
@@ -1551,6 +1552,7 @@ ${characterDialogueHTML(d,'','deck-row-dialogue')}</div><button class="icon-btn"
     testSetup.pokerDeckCount=[1,2].includes(Number(testSetup.pokerDeckCount))?Number(testSetup.pokerDeckCount):1;
     if(testSetup.playerCount>7&&testMode!=='MANUAL_SIMPLE')testSetup.pokerDeckCount=2;
     testSetup.handView=['POWER','POKER','HYPER'].includes(testSetup.handView)?testSetup.handView:'POWER';
+    if(gameClass==='PARTY')testSetup.playerCount=Math.max(2,testSetup.playerCount);
     if(preferredDeckId&&valid.some(d=>d.id===preferredDeckId))testSetup.deckIds[0]=preferredDeckId;
     for(let i=0;i<testSetup.playerCount;i++)if(!valid.some(d=>d.id===testSetup.deckIds[i]))testSetup.deckIds[i]=valid[i%valid.length]?.id||null;
   }
@@ -1569,7 +1571,7 @@ ${characterDialogueHTML(d,'','deck-row-dialogue')}</div><button class="icon-btn"
 function syncAutoSetup(){
     const decks=availableTestDecks();
     if(autoSetup.battleMode==='PARTY')autoSetup.simulationMode='BALANCE';
-    autoSetup.playerCount=Math.min(10,Math.max(autoSetup.simulationMode==='BALANCE'?1:2,Number(autoSetup.playerCount)||2));
+    autoSetup.playerCount=Math.min(10,Math.max(autoSetup.battleMode==='PARTY'?2:autoSetup.simulationMode==='BALANCE'?1:2,Number(autoSetup.playerCount)||2));
     if(!SIMULATION_OPTIONS.some(o=>o[0]===autoSetup.simulationMode))autoSetup.simulationMode='BALANCE';
     if(![1,2].includes(Number(autoSetup.pokerDeckCount)))autoSetup.pokerDeckCount=1;
     if(!['PARTY','BLITZ','RUSH'].includes(autoSetup.battleMode))autoSetup.battleMode='BLITZ';
@@ -1669,8 +1671,8 @@ function syncAutoSetup(){
     if(!s||!s.hand.includes(cardId))return false;
     if(sim.chain?.chargeEvent)return id==='068';
     if(sim.chain?.stack?.length===1)return cardType(getCard(sim.chain.stack[0].cardId))==='SUPER'&&['033','034','006','010'].includes(id);
-    if(sim.pendingHyper)return ['052','006','075'].includes(id);
-    if(sim.pendingShield)return sim.pendingShield.defenderId===playerId&&['004','067'].includes(id);
+    if(sim.pendingHyper)return ['052','006'].includes(id)||id==='075'&&sim.states[sim.pendingHyper.actorId].activeHyper.length>0;
+    if(sim.pendingShield)return sim.pendingShield.defenderId===playerId&&(sim.pendingShield.allowedIds||['004','067']).includes(id);
     return false;
   }
   function counterUsable(pid,id){
@@ -1740,7 +1742,7 @@ function syncAutoSetup(){
    <div class="blitz-upper">
     <section class="blitz-zone"><h3>Power Hand</h3><div class="blitz-hand-track">
       <div class="blitz-slot-row" data-blitz-scroll="power" data-scroll-owner="${d.id}" role="region" aria-label="Power Hand: desliza para ver las cartas" tabindex="0">${powerTiles}${powerEmpty}</div>
-      <div class="blitz-icon-tools"><button data-action="draw-random" title="Robar Power Card" ${!s.drawPile.length?'disabled':''}>＋</button><button data-action="draw-view" title="Buscar en Power Deck" ${!s.drawPile.length?'disabled':''}>⌕</button></div>
+      <div class="blitz-icon-tools"><button data-action="draw-random" title="Robar Power Card" ${!s.drawPile.length?'disabled':''}>＋</button><button ${sim.gameClass==='PARTY'?'hidden':''} data-action="draw-view" title="Buscar en Power Deck" ${!s.drawPile.length?'disabled':''}>⌕</button></div>
     </div></section>
     <section class="blitz-zone" ${sim.gameClass==='PARTY'?'hidden':''}><h3>Hyper Zone</h3><div class="blitz-slot-row" data-blitz-scroll="hyper" data-scroll-owner="${d.id}" role="region" aria-label="Hyper Zone: desliza para ver las cartas" tabindex="0">${hyperAct}${hyperReserve}${hyperEmpty}${charmTiles}</div></section>
    </div>
@@ -1902,6 +1904,7 @@ function syncAutoSetup(){
   }
 
   function renderModal(){
+    if(modal?.type==='hyper-cut'){const st=sim.states[modal.pending.actorId];return `<div class="modal-backdrop"><div class="modal"><h2>Cortocircuito: elige una HyperCard activa</h2><div class="modal-content">${st.activeHyper.map(i=>`<button class="btn primary" data-action="cut-hyper" data-index="${i}">${esc(getCard(st.hand[i]).name)}</button>`).join('')}</div></div></div>`;}
     if(modal?.type==='linked-picker')return assistedLinks.modalMarkup();
     if(['assisted-target','assisted-choice'].includes(modal?.type))return assistedEffects.modalMarkup();
     if(modal?.type==='reference-reaction')return manualRules.modalMarkup();
@@ -2141,7 +2144,7 @@ function syncAutoSetup(){
   function cardSetPdfText(items){if(!items?.length)return '—';return items.map(x=>`${x.count||1}× ${x.name||'Carta'}`).join(', ')}
   function buildTestRecord(reason='Prueba finalizada'){
     if(!sim)return null;const endedAt=Date.now(),valid=sim.decks||[];
-    return {id:(crypto?.randomUUID?.()||('test_'+endedAt+'_'+Math.random().toString(36).slice(2))),appVersion:APP_VERSION,startedAt:sim.startedAt||endedAt,endedAt,durationMs:endedAt-(sim.startedAt||endedAt),exitReason:reason,initialHandSize:state.handSize,mode:sim.mode||'MANUAL_FULL',rounds:Number(sim.round||1),gameFinished:!!sim.finished,seed:sim.seed,randomizationMode:state.randomizationSettings.mode,pokerDeckCount:Number(sim.pokerDeckCount||1),pokerDeckRemainingCount:(sim.pokerDrawPile||[]).length,decks:valid.map(d=>{const s=sim.states[d.id]||{},activeIndexSet=new Set(s.activeHyper||[]),activeIds=(s.activeHyper||[]).map(i=>s.hand?.[i]).filter(Boolean),powerHandIds=(s.hand||[]).filter((_,i)=>!activeIndexSet.has(i));return {deckId:d.id,sourceDeckId:d.sourceDeckId,playerNumber:d.playerNumber,name:'Jugador '+d.playerNumber+' · '+d.name,description:d.description||'',initialCards:Number(s.initialCards||d.cardIds.length),initialDeck:snapshotCardSet(d.cardIds),remainingCount:s.drawPile?.length||0,remainingDeck:snapshotCardSet(s.drawPile||[]),finalHandCount:s.hand?.length||0,finalHand:snapshotCardSet(s.hand||[]),finalPowerHandCount:powerHandIds.length,finalPowerHand:snapshotCardSet(powerHandIds),finalPokerHandCount:(s.pokerHand||[]).length,finalPokerHand:snapshotPokerSet(s.pokerHand||[]),pokerLimit:Number(s.pokerLimit??7),activeHyperCount:activeIds.length,activeHyper:snapshotCardSet(activeIds),chips:Number(s.chips||0),dieBase:s.dieBase??null,dieModifier:Number(s.dieModifier||0),dieFinal:s.dieBase?Number(s.dieBase)+Number(s.dieModifier||0):null,powerHandLimit:null,powerHandCount:powerHandCount(s),hyperLimit:3,mainPhasesEnded:Number(s.mainPhasesEnded||0),finalPhase:s.currentPhase||'MAIN',events:structuredClone(sim.histories?.[d.id]||[])}})}
+    return {id:(crypto?.randomUUID?.()||('test_'+endedAt+'_'+Math.random().toString(36).slice(2))),appVersion:APP_VERSION,startedAt:sim.startedAt||endedAt,endedAt,durationMs:endedAt-(sim.startedAt||endedAt),exitReason:reason,initialHandSize:state.handSize,mode:sim.mode||'MANUAL_FULL',gameClass:sim.gameClass||'BATTLE',rounds:Number(sim.round||1),gameFinished:!!sim.finished,seed:sim.seed,randomizationMode:state.randomizationSettings.mode,pokerDeckCount:Number(sim.pokerDeckCount||1),pokerDeckRemainingCount:(sim.pokerDrawPile||[]).length,decks:valid.map(d=>{const s=sim.states[d.id]||{},activeIndexSet=new Set(s.activeHyper||[]),activeIds=(s.activeHyper||[]).map(i=>s.hand?.[i]).filter(Boolean),powerHandIds=(s.hand||[]).filter((_,i)=>!activeIndexSet.has(i));return {deckId:d.id,sourceDeckId:d.sourceDeckId,playerNumber:d.playerNumber,name:'Jugador '+d.playerNumber+' · '+d.name,description:d.description||'',initialCards:Number(s.initialCards||d.cardIds.length),initialDeck:snapshotCardSet(d.cardIds),remainingCount:s.drawPile?.length||0,remainingDeck:snapshotCardSet(s.drawPile||[]),finalHandCount:s.hand?.length||0,finalHand:snapshotCardSet(s.hand||[]),finalPowerHandCount:powerHandIds.length,finalPowerHand:snapshotCardSet(powerHandIds),finalPokerHandCount:(s.pokerHand||[]).length,finalPokerHand:snapshotPokerSet(s.pokerHand||[]),pokerLimit:Number(s.pokerLimit??7),activeHyperCount:activeIds.length,activeHyper:snapshotCardSet(activeIds),chips:Number(s.chips||0),dieBase:s.dieBase??null,dieModifier:Number(s.dieModifier||0),dieFinal:s.dieBase?Number(s.dieBase)+Number(s.dieModifier||0):null,powerHandLimit:null,powerHandCount:powerHandCount(s),hyperLimit:3,mainPhasesEnded:Number(s.mainPhasesEnded||0),finalPhase:s.currentPhase||'MAIN',events:structuredClone(sim.histories?.[d.id]||[])}})}
   }
   function archiveCurrentTest(reason){
     const rec=buildTestRecord(reason);if(!rec)return null;
@@ -2204,7 +2207,7 @@ function syncAutoSetup(){
         return await savePdfDocument(pdf,'POKER_BLITZ_LOTE_'+runs.length+'_seed'+runs[0].seed+'.pdf');
       }
       y=addPdfWrappedText(pdf,'POKER BLITZ | SIMULACION AUTOMATICA',y,{size:17,bold:true,space:7});
-      y=addPdfWrappedText(pdf,'Modo: '+(r.battleMode==='RUSH'?'Rush Battle':'Blitz Battle')+' | Meta: '+r.goal+' fichas | Semilla: '+r.seed+' | Base: '+r.baseSeed+' | Orden: '+r.seatOrder.join(' > ')+' | Rondas: '+r.rounds+' | Version: '+r.version,y,{size:9,space:3});
+      y=addPdfWrappedText(pdf,'Modo: '+(r.battleMode==='PARTY'?'Blitz Party':r.battleMode==='RUSH'?'Rush Battle':'Blitz Battle')+' | Meta: '+r.goal+' fichas | Semilla: '+r.seed+' | Base: '+r.baseSeed+' | Orden: '+r.seatOrder.join(' > ')+' | Rondas: '+r.rounds+' | Version: '+r.version,y,{size:9,space:3});
       y=addPdfWrappedText(pdf,'Resultado: '+r.outcome+' | Inicio: '+new Date(r.startedAt).toLocaleString()+' | Fin: '+new Date(r.endedAt).toLocaleString(),y,{size:9,space:4});
       const best=r.players[0]?.chips??0,winners=r.players.filter(p=>p.chips===best);
       y=addPdfWrappedText(pdf,'Ganador: '+(r.finished&&winners.length===1?winners[0].name:'Sin ganador unico confirmado'),y,{size:12,bold:true,space:4});
@@ -2520,10 +2523,11 @@ function syncAutoSetup(){
   function activateReservedHyper(at,responded=false){
     const {d,s}=currentSim(),cid=s.hyperReserve?.[at];
     if(!cid||s.currentPhase!=='MAIN'||(s.hyperDeniedThisTurn||[]).includes(cid))return;
+    if(sim.gameClass==='PARTY'||cid==='catalog_v3_071'&&s.loanDue!=null)return toast('HyperCard no disponible.');
     if((s.usedHyperThisTurn||[]).includes(cid)||s.activeHyper.length>=3)return;
     if(sim.mode==='ASSISTED'&&!assistedEffects.supported(cid))return toast('Este efecto no está implementado.');
     const possibleCounter=sim.decks.some(p=>p.id!==d.id&&sim.states[p.id]?.hand?.some((id,i)=>
-      !sim.states[p.id].activeHyper.includes(i)&&['catalog_v3_052','catalog_v3_006'].includes(id)));
+      !sim.states[p.id].activeHyper.includes(i)&&(['catalog_v3_052','catalog_v3_006'].includes(id)||id==='catalog_v3_075'&&s.activeHyper.length>0)));
     if(!responded&&possibleCounter){
       sim.pendingHyper={actorId:d.id,at,cardId:cid};
       sim.pendingHyperActivationCardId=cid;
@@ -2560,6 +2564,7 @@ function syncAutoSetup(){
       sim.result='Agujero Negro bloqueó la HyperCard. No se considera activada.';
       logSim(pending.actorId,'HyperCard bloqueada',sim.result,getCard(pending.cardId));render();return;
     }
+    if(cardId==='catalog_v3_075'){modal={type:'hyper-cut',pending};render();return;}
     if(cardId==='catalog_v3_006'){
       const allowed=actor.pokerHand.map((c,i)=>i).filter(i=>!(actor.manualEnchantedIds||[]).includes(c.id)&&
         (sim.mode!=='ASSISTED'||!assistedLinks?.protectedCard(pending.actorId,c)));
@@ -2614,14 +2619,14 @@ function syncAutoSetup(){
       deck.cardIds=[...version.cardIds];deck.hyperCardIds=[...version.hyperCardIds];saveState();render();
     }
     else if(a==='test-hub')go('testHub');
-    else if(a==='settings')go('settings'); else if(a==='rules')go('rules'); else if(a==='all-cards'){libraryTypeFilter='ALL';go('cards')} else if(a==='all-decks')go('decks'); else if(a==='export')go('export'); else if(a==='manual-test'){sim=null;testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
+    else if(a==='settings')go('settings'); else if(a==='rules')go('rules'); else if(a==='all-cards'){libraryTypeFilter='ALL';go('cards')} else if(a==='all-decks')go('decks'); else if(a==='export')go('export'); else if(a==='manual-test'){gameClass='BATTLE';sim=null;testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
     else if(a==='manual-full'){testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
     else if(a==='manual-simple'){testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
     else if(a==='assisted-test'){testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
     else if(a==='auto-simulation'){syncAutoSetup();go('autoSetup')}
     else if(a==='auto-players'){autoSetup.playerCount=Number(el.dataset.value)||2;syncAutoSetup();render()}
     else if(a==='auto-poker-decks'){autoSetup.pokerDeckCount=autoSetup.playerCount>7?2:Number(el.dataset.value)===2?2:1;render()}
-    else if(a==='auto-battle'){autoSetup.battleMode=el.dataset.value; if(autoSetup.battleMode==='PARTY')autoSetup.simulationMode='BALANCE';render()}
+    else if(a==='auto-battle'){autoSetup.battleMode=el.dataset.value; if(autoSetup.battleMode==='PARTY')autoSetup.simulationMode='BALANCE';syncAutoSetup();render()}
     else if(a==='auto-run'){startAutoRun()}
     else if(a==='auto-download'){downloadAutoPdf()}
     else if(a==='auto-summary-download'){downloadAutoPdf({summaryOnly:true})}
@@ -2655,10 +2660,10 @@ function syncAutoSetup(){
     else if(a==='deck-minus-modal'){const top=$('.add-list')?.scrollTop||0;removeOfficialDeckCard(getDeck(editingDeckId),id);renderAddPreservingScroll(top)}
     else if(a==='add-card-modal'){addQuery='';addTypeFilter='ALL';modal={type:'add'};render()}
     else if(a==='add-card-to-deck'){const top=$('.add-list')?.scrollTop||0;addOfficialDeckCard(getDeck(editingDeckId),id);renderAddPreservingScroll(top)}
-    else if(a==='test-deck'){if(!deckIsLegal(getDeck(editingDeckId))){toast('Completa el Power Deck según Hyper Zone: 20+2H a 30+2H.');return;}sim=null;testMode='MANUAL_FULL';syncTestSetup(editingDeckId);go('simSetup')}
+    else if(a==='test-deck'){if(!deckIsLegal(getDeck(editingDeckId))){toast('Completa el Power Deck según Hyper Zone: 20+2H a 30+2H.');return;}sim=null;gameClass='BATTLE';testMode='ASSISTED';syncTestSetup(editingDeckId);go('simSetup')}
     else if(a==='set-test-players'){testSetup.playerCount=Math.max(1,Math.min(10,Number(el.dataset.value)||2));syncTestSetup();render()}
     else if(a==='set-poker-decks'){testSetup.pokerDeckCount=[1,2].includes(Number(el.dataset.value))?Number(el.dataset.value):1;syncTestSetup();render()}
-    else if(a==='start-sim'){if(!availableTestDecks().length){toast('No hay decks disponibles');return}if(initSim())go('simulator')}
+    else if(a==='start-sim'){if(gameClass!=='PARTY'&&!availableTestDecks().length){toast('No hay decks disponibles');return}if(initSim())go('simulator')}
     else if(a==='open-trade'){openTrade()}
     else if(a==='trade-kind'&&modal?.type==='trade'){modal.kind=el.dataset.kind==='POWER'?'POWER':'POKER';modal.picked=null;updateTradeView()}
     else if(a==='trade-operation'&&modal?.type==='trade'){
@@ -2700,7 +2705,7 @@ function syncAutoSetup(){
     else if(a==='undo-action'){undoCurrentAction()}
     else if(a==='adjust-hand-limit'){const {s}=currentSim();s.powerHandLimit=Infinity;toast('La Power Hand no tiene límite de cartas.');render()}
     else if(a==='draw-random'){const {d,s}=currentSim();if(!s.drawPile.length)return;pushUndo(d.id,'Robar al azar');const c=drawRandomOne(d.id,s);if(c)sim.result='Robaste al azar: '+c.name;render()}
-    else if(a==='draw-view'){const {d,s}=currentSim();if(s.drawPile.length){modal={type:'draw-deck',deckId:d.id};render()}}
+    else if(a==='draw-view'){if(sim.gameClass==='PARTY')return;const {d,s}=currentSim();if(s.drawPile.length){modal={type:'draw-deck',deckId:d.id};render()}}
     else if(a==='draw-poker-random'){const {d,s}=currentSim();pushUndo(d.id,'Robar Poker Card');const c=drawPokerOne(d.id,s);if(c){sim.handView='POKER';testSetup.handView='POKER';sim.result=`Robaste Poker Card: ${c.rank}`;}render()}
     else if(a==='draw-poker-view'){if(sim?.pokerDrawPile?.length){modal={type:'draw-poker-deck'};render()}}
     else if(a==='draw-poker-select'){const {d,s}=currentSim(),pos=(sim.pokerDrawPile||[]).findIndex(card=>card.id===id);if(pos<0)return;pushUndo(d.id,'Robar viendo Poker Deck');const [card]=sim.pokerDrawPile.splice(pos,1);s.pokerHand??=[];s.pokerHand.push(card);sim.handView='POKER';testSetup.handView='POKER';sim.result=`Elegiste Poker Card: ${card.rank}`;logSim(d.id,'Robar viendo Poker Deck',`Se eligió ${card.rank} de ${card.suit}.`);modal=null;render()}
@@ -2733,14 +2738,14 @@ function syncAutoSetup(){
     else if(a==='die-adjust'){const {d,s}=currentSim();pushUndo(d.id,'Ajustar dado');const delta=Number(el.dataset.delta||0),before=Number(s.dieModifier||0);s.dieModifier=before+delta;const after=s.dieModifier;sim.result='Modificador del dado: '+(after>=0?'+':'')+after+(s.dieBase?' · Total '+(Number(s.dieBase)+after):'');logSim(d.id,'Ajustar modificador del dado',`Modificador ${before} → ${after} (${delta>0?'+':''}${delta}).`);render()}
     else if(a==='set-phase'){manualRules.changePhase(el.dataset.phase||'MAIN')}
     else if(a==='finish-turn'){manualRules.finishTurn()}
-    else if(a==='manual-enchant'){const {d,s}=currentSim();const pc=s.pokerHand[Number(el.dataset.index)];if(!pc||s.manualEnchantedIds?.includes(pc.id))return;pushUndo(d.id,'Encantar PKC');(s.manualEnchantedIds??=[]).push(pc.id);logSim(d.id,'Encantar Poker Card',pc.rank+' de '+pc.suit+' pasa a Hyper Zone y sigue contando en mano; coste de la HyperCard gestionado manualmente.');render();}
+    else if(a==='manual-enchant'){if(sim.gameClass==='PARTY')return;const {d,s}=currentSim();const pc=s.pokerHand[Number(el.dataset.index)];if(!pc||s.manualEnchantedIds?.includes(pc.id))return;pushUndo(d.id,'Encantar PKC');(s.manualEnchantedIds??=[]).push(pc.id);logSim(d.id,'Encantar Poker Card',pc.rank+' de '+pc.suit+' pasa a Hyper Zone y sigue contando en mano; coste de la HyperCard gestionado manualmente.');render();}
     else if(a==='charge-toggle'){if(!manualRules.canAct())return;const i=Number(el.dataset.index),s=currentSim().s;if(!Number.isInteger(i)||i<0||i>=s.pokerHand.length)return;
       const now=Date.now();if(lastPokerClick.index===i&&now-lastPokerClick.at<420){lastPokerClick={index:-1,at:0};modal={type:'poker-zoom',card:structuredClone(s.pokerHand[i])};render();return;}
       lastPokerClick={index:i,at:now};const ss=sim.chargeSelection||[];sim.chargeSelection=ss.includes(i)?ss.filter(x=>x!==i):[...ss,i];render()}
      else if(a==='clear-poker-selection'){sim.chargeSelection=[];lastPokerClick={index:-1,at:0};render()}
      else if(a==='discard-selected-poker'){const {d,s}=currentSim(),indices=[...new Set(sim.chargeSelection||[])].sort((a,b)=>b-a);if(!indices.length)return;const cards=indices.map(i=>s.pokerHand[i]);if(cards.some(c=>!c))return;if(cards.some(c=>s.manualEnchantedIds?.includes(c.id)||sim.mode==='ASSISTED'&&assistedLinks?.protectedCard(d.id,c)))return toast('Hay cartas protegidas en la selección. Desencántalas o cóbralas antes.');
        pushUndo(d.id,'Descartar '+indices.length+' Poker Cards');for(const i of indices)s.pokerHand.splice(i,1);if(sim.mode==='ASSISTED')assistedLinks.onPokerOut(d.id,cards);else sim.pokerDrawPile=shuffle([...(sim.pokerDrawPile||[]),...cards]);sim.chargeSelection=[];lastPokerClick={index:-1,at:0};logSim(d.id,'Descartar Poker Cards',cards.map(c=>c.rank+' de '+c.suit).join(', ')+' regresaron al Poker Deck.');sim.result=cards.length+' Poker Cards descartadas.';render()}
-     else if(a==='enchant-selected-poker'){const {d,s}=currentSim(),indices=[...new Set(sim.chargeSelection||[])].filter(i=>s.pokerHand[i]&&!s.manualEnchantedIds?.includes(s.pokerHand[i].id));if(sim.mode!=='MANUAL_FULL'||!s.activeHyper.some(j=>/encanta/i.test(getCard(s.hand[j])?.description||'')))return toast('Se requiere una HyperCard que encante cartas en Prueba Manual Completa.');if(!indices.length)return;pushUndo(d.id,'Encantar '+indices.length+' Poker Cards');for(const i of indices){const card=s.pokerHand[i];(s.manualEnchantedIds??=[]).push(card.id);logSim(d.id,'Encantar Poker Card',card.rank+' de '+card.suit+' pasa a Hyper Zone y sigue contando en mano; coste manual de la HyperCard.')}sim.chargeSelection=[];lastPokerClick={index:-1,at:0};render()}
+     else if(a==='enchant-selected-poker'){if(sim.gameClass==='PARTY')return;const {d,s}=currentSim(),indices=[...new Set(sim.chargeSelection||[])].filter(i=>s.pokerHand[i]&&!s.manualEnchantedIds?.includes(s.pokerHand[i].id));if(sim.mode!=='MANUAL_FULL'||!s.activeHyper.some(j=>/encanta/i.test(getCard(s.hand[j])?.description||'')))return toast('Se requiere una HyperCard que encante cartas en Prueba Manual Completa.');if(!indices.length)return;pushUndo(d.id,'Encantar '+indices.length+' Poker Cards');for(const i of indices){const card=s.pokerHand[i];(s.manualEnchantedIds??=[]).push(card.id);logSim(d.id,'Encantar Poker Card',card.rank+' de '+card.suit+' pasa a Hyper Zone y sigue contando en mano; coste manual de la HyperCard.')}sim.chargeSelection=[];lastPokerClick={index:-1,at:0};render()}
      else if(a==='disenchant-selected-poker'){const {d,s}=currentSim(),ids=[...new Set(sim.chargeSelection||[])].map(i=>s.pokerHand[i]?.id).filter(id=>s.manualEnchantedIds?.includes(id));if(!ids.length)return;pushUndo(d.id,'Desencantar '+ids.length+' Poker Cards');s.manualEnchantedIds=s.manualEnchantedIds.filter(id=>!ids.includes(id));sim.chargeSelection=[];lastPokerClick={index:-1,at:0};logSim(d.id,'Desencantar Poker Cards',ids.length+' Poker Cards regresaron a Poker Hand.');render()}
     else if(a==='manual-disenchant'){const {d,s}=currentSim(),id=el.dataset.id;if(!s.manualEnchantedIds?.includes(id))return;pushUndo(d.id,'Desencantar PKC');s.manualEnchantedIds=s.manualEnchantedIds.filter(x=>x!==id);logSim(d.id,'Desencantar Poker Card','Volvió a Poker Hand: '+(s.pokerHand.find(x=>x.id===id)?.rank||id));render()}
     else if(a==='charge-combo'){manualRules.charge(el.dataset.combo)}
@@ -2752,8 +2757,9 @@ function syncAutoSetup(){
       if(!counterEligible(respondingId,sim?.states[respondingId]?.hand[index])||!counterUsable(respondingId,sim.states[respondingId].hand[index]))return;
       if(sim.chain){manualRules.counterPlay(index,respondingId);}
       else if(sim.pendingHyper){resolvePendingHyper(respondingId,index);}
-      else if(sim.pendingShield){pushUndo(sim.decks[sim.turnIndex].id,'Escudo Resplandeciente');assistedEffects.shieldRespond(true,currentSim().s.hand[Number(el.dataset.index)]);sim.activeIndex=sim.turnIndex;render();}
+      else if(sim.pendingShield){pushUndo(sim.decks[sim.turnIndex].id,'Escudo Resplandeciente');assistedEffects.shieldRespond(true,sim.states[respondingId].hand[index]);sim.activeIndex=sim.turnIndex;render();}
     }
+    else if(a==='cut-hyper'&&modal?.type==='hyper-cut'){const p=modal.pending,st=sim.states[p.actorId],i=Number(el.dataset.index);if(!st.activeHyper.includes(i))return;const item=manualRules.take(p.actorId,i);if(item)manualRules.giveBack(item.cardId,item.ownerId);modal=null;sim.activeIndex=sim.turnIndex;const at=st.hyperReserve.indexOf(p.cardId);if(at>=0)activateReservedHyper(at,true);}
     else if(a==='counter-play'){manualRules.counterPlay(Number(el.dataset.index))}
     else if(a==='counter-pass'){
       if(sim?.pendingHyper){const pending=sim.pendingHyper;sim.pendingHyper=null;delete sim.pendingHyperActivationCardId;sim.activeIndex=sim.turnIndex;activateReservedHyper(pending.at,true);}
@@ -2780,7 +2786,7 @@ function syncAutoSetup(){
 
   $('#imagePicker').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const max=1600,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);if(!editingCard)editingCard=defaultCard();editingCard.image=canvas.toDataURL('image/jpeg',.88);editingCard.mediaMode='IMAGE';editingCard.tintEnabled=false;editingCard.tintStrength=0;if(e.target.dataset.mode==='new')go('cardEditor');else render();e.target.value=''};img.src=rd.result};rd.readAsDataURL(f)});
   $('#characterPicker').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const max=900,scale=Math.min(1,max/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);let data;try{data=canvas.toDataURL('image/webp',.78);if(!data.startsWith('data:image/webp'))data=canvas.toDataURL('image/jpeg',.78);}catch{data=canvas.toDataURL('image/jpeg',.78);}characterDraft={image:data,scale:1,focusX:50,focusY:50};modal={type:'character-edit'};render();e.target.value=''};img.src=rd.result};rd.readAsDataURL(f)});
-  $('#jsonPicker').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const x=JSON.parse(rd.result);if(!Array.isArray(x.cards)||!Array.isArray(x.decks))throw Error();state={...defaultState(),...x,handSize:4,testBackground:normalizedTestBackground(x.testBackground),cards:x.cards.filter(c=>officialCardIds.has(c.id)||c.userCreated===true).map(c=>{const seed=starterCards.find(x=>x.id===c.id);return seed?{...c,name:seed.name,description:seed.description,accentColor:seed.accentColor,asset:'',image:'',userCreated:false}:c;}),decks:migrateDefaultDecks(x.decks.map(d=>normalizeDeck(d)),x.defaultPresetVersion),defaultPresetVersion:officialPresetCatalogReady()?3:(Number(x.defaultPresetVersion)||0),testHistory:Array.isArray(x.testHistory)?x.testHistory:[]};saveState();toast('Datos importados');go('home')}catch{toast('JSON no válido')}e.target.value=''};rd.readAsText(f)});
+  $('#jsonPicker').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const x=JSON.parse(rd.result);if(!Array.isArray(x.cards)||!Array.isArray(x.decks))throw Error();state={...defaultState(),...x,handSize:4,testBackground:normalizedTestBackground(x.testBackground),cards:starterCards.map(seed=>({...x.cards.find(c=>c.id===seed.id),...seed})).concat(x.cards.filter(c=>c.userCreated===true&&!officialCardIds.has(c.id))),decks:migrateDefaultDecks(x.decks.map(d=>normalizeDeck(d)),x.defaultPresetVersion),defaultPresetVersion:officialPresetCatalogReady()?3:(Number(x.defaultPresetVersion)||0),testHistory:Array.isArray(x.testHistory)?x.testHistory:[]};saveState();toast('Datos importados');go('home')}catch{toast('JSON no válido')}e.target.value=''};rd.readAsText(f)});
   function downloadJSON(){const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='deck_creator_backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
   async function printDeck(deckId){
     const d=getDeck(deckId);if(!d||!d.cardIds.length){toast('El deck está vacío');return false}

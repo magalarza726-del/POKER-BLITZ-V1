@@ -57,24 +57,14 @@ jobs:
         run: node android/tools/check_card_art.js
       - name: Verificar paneles de diálogo adicionales para los 10 personajes
         run: node android/tools/check_dialogue_panels.js
-      - name: Verificar el reglamento de 50 cartas, IA y efectos asistidos actualizados
-        run: node android/tools/check_current_rules.js
-      - name: Probar nuevos laboratorios de Decks, diez IA y simulación extensiva
-        run: node android/tools/check_deck_lab.js
-      - name: Verificar la vista Android en Chrome horizontal
-        run: python3 android/tools/check_mobile_layout.py
-      - name: Verificar Prueba Manual Sencillo y Prueba Asistida en Chrome
-        run: python3 android/tools/check_test_modes.py
-      - name: Verificar botón Simulación, decks y IA independiente en Chrome
-        run: python3 android/tools/check_simulation_ui.py
-      - name: Verificar que Robar, Intercambiar y Descartar figuren en PDF real
-        run: |
-          python3 -m pip install "pypdf>=5,<7"
-          python3 android/tools/check_manual_actions_pdf.py
+      - name: Verificar reglas, catálogo y simulaciones V2
+        run: node android/tools/check_v2_rules.js
+      - name: Verificar modalidades Party y Battle en Chrome
+        run: python3 android/tools/check_v2_ui.py
       - name: Publicar APK para descargar
         uses: actions/upload-artifact@v4
         with:
-          name: Poker-Blitz-V1-Offline-APK
+          name: Poker-Blitz-V2-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30

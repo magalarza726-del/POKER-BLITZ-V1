@@ -10,14 +10,14 @@ const html=fs.readFileSync(path.join(root,entry[0]),'utf8');
 const catalog=html.match(/window\.STARTER_CARDS\s*=\s*(\[[\s\S]*?\n\]);/);
 assert(catalog,'Official card catalog missing from published HTML');
 const cards=JSON.parse(catalog[1]);
-const ids=cards.map(c=>c.id);
-assert.equal(cards.length,50,'The catalog must contain exactly 50 official cards');
-assert.equal(new Set(ids).size,50,'Duplicate official card id');
+const ids=cards.map(c=>c.id);const originalIds=ids.filter(id=>Number(id.slice(-3))<=64);
+assert.equal(cards.length,62,'The catalog must contain exactly 62 official cards');
+assert.equal(new Set(ids).size,62,'Duplicate official card id');
 assert(html.includes('class="pb-original-card-art"'),'Original individual card image element missing');
 assert(html.includes('assets/cards/${card.id}.webp'),'Card image source must be derived from its official ID');
 assert(!html.includes('class="pb-art-sheet"'),'The old sprite-sheet renderer must be disabled');
 const fingerprints=new Set();
-for(const id of ids){
+for(const id of originalIds){
  const file=path.join(root,'assets','cards',id+'.webp');
  const data=fs.readFileSync(file);
  assert(data.length>10000,'Missing or empty original art for '+id);
@@ -28,7 +28,7 @@ for(const id of ids){
 assert.equal(fingerprints.size,50,'Each original card must have its own distinct illustration');
 const decksSource=fs.readFileSync(path.join(root,'presets','default-decks.js'),'utf8');
 const decks=JSON.parse(decksSource.match(/POKER_BLITZ_DEFAULT_DECKS=(\[[\s\S]*?\]);/)[1]);
-assert.equal(decks.length,10,'Expected exactly ten official character decks');
+assert.equal(decks.length,11,'Expected ten character decks and one additional preset');
 const portraitNames=['sibaris','midas','vortice','fortuna','astra','nemesis','arkan','aceron','regulus','maverick'];
 for(let i=0;i<portraitNames.length;i++){
  const portrait=path.join(root,'assets','poker_character_'+portraitNames[i]+'.webp');
