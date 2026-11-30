@@ -1550,7 +1550,7 @@ ${characterDialogueHTML(d,'','deck-row-dialogue')}</div><button class="icon-btn"
   function syncTestSetup(preferredDeckId=null){
     const valid=availableTestDecks();testSetup.playerCount=Math.max(1,Math.min(10,Number(testSetup.playerCount)||2));
     testSetup.pokerDeckCount=[1,2].includes(Number(testSetup.pokerDeckCount))?Number(testSetup.pokerDeckCount):1;
-    if(testSetup.playerCount>7&&testMode!=='MANUAL_SIMPLE')testSetup.pokerDeckCount=2;
+    if(testSetup.playerCount>=7&&testMode!=='MANUAL_SIMPLE')testSetup.pokerDeckCount=2;
     testSetup.handView=['POWER','POKER','HYPER'].includes(testSetup.handView)?testSetup.handView:'POWER';
     if(gameClass==='PARTY')testSetup.playerCount=Math.max(2,testSetup.playerCount);
     if(preferredDeckId&&valid.some(d=>d.id===preferredDeckId))testSetup.deckIds[0]=preferredDeckId;
@@ -1576,7 +1576,7 @@ function syncAutoSetup(){
     if(![1,2].includes(Number(autoSetup.pokerDeckCount)))autoSetup.pokerDeckCount=1;
     if(!['PARTY','BLITZ','RUSH'].includes(autoSetup.battleMode))autoSetup.battleMode='BLITZ';
     autoSetup.gamesCount=Math.min(1000,Math.max(1,Math.trunc(Number(autoSetup.gamesCount)||1)));
-    if(autoSetup.playerCount>7)autoSetup.pokerDeckCount=2;
+    if(autoSetup.playerCount>=7)autoSetup.pokerDeckCount=2;
     for(let i=0;i<autoSetup.playerCount;i++){
       if(!decks.some(d=>d.id===autoSetup.deckIds[i]))autoSetup.deckIds[i]=decks[i%Math.max(1,decks.length)]?.id||null;
 
@@ -1603,7 +1603,7 @@ function syncAutoSetup(){
           <p class="small muted">Para comparar resultados por jugador se usa su identidad original, aunque cambie su posición en la mesa. Hasta 1000 partidas. Los lotes grandes guardan un registro resumido para ahorrar memoria.</p>
           <h3>Jugadores</h3><div class="test-setup-count">${Array.from({length:10},(_,i)=>i+1).map(n=>`<button class="${autoSetup.playerCount===n?'active':''}" data-action="auto-players" data-value="${n}">${n}</button>`).join('')}</div>
           <h3 style="margin:12px 0 4px">Modo</h3><div class="test-poker-options">${[['PARTY','Blitz Party · Deck general'],['BLITZ','Blitz Battle · 30 fichas']].map(([id,title])=>`<button type="button" class="test-poker-option ${autoSetup.battleMode===id?'active':''}" data-action="auto-battle" data-value="${id}">${title}</button>`).join('')}</div>
-          <h3 style="margin:12px 0 4px">Barajas de póker</h3><div class="test-poker-options">${[1,2].map(n=>`<button class="test-poker-option ${autoSetup.pokerDeckCount===n?'active':''}" data-action="auto-poker-decks" data-value="${n}">${n} baraja${n===1?'':'s'} · ${52*n} cartas</button>`).join('')}</div>
+          <h3 style="margin:12px 0 4px">Barajas de póker (2 obligatorias desde 7 jugadores)</h3><div class="test-poker-options">${[1,2].map(n=>`<button class="test-poker-option ${autoSetup.pokerDeckCount===n?'active':''}" data-action="auto-poker-decks" data-value="${n}">${n} baraja${n===1?'':'s'} · ${52*n} cartas</button>`).join('')}</div>
         </div>
         <p class="small muted" style="margin:10px 0">Decks seleccionables: <strong>${decks.length}</strong> · Catálogo oficial: <strong>${(window.POKER_BLITZ_DEFAULT_DECKS||[]).length}/11</strong>. ${officialPresetCatalogReady()?'':'Catálogo incompleto: actualiza la página.'}</p>${missingPresetDecks().length?`<button type="button" class="btn" data-action="restore-missing-decks" style="margin-bottom:12px">Recuperar ${missingPresetDecks().length} decks predeterminados faltantes</button>`:''}
         ${mode==='NEW_DECK'?`<div class="panel test-setup-card"><label for="auto-new-style">Estilo del nuevo deck</label>
@@ -1639,7 +1639,7 @@ function syncAutoSetup(){
       </section></main>`;
   }
     function renderSimSetup(){
-    if(gameClass==='PARTY')return `<main class="app-shell">${appBar('Blitz Party',{back:true})}<section class="test-setup-wrap"><div class="panel test-setup-card"><h2>Deck general · 84 Power Cards</h2><p>4 PWC y 7 PKC por jugador. Sin HyperCards. Meta: 30 fichas.</p><div class="test-setup-count">${Array.from({length:9},(_,i)=>i+2).map(n=>`<button class="${testSetup.playerCount===n?'active':''}" data-action="set-test-players" data-value="${n}">${n}</button>`).join('')}</div><h3>Barajas de Poker</h3><div class="test-poker-options">${[1,2].map(n=>`<button class="${testSetup.pokerDeckCount===n?'active':''}" data-action="set-poker-decks" data-value="${n}">${n}</button>`).join('')}</div>${seedEditorHTML('test-seed-input',testSetup.seedInput,'test')}<button class="btn primary" data-action="start-sim">Iniciar Blitz Party</button></div></section></main>`;
+    if(gameClass==='PARTY')return `<main class="app-shell">${appBar('Blitz Party',{back:true})}<section class="test-setup-wrap"><div class="panel test-setup-card"><h2>Deck general · 84 Power Cards</h2><p>4 PWC y 7 PKC por jugador. Sin HyperCards. Meta: 30 fichas. Desde 7 jugadores se usan dos barajas de póker.</p><div class="test-setup-count">${Array.from({length:9},(_,i)=>i+2).map(n=>`<button class="${testSetup.playerCount===n?'active':''}" data-action="set-test-players" data-value="${n}">${n}</button>`).join('')}</div><h3>Barajas de Poker</h3><div class="test-poker-options">${[1,2].map(n=>`<button class="${testSetup.pokerDeckCount===n?'active':''}" data-action="set-poker-decks" data-value="${n}">${n}</button>`).join('')}</div>${seedEditorHTML('test-seed-input',testSetup.seedInput,'test')}<button class="btn primary" data-action="start-sim">Iniciar Blitz Party</button></div></section></main>`;
     const valid=availableTestDecks();syncTestSetup();
     return `<main class="app-shell">${appBar(testMode==='ASSISTED'?'Configurar Prueba Asistida':(testMode==='MANUAL_SIMPLE'?'Configurar Manual · Sencillo':'Configurar Manual · Completo'),{back:true})}
       <section class="test-setup-wrap">
@@ -1705,11 +1705,11 @@ function syncAutoSetup(){
  const hover=(title,description)=>`data-card-title="${esc(title||'Carta')}" data-card-desc="${esc(description||'')}" tabindex="0"`;
  const powerTiles=power.map(({id,i,c})=>{
   const type=cardType(c),isHyper=type==='HYPER',isCounter=type==='COUNTER',response=isCounter&&counterEligible(d.id,id),can=response&&counterUsable(d.id,id)||ok&&(isHyper?!s.usedHyperThisTurn.includes(id):type==='SUPER'&&(sim.mode!=='ASSISTED'||assistedEffects.canPlay(id,d.id)));
-  return `<div class="blitz-slot ${type==='COUNTER'?'counter':''}" ${hover(c.name,c.description)}><div data-action="zoom-card" data-id="${id}" style="width:100%;height:100%">${cardHTML(c)}</div><div class="blitz-slot-actions"><button class="primary" data-action="${isCounter?'counter-response':isHyper?'activate-hyper':'use-card'}" data-index="${i}" data-player="${d.id}" ${can?'':'disabled'}>${isCounter?'Responder':isHyper?'Activar':'Jugar'}</button><button data-action="discard-card" data-index="${i}" ${ok?'':'disabled'}>✕</button></div></div>`;
+  return `<div class="blitz-slot ${type==='COUNTER'?'counter':''}" style="background:${esc(c.accentColor)}" ${hover(c.name,c.description)}><div data-action="zoom-card" data-id="${id}" style="width:100%;height:100%">${cardHTML(c)}</div><div class="blitz-slot-actions"><button class="primary" data-action="${isCounter?'counter-response':isHyper?'activate-hyper':'use-card'}" data-index="${i}" data-player="${d.id}" ${can?'':'disabled'}>${isCounter?'Responder':isHyper?'Activar':'Jugar'}</button><button data-action="discard-card" data-index="${i}" ${ok?'':'disabled'}>✕</button></div></div>`;
  }).join('');
  const powerEmpty=power.length===0?'<div class="blitz-slot empty-slot" aria-label="Espacio vacío de Power Card"></div>':'';
- const hyperAct=(s.activeHyper||[]).map(i=>({id:s.hand[i],i})).filter(o=>getCard(o.id)).map(({id,i})=>`<div class="blitz-slot hyper" ${hover(getCard(id)?.name,getCard(id)?.description)}><div data-action="zoom-card" data-id="${id}" style="width:100%;height:100%">${cardHTML(getCard(id))}</div><div class="blitz-slot-actions"><button disabled>ACTIVA</button></div></div>`).join('');
- const hyperReserve=(s.hyperReserve||[]).map((id,i)=>`<div class="blitz-slot hyper hyper-facedown" ${hover('HyperCard boca abajo','')}><img class="blitz-hyper-back" src="assets/hyper-card-back.svg" alt="Reverso dorado de HyperCard"><div class="blitz-slot-actions"><button class="primary" data-action="activate-hyper-reserve" data-index="${i}" ${ok&&!s.usedHyperThisTurn.includes(id)&&s.activeHyper.length<3?'':'disabled'}>Activar</button><button data-action="zoom-card" data-id="${id}">⌕</button></div></div>`).join('');
+ const hyperAct=(s.activeHyper||[]).map(i=>({id:s.hand[i],i})).filter(o=>getCard(o.id)).map(({id,i})=>`<div class="blitz-slot hyper" style="background:#76FF03" ${hover(getCard(id)?.name,getCard(id)?.description)}><div data-action="zoom-card" data-id="${id}" style="width:100%;height:100%">${cardHTML(getCard(id))}</div><div class="blitz-slot-actions"><button disabled>ACTIVA</button></div></div>`).join('');
+ const hyperReserve=(s.hyperReserve||[]).map((id,i)=>`<div class="blitz-slot hyper hyper-facedown" style="background:#76FF03" ${hover('HyperCard boca abajo','')}><img class="blitz-hyper-back" style="filter:hue-rotate(55deg)" src="assets/hyper-card-back.svg" alt="Reverso verde de HyperCard"><div class="blitz-slot-actions"><button class="primary" data-action="activate-hyper-reserve" data-index="${i}" ${ok&&!s.usedHyperThisTurn.includes(id)&&s.activeHyper.length<3?'':'disabled'}>Activar</button><button data-action="zoom-card" data-id="${id}">⌕</button></div></div>`).join('');
  const hyperEmpty=Array.from({length:Math.max(0,3-(s.activeHyper||[]).length-(s.hyperReserve||[]).length)},()=>'<div class="blitz-slot hyper empty-slot"></div>').join('');
  const charm=(sim.mode==='MANUAL_SIMPLE'?[]:s.pokerHand.filter(pc=>bound.has(pc.id)));
  const charmTiles=charm.map(pc=>{const i=s.pokerHand.findIndex(x=>x.id===pc.id);return `<div class="blitz-slot poker enchanted ${sim.chargeSelection?.includes(i)?'selected':''}" ${hover(pokerEffectTitle(pc),'')} data-action="charge-toggle" data-index="${i}" title="Clic para seleccionar; doble clic para ampliar">${pokerCardHTML(pc,null)}</div>`}).join('');
@@ -1718,7 +1718,7 @@ function syncAutoSetup(){
  const pokerEmpty=''; // No crear huecos que generen scroll innecesario.
  const detected=sim.mode==='MANUAL_SIMPLE'?null:manualRules.detectCharge();
  const selectedPoker=[...new Set(sim.chargeSelection||[])].filter(i=>Number.isInteger(i)&&s.pokerHand[i]);
- const canEnchant=sim.mode==='MANUAL_FULL'&&s.activeHyper.some(j=>/encanta/i.test(getCard(s.hand[j])?.description||''));
+ const canEnchant=sim.gameClass!=='PARTY'&&sim.mode==='MANUAL_FULL'&&s.activeHyper.some(j=>/encanta/i.test(getCard(s.hand[j])?.description||''));
  const canDisenchant=selectedPoker.some(i=>s.manualEnchantedIds?.includes(s.pokerHand[i].id));
  const comboLabel=detected?`${detected.type} · +${detected.points} ficha${detected.points===1?'':'s'}`:(selectedPoker.length?'Sin combinación cobrable':'Selecciona Poker Cards');
  const payouts={Par:1,'Trío':3,Escalera:5,Color:5,'Póker':7},manualPayouts=sim.mode==='MANUAL_SIMPLE'?Object.entries(payouts).map(([k,v])=>`<button data-action="add-chips" data-value="${v}" data-reason="${k}">${k} +${v}</button>`).join(''):'';
@@ -1740,7 +1740,7 @@ function syncAutoSetup(){
      <button class="blitz-end" data-action="finish-turn" ${ok&&!sim.finished?'':'disabled'}>Terminar turno</button>
     </div></div>
    <div class="blitz-upper">
-    <section class="blitz-zone"><h3>Power Hand</h3><div class="blitz-hand-track">
+    <section class="blitz-zone"><h3>${sim.gameClass==='PARTY'?`Power Hand · Party · Mazo ${sim.sharedPower.length} / Descarte ${sim.sharedDiscard.length}`:'Power Hand · Battle'}</h3><div class="blitz-hand-track">
       <div class="blitz-slot-row" data-blitz-scroll="power" data-scroll-owner="${d.id}" role="region" aria-label="Power Hand: desliza para ver las cartas" tabindex="0">${powerTiles}${powerEmpty}</div>
       <div class="blitz-icon-tools"><button data-action="draw-random" title="Robar Power Card" ${!s.drawPile.length?'disabled':''}>＋</button><button ${sim.gameClass==='PARTY'?'hidden':''} data-action="draw-view" title="Buscar en Power Deck" ${!s.drawPile.length?'disabled':''}>⌕</button></div>
     </div></section>
@@ -1762,7 +1762,7 @@ function syncAutoSetup(){
        </div>
      </div>
     </div></div></section>
-   <div class="blitz-actionbar"><div class="blitz-selected-summary">${selectedPoker.length?`${selectedPoker.length} carta${selectedPoker.length===1?'':'s'} seleccionada${selectedPoker.length===1?'':'s'} · <strong>${comboLabel}</strong>`:'Selecciona cartas con un clic; doble clic para ampliarlas'}</div><div class="blitz-bulk-actions">${manualPayouts}${selectedPoker.length?`<button class="primary" data-action="charge-combo" data-combo="AUTO" ${!ok||!detected?'disabled':''}>Cobrar</button><button data-action="discard-selected-poker" ${!ok?'disabled':''}>Descartar</button><button data-action="enchant-selected-poker" ${!ok||!canEnchant||!selectedPoker.some(i=>!bound.has(s.pokerHand[i].id))?'disabled':''} title="Encantar con HyperCard activa en Prueba Manual Completa">Encantar</button>${canDisenchant?`<button data-action="disenchant-selected-poker" ${!ok?'disabled':''}>Desencantar</button>`:''}<button data-action="clear-poker-selection">Cancelar</button>`:''}</div></div>
+   <div class="blitz-actionbar"><div class="blitz-selected-summary">${selectedPoker.length?`${selectedPoker.length} carta${selectedPoker.length===1?'':'s'} seleccionada${selectedPoker.length===1?'':'s'} · <strong>${comboLabel}</strong>`:'Selecciona cartas con un clic; doble clic para ampliarlas'}</div><div class="blitz-bulk-actions">${manualPayouts}${selectedPoker.length?`<button class="primary" data-action="charge-combo" data-combo="AUTO" ${!ok||!detected?'disabled':''}>Cobrar</button><button data-action="discard-selected-poker" ${!ok?'disabled':''}>Descartar</button><button ${sim.gameClass==='PARTY'?'hidden':''} data-action="enchant-selected-poker" ${!ok||!canEnchant||!selectedPoker.some(i=>!bound.has(s.pokerHand[i].id))?'disabled':''} title="Encantar con HyperCard activa en Prueba Manual Completa">Encantar</button>${canDisenchant?`<button data-action="disenchant-selected-poker" ${!ok?'disabled':''}>Desencantar</button>`:''}<button data-action="clear-poker-selection">Cancelar</button>`:''}</div></div>
    ${responding?`<div class="blitz-pending">J${turnOwner.playerNumber}: respuesta de CounterCards pendiente. ${playableCounterPlayers().length?'Cambia al rival indicado con ! para responder.':'Ningún rival tiene una CounterCard elegible.'}<button data-action="counter-pass">Nadie responde · Continuar</button></div>`:''}
    ${sim.finished?`<div style="background:#111;padding:8px;color:#fff">${esc(sim.result||'Fin de partida')}</div>`:''}
   </section>
@@ -2600,7 +2600,7 @@ function syncAutoSetup(){
      else if(a==='play-direct'||a==='play-battle'){gameClass=a==='play-direct'?'PARTY':'BATTLE';testMode='ASSISTED';sim=null;syncTestSetup();go('simSetup')}
      else if(a==='extras')go('extras');
      else if(a==='developer')go('developer');
-     else if(a==='select-simulation'){autoSetup.simulationMode=el.dataset.value;syncAutoSetup();go('autoSetup')}
+     else if(a==='select-simulation'){if(el.dataset.value!=='BALANCE')autoSetup.battleMode='BLITZ';autoSetup.simulationMode=el.dataset.value;syncAutoSetup();go('autoSetup')}
      else if(a==='open-deck-catalog'){editingDeckId=id;deckQuery='';deckTypeFilter='ALL';go('deckCatalog')}
     else if(a==='training-open'){trainingProgress=null;trainingResult=null;go('training');}
     else if(a==='training-run')runTraining();
@@ -2625,7 +2625,7 @@ function syncAutoSetup(){
     else if(a==='assisted-test'){testMode='MANUAL_FULL';syncTestSetup();go('simSetup')}
     else if(a==='auto-simulation'){syncAutoSetup();go('autoSetup')}
     else if(a==='auto-players'){autoSetup.playerCount=Number(el.dataset.value)||2;syncAutoSetup();render()}
-    else if(a==='auto-poker-decks'){autoSetup.pokerDeckCount=autoSetup.playerCount>7?2:Number(el.dataset.value)===2?2:1;render()}
+    else if(a==='auto-poker-decks'){autoSetup.pokerDeckCount=autoSetup.playerCount>=7?2:Number(el.dataset.value)===2?2:1;render()}
     else if(a==='auto-battle'){autoSetup.battleMode=el.dataset.value; if(autoSetup.battleMode==='PARTY')autoSetup.simulationMode='BALANCE';syncAutoSetup();render()}
     else if(a==='auto-run'){startAutoRun()}
     else if(a==='auto-download'){downloadAutoPdf()}

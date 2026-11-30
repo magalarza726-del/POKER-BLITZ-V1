@@ -3,7 +3,7 @@
 ## Modalidades
 - **Blitz Party**: 28 cartas distintas (23 Super, 5 Counter), tres copias de cada una: 84 Power Cards en un único mazo compartido. No hay HyperCards, Hyper Zone ni encantamientos. No se construyen decks.
 - **Blitz Battle**: 62 cartas distintas (39 Super, 14 Hyper, 9 Counter). Power Deck personal entre 20+2H y 30+2H cartas, máximo tres copias por Super/Counter. H = 0–3 HyperCards distintas, separadas en Hyper Zone y reutilizables al siguiente turno.
-- Ambas modalidades: 2–10 jugadores (simulación de entrenamiento individual permitida), meta 30 fichas. Una baraja de Poker para hasta siete jugadores y dos para ocho a diez. Si falta una carta, roba solo las disponibles.
+- Ambas modalidades: 2–10 jugadores (simulación de entrenamiento individual permitida), meta 30 fichas. Una baraja de Poker para hasta seis jugadores y dos para siete a diez; con siete jugadores una sola baraja dejaría solo tres naipes libres después del reparto. Si falta una carta, roba solo las disponibles.
 - Clase Party celeste #18E0E5; clase Battle verde neón #76FF03. Iconos: Super rayo, Hyper rombo, Counter escudo. Las cartas Party mantienen el mismo efecto en Battle.
 
 ## Turno

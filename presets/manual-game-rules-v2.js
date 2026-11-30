@@ -102,7 +102,7 @@ window.POKER_BLITZ_MANUAL_RULES = function createManualRules(ctx){
         }
       }
       if(sim.tieContenders&&(sim.tieRounds||0)>=3){
-        sim.finished=true;sim.winnerIds=[...sim.tieContenders];
+        sim.finished=true;const top=Math.max(...sim.tieContenders.map(id=>sim.states[id].chips));sim.winnerIds=sim.tieContenders.filter(id=>sim.states[id].chips===top);
         sim.result='Empate total tras tres rondas adicionales entre '+active().map(p=>'J'+p.playerNumber).join(', ');
         for(const p of sim.decks)ctx.log(p.id,'Resultado',sim.result);ctx.render();return;
       }

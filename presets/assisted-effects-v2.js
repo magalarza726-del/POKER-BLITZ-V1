@@ -89,7 +89,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
     const p=pending,actor=pile(p.pid);
     if(p.kind==='deal'){
       if(p.phase==='offer')return actor.hand.map((cid,i)=>({value:'offer:'+i,label:card(cid).name,score:0})).filter((x,i)=>!actor.activeHyper.includes(i));
-      return [{value:'reject',label:'Rechazar el trato',score:1},...pile(p.enemy).pokerHand.filter(c=>!links()?.protectedCard(p.enemy,c)).map(c=>({value:'accept:'+c.id,label:'Aceptar entregando '+c.rank+' '+c.suit,score:2}))];
+      const offered=actor.hand[p.offer],valuation=ctx.cardScore?.(p.enemy,offered);return [{value:'reject',label:'Rechazar el trato',score:0},...pile(p.enemy).pokerHand.filter(c=>!links()?.protectedCard(p.enemy,c)).map(c=>({value:'accept:'+c.id,label:'Aceptar entregando '+c.rank+' '+c.suit,score:valuation==null?1:valuation-3-(ctx.pokerCardValue?.(p.enemy,c)||0)}))];
     }
     if(p.kind==='cut')return pile(p.enemy).activeHyper.map(i=>({value:'cut:'+i,label:card(pile(p.enemy).hand[i]).name,score:1}));
     if(p.kind==='pay-poker'){
@@ -551,7 +551,7 @@ window.POKER_BLITZ_ASSISTED_EFFECTS = function createAssistedEffects(ctx){
       // Gran Inversor is a per-gain Main Phase bonus, not a round-end payment.
     }
   }
-  function choiceState(){if(!pending)return null;return {kind:pending.kind,pid:pending.pid,enemy:pending.enemy,phase:pending.phase,ownId:pending.ownId,done:pending.done,usedOwn:[...(pending.usedOwn||[])],usedEnemy:[...(pending.usedEnemy||[])]};}
+  function choiceState(){if(!pending)return null;return {kind:pending.kind,pid:pending.kind==='deal'&&pending.phase==='reply'?pending.enemy:pending.pid,enemy:pending.enemy,phase:pending.phase,ownId:pending.ownId,done:pending.done,usedOwn:[...(pending.usedOwn||[])],usedEnemy:[...(pending.usedEnemy||[])]};}
   function cancelChoice(){if(!pending)return;const p=pending;log(p.pid||sim().decks[0]?.id,'','La elección del efecto se canceló por falta de opciones legales: '+p.kind+'.');if(p.kind==='peek')sim().pokerDrawPile.unshift(...(p.ordered||[]),...p.cards);pending=null;ctx.setModal(null);drain();}
   return {supported,canPlay,markUsed,usable,hypers,enqueue,finishChain,afterSelection,afterReaction,modalMarkup,choose,shieldRespond,chooseOption,choiceOptions,choiceState,cancelChoice,activate,phase,round,recalc,beginTurn};
 };

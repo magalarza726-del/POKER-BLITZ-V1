@@ -15,7 +15,7 @@ const engine=window.POKER_BLITZ_AUTOMATION({getCard,cardType,version:'2.0.0'});
 async function run(){
  let games=0,events=0;
  for(const n of [2,4,7,10])for(const seed of [17,31,51]){
-  const r=await engine.play({players:players(n),battleMode:'PARTY',pokerDeckCount:n>7?2:1,seed,maxRounds:12,summaryOnly:seed===51});
+  const r=await engine.play({players:players(n),battleMode:'PARTY',pokerDeckCount:n>=7?2:1,seed,maxRounds:12,summaryOnly:seed===51});
   assert.equal(r.battleMode,'PARTY');assert(!r.incidents.some(x=>/Integridad/.test(x)),JSON.stringify(r.incidents));assert(r.players.every(p=>p.activeHyper===0));games++;events+=r.eventsCount;
  }
  const valid=window.POKER_BLITZ_DEFAULT_DECKS.filter(d=>d.cardIds.length>=20+2*d.hyperCardIds.length&&d.cardIds.length<=30+2*d.hyperCardIds.length);

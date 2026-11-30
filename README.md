@@ -2,7 +2,7 @@
 
 - Party: mazo compartido de 84 PWC, 28 tipos, sin HyperCards. Battle: Deck Builder y Hyper Zone, catálogo de 62 cartas.
 - Tipo independiente del color, iconos Super/Hyper/Counter. 12 efectos nuevos, ocho textos revisados. Las nuevas cartas usan iconografía provisional.
-- Simulación: Party en Balance con inventario compartido; Battle conserva los modos evolutivos. Semillas y rotación de asientos.
+- Simulación: Party en Balance con inventario compartido; Battle conserva los modos evolutivos. Semillas y rotación de asientos. Se requieren dos barajas de Poker desde siete jugadores para reducir el agotamiento de naipes.
 - Reglas y motores V2 versionados; los datos de decks se conservan. Validación inicial de sintaxis y partidas reproducibles de Party y Battle; la validación visual y compilación Android se ejecutan en CI.
 
 ### Ajuste de inicio: portada más estrecha y menú amplio — V1.22.3 (29/10/2026)

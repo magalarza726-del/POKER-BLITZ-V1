@@ -22,8 +22,8 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
  async function play(config,onProgress){
   if(!Array.isArray(config?.players)||config.players.length<1||config.players.length>10)throw Error('La simulación requiere entre 1 y 10 jugadores.');
   if(![1,2].includes(Number(config.pokerDeckCount||1)))throw Error('Selecciona una o dos barajas de Poker.');
-  if(config.players.length*7>Number(config.pokerDeckCount||1)*52)
-    throw Error('Se requieren 2 barajas de Poker para repartir 7 cartas a '+config.players.length+' jugadores.');
+  if(config.players.length>=7&&Number(config.pokerDeckCount||1)<2)
+    throw Error('Se requieren 2 barajas de Poker desde 7 jugadores para conservar cartas disponibles después del reparto.');
   const partyMode=config.battleMode==='PARTY';
   const wrong=!partyMode&&config.players.find(p=>{
     if(!Array.isArray(p.cardIds)||!Array.isArray(p.hyperCardIds||[]))return true;
@@ -78,7 +78,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
   if(partyMode){game.sharedOwners=game.sharedPower.map(()=>players[0].id);for(const st of Object.values(game.states)){Object.defineProperty(st,'drawPile',{get(){if(!game.sharedPower.length&&game.sharedDiscard.length){game.sharedPower=rng.shuffle(game.sharedDiscard.splice(0));game.sharedOwners=game.sharedPower.map(()=>players[0].id);}return game.sharedPower;},set(v){game.sharedPower=v;},enumerable:true});Object.defineProperty(st,'drawOwners',{get(){return game.sharedOwners;},set(v){game.sharedOwners=v;},enumerable:true});}}
   const get=pid=>game.states[pid],my=()=>game.decks[game.turnIndex];
   const drawPoker=(pid,st=get(pid),reason='Robar Poker Card')=>{
-   if(!game.pokerDrawPile.length){issue('Mazo Poker agotado.');return null}
+   if(!game.pokerDrawPile.length){log(pid,'Robo no disponible','Mazo Poker agotado; se omite el robo.');return null}
    const card=game.pokerDrawPile.shift();st.pokerHand.push(card);
    log(pid,reason,card.rank+' de '+card.suit);return card;
   };
