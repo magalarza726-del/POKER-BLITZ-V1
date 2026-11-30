@@ -1,3 +1,10 @@
+# V2.0.0 — Blitz Party y Blitz Battle
+
+- Party: mazo compartido de 84 PWC, 28 tipos, sin HyperCards. Battle: Deck Builder y Hyper Zone, catálogo de 62 cartas.
+- Tipo independiente del color, iconos Super/Hyper/Counter. 12 efectos nuevos, ocho textos revisados. Las nuevas cartas usan iconografía provisional.
+- Simulación: Party en Balance con inventario compartido; Battle conserva los modos evolutivos. Semillas y rotación de asientos.
+- Reglas y motores V2 versionados; los datos de decks se conservan. Validación automática y visual pendiente en CI.
+
 ### Ajuste de inicio: portada más estrecha y menú amplio — V1.22.3 (29/10/2026)
 - La pantalla principal usa aproximadamente **41 % izquierda / 59 % derecha**, priorizando los cuatro botones del menú.
 - El carrusel muestra **una sola portada**, con un ancho máximo de **460 px** y `object-fit: contain` centrado para que se vea completa y sin deformación.
