@@ -1,3 +1,9 @@
+# V2.1.3 — Calibración automatizada
+
+- [Calibración](balance-calibration-v213.html): variantes legales de Battle, cartas bloqueadas, Hyper opcional, objetivo de equilibrio y entrenamiento/validación separados. Exporta CSV, informe JSON y una variante importable sin sobrescribir decks.
+- Se conservan las reglas, cartas, motor de juego y composiciones de V2.1.2. Piloto de Soldado: 84 duelos; la variante no cumple criterios de recomendación. [Datos](balance-v213-calibration-pilot.json).
+- La recomendación es exploratoria y requiere playtest; no modifica listas oficiales. El proceso puede ejecutarse localmente en el navegador o por CLI.
+
 # V2.1.2 — Correcciones de consistencia
 
 - Barajado Party únicamente al robar; intercambio sin reemplazo; selección y protección de Números Reales; costes de cobro; restauración de efectos pendientes al deshacer; telemetría de negaciones; bloques factoriales emparejados por semilla y asiento.

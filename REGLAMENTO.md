@@ -31,3 +31,6 @@ El texto oficial de los 62 efectos está en app-v2.1.0.html. Las doce nuevas car
 
 ## V2.1.2 — Consistencia
 El mazo compartido se rebaraja únicamente al intentar robar con el mazo vacío. Los intercambios aleatorios múltiples se realizan con cartas distintas de las manos originales. Números Reales permite elegir la carta numérica y la figura, conserva la carta seleccionada al pagar el coste y la protege hasta finalizar el turno. Artimaña/Caballero conservan al menos una carta cobrable al pagar. Las mediciones factoriales solo incluyen semillas con ambos asientos válidos.
+
+## V2.1.3 — Investigación de balance
+No modifica reglas ni efectos de V2.1.2. Calibración Battle compara variantes legales con idéntico tamaño y tipos, preserva cartas bloqueadas y separa las semillas de entrenamiento y validación. El objetivo es reducir la distancia al 50% de victorias frente a los rivales seleccionados. Una variante importada es un deck nuevo; ninguna lista oficial se sustituye automáticamente.

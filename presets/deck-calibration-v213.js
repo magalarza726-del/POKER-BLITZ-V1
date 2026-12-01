@@ -47,6 +47,7 @@ window.POKER_BLITZ_CALIBRATION=function({engine,cards}){
   for(const r of rivals)validate(r);
   if(!Number.isSafeInteger(seed)||seed<1||seed>0x7fffffff-2000000||!Number.isInteger(trainSeeds)||trainSeeds<1||trainSeeds>100||!Number.isInteger(holdoutSeeds)||holdoutSeeds<1||holdoutSeeds>200)throw Error('Semillas o repeticiones fuera de rango.');
   if(!['beginner','intermediate','expert'].includes(difficulty))throw Error('Dificultad inválida.');
+  if(!Array.isArray(lockedIds)||lockedIds.some(id=>!lookup.has(id)))throw Error('Bloqueos inválidos.');
   const candidates=variants(deck,{count,maxChanges,seed,lockedIds,allowHyper}),ids=rivals.map(r=>r.id),rows=[],ranking=[],base={id:'BASE',deck:clone(deck),changes:[]},total=((candidates.length+1)*trainSeeds+2*holdoutSeeds)*rivals.length*2;
   let done=0;
   async function games(v,phase,n,start){
@@ -56,19 +57,19 @@ window.POKER_BLITZ_CALIBRATION=function({engine,cards}){
     try{const r=await engine.play({players:seat===1?[me,op]:[op,me],battleMode:'BLITZ',pokerDeckCount:1,seed:sd,maxRounds:60,summaryOnly:true,cancel});
      if(r.cancelled||cancel.cancelled)break;const p=r.players.find(x=>x.participantId==='study'),q=r.players.find(x=>x.participantId==='rival');row={...row,finished:+r.finished,incidents:r.incidents.length,win:r.finished&&r.winnerIds.includes(p.id)?1/r.winnerIds.length:0,margin:p.netChips-q.netChips,rounds:r.rounds};
     }catch(err){row.incidents=1;row.error=String(err.message||err);}
-    rows.push(row);batch.push(row);onProgress?.({done:++done,total,phase,variant:v.id});
+    rows.push(row);batch.push(row);done++;onProgress?.({done,total,phase,variant:v.id});
    }return batch;
   }
   const baseline=await games(base,'train',trainSeeds,seed);
   for(const v of candidates){if(cancel.cancelled)break;const trial=await games(v,'train',trainSeeds,seed),p=paired(baseline,trial,ids);ranking.push({id:v.id,changes:v.changes,validSeeds:p.seeds.length,baseline:p.base,candidate:p.candidate,improvement:p.improvement});}
   ranking.sort((a,b)=>(b.improvement??-Infinity)-(a.improvement??-Infinity)||a.id.localeCompare(b.id));
   // Lock the best training candidate BEFORE looking at the holdout. Never select another using holdout outcomes.
-  const best=ranking.find(r=>r.validSeeds===trainSeeds&&r.improvement>0),chosen=candidates.find(v=>v.id===best?.id);
+  const best=ranking.find(r=>r.validSeeds===trainSeeds&&r.improvement>1e-9),chosen=candidates.find(v=>v.id===best?.id);
   let validation=null,status=cancel.cancelled?'cancelled':'no-candidate';
   if(chosen&&!cancel.cancelled){const a=await games(base,'holdout',holdoutSeeds,seed+1000000),b=await games(chosen,'holdout',holdoutSeeds,seed+1000000),p=paired(a,b,ids),ci=interval(p,ids,seed+2000000),reasons=[];
    if(p.seeds.length!==holdoutSeeds)reasons.push('Bloques incompletos o con incidencias');
    if(holdoutSeeds<10||rivals.length<5)reasons.push('Muestra mínima: 10 semillas y 5 rivales');
-   if(p.improvement==null||p.improvement<=0)reasons.push('No mejora la distancia al equilibrio');
+   if(p.improvement==null||p.improvement<=1e-9)reasons.push('No mejora la distancia al equilibrio');
    if(!ci||ci[0]<=0)reasons.push('Intervalo exploratorio incluye cero');
    if(p.candidate&&(p.candidate.win<.35||p.candidate.win>.65))reasons.push('Tasa global fuera de 35–65%');
    if(p.base&&p.candidate&&p.candidate.byRival.some((v,i)=>Math.abs(v.win-.5)>Math.max(.35,Math.abs(p.base.byRival[i].win-.5)+.10)))reasons.push('Un emparejamiento se desequilibra');

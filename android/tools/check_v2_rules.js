@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const root=path.resolve(__dirname,'../..'),read=p=>fs.readFileSync(path.join(root,p),'utf8');
-const html=read('app-v2.1.2.html'),cards=JSON.parse(html.match(/window\.STARTER_CARDS\s*=\s*(\[[\s\S]*?\]);/)[1]);
+const html=read('app-v2.1.3.html'),cards=JSON.parse(html.match(/window\.STARTER_CARDS\s*=\s*(\[[\s\S]*?\]);/)[1]);
 global.window={};for(const p of ['assisted-effects-v212','assisted-links-v212','manual-game-rules-v212','simulation-engine-v212','default-decks-v212'])require(path.join(root,'presets',p+'.js'));
 const getCard=id=>cards.find(c=>c.id===id),cardType=c=>c?.type;
 assert.equal(cards.length,62);assert.equal(new Set(cards.map(c=>c.id)).size,62);
@@ -11,7 +11,7 @@ assert.equal(cards.filter(c=>c.type==='SUPER').length,39);assert.equal(cards.fil
 for(const c of cards)assert.equal(c.accentColor,c.cardClass==='PARTY'?'#18E0E5':'#76FF03');
 const deck=party.flatMap(c=>[c.id,c.id,c.id]),players=n=>Array.from({length:n},(_,i)=>({id:'party'+i,name:'J'+i,cardIds:deck,hyperCardIds:[]}));
 const fx=window.POKER_BLITZ_ASSISTED_EFFECTS({});for(const c of cards)assert(fx.supported(c.id),'Unsupported '+c.name);
-const engine=window.POKER_BLITZ_AUTOMATION({getCard,cardType,version:'2.1.2'});
+const engine=window.POKER_BLITZ_AUTOMATION({getCard,cardType,version:'2.1.3'});
 
 // Regressions: distinct cards in atomic swap; selected royal card survives payment.
 function fixture(){const state=()=>({hand:[],handOwners:[],drawPile:[],drawOwners:[],pokerHand:[],activeHyper:[],currentPhase:'MAIN',turnsTaken:0,chips:0});const g={mode:'ASSISTED',decks:[{id:'a',playerNumber:1},{id:'b',playerNumber:2}],states:{a:state(),b:state()},round:1,pokerDrawPile:[],activeIndex:0};let modal=null;const ctx={sim:()=>g,card:getCard,type:cardType,random:()=>0,shuffle:a=>a,log(){},toast(){},render(){},setModal:v=>modal=v,modal:()=>modal,esc:String,drawPoker:(pid,st)=>{const c=g.pokerDrawPile.shift();if(c)st.pokerHand.push(c);return c},manual:()=>({own(){},take(pid,i){const st=g.states[pid],cid=st.hand.splice(i,1)[0];return {cardId:cid,ownerId:st.handOwners.splice(i,1)[0]||pid}},giveBack(){}}),links:()=>({protectedCard:(pid,c)=>!!c.protected,onPokerOut:(pid,out)=>g.pokerDrawPile.push(...out),cleanup(){}})};return {g,fx:window.POKER_BLITZ_ASSISTED_EFFECTS(ctx)}}
@@ -31,6 +31,8 @@ async function run(){
  for(const seed of [41,62,90]){const r=await engine.play({players:valid.slice(0,2),battleMode:'BLITZ',pokerDeckCount:1,seed,maxRounds:12});assert.equal(r.battleMode,'BLITZ');assert(!r.incidents.some(x=>/Integridad/.test(x)),JSON.stringify(r.incidents));games++;events+=r.eventsCount;}
  const c={players:players(4),battleMode:'PARTY',pokerDeckCount:1,seed:81,maxRounds:8};const a=await engine.play(c),b=await engine.play(c);assert.deepEqual(a.players.map(p=>[p.id,p.chips]),b.players.map(p=>[p.id,p.chips]));
  require(path.join(root,'presets','balance-experiments-v212.js'));const xp=window.POKER_BLITZ_EXPERIMENTS({engine,cards});const exp=await xp.compare({deck:valid[0],opponent:valid[1],changesA:{slot:'P:0',id:'catalog_v3_041'},changesB:{slot:'P:1',id:'catalog_v3_070'},seed:18000,repeats:1});assert.equal(exp.rows.length,8);assert.equal(exp.matchedBlocks,2);assert.equal(exp.discardedBlocks,0);
- console.log('PASS V2.1.2: '+games+' partidas, '+events+' eventos, 62 efectos registrados y semilla repetible.');
+ require(path.join(root,'presets','deck-calibration-v213.js'));const cal=window.POKER_BLITZ_CALIBRATION({engine,cards}),before=JSON.stringify(valid[10]),variants=cal.variants(valid[10],{count:5,maxChanges:3,seed:42,lockedIds:['catalog_v3_072'],allowHyper:true});assert.equal(variants.length,5);assert.deepEqual(variants,cal.variants(valid[10],{count:5,maxChanges:3,seed:42,lockedIds:['catalog_v3_072'],allowHyper:true}));for(const v of variants){assert(cal.validate(v.deck));assert(v.deck.hyperCardIds.includes('catalog_v3_072'));assert.equal(v.deck.cardIds.length,valid[10].cardIds.length);}
+ const calibration=await cal.run({deck:valid[10],rivals:[valid[0],valid[2],valid[4]],count:3,maxChanges:3,seed:23000,trainSeeds:2,holdoutSeeds:3});assert.equal(calibration.done,calibration.rows.length);assert.equal(calibration.done,84);assert.equal(calibration.status,'not-validated');assert.equal(JSON.stringify(valid[10]),before);assert(calibration.rows.every(r=>r.finished&&!r.incidents));assert(calibration.rows.filter(r=>r.phase==='holdout').every(r=>r.seed>=1023000));assert(calibration.rows.filter(r=>r.phase==='train').every(r=>r.seed<1023000));
+ console.log('PASS V2.1.3: '+games+' partidas, '+events+' eventos, 62 efectos registrados y semilla repetible.');
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

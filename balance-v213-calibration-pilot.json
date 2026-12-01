@@ -363,7 +363,7 @@
         }
       ]
     },
-    "improvement": 1.1102230246251565e-16,
+    "improvement": 0,
     "ci": [
       -0.24999999999999997,
       0.19444444444444448
@@ -371,6 +371,7 @@
     "validSeeds": 3,
     "reasons": [
       "Muestra mínima: 10 semillas y 5 rivales",
+      "No mejora la distancia al equilibrio",
       "Intervalo exploratorio incluye cero",
       "Un emparejamiento se desequilibra"
     ]
@@ -1469,7 +1470,7 @@
       "rounds": 8
     }
   ],
-  "done": 0,
+  "done": 84,
   "total": 84,
   "cancelled": false
 }

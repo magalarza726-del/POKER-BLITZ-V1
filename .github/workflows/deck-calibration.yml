@@ -1,0 +1,53 @@
+name: Deck calibration (research)
+on:
+  workflow_dispatch:
+    inputs:
+      deck:
+        description: 'Nombre inicial del deck oficial'
+        default: Soldado
+        required: true
+        type: string
+      candidates:
+        description: 'Variantes candidatas (1–100)'
+        default: '8'
+        required: true
+        type: string
+      training_seeds:
+        description: 'Semillas de entrenamiento'
+        default: '3'
+        required: true
+        type: string
+      validation_seeds:
+        description: 'Semillas de validación'
+        default: '10'
+        required: true
+        type: string
+      seed:
+        description: 'Semilla inicial'
+        default: '17000'
+        required: true
+        type: string
+jobs:
+  calibration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run calibration (no deck changes)
+        env:
+          DECK: ${{ inputs.deck }}
+          CANDIDATES: ${{ inputs.candidates }}
+          TRAIN: ${{ inputs.training_seeds }}
+          HOLDOUT: ${{ inputs.validation_seeds }}
+          SEED: ${{ inputs.seed }}
+        run: node android/tools/calibrate_deck.js "$DECK" "$CANDIDATES" "$TRAIN" "$HOLDOUT" "$SEED" calibration-result.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: deck-calibration-result
+          path: calibration-result.json
+          if-no-files-found: error
