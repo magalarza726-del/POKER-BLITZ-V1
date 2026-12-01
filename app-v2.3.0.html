@@ -208,7 +208,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}bu
 <link rel="stylesheet" href="presets/blitz-redesign.css?v=custom-test-textures-v9-20261029">
 <link rel="stylesheet" href="presets/main-menu.css?v=single-static-cover-v6-20261030">
 <script src="presets/default-decks-v220.js?v=presets-11-verified-v11-20261028"></script>
-<script src="presets/manual-game-rules-v212.js?v=2.2.0"></script>
+<script src="presets/manual-game-rules-v230.js?v=2.3.0"></script>
 <script src="presets/assisted-effects-v220-agency.js?v=2.2.0"></script>
 <script src="presets/assisted-links-v214.js?v=2.2.0"></script>
 <script src="presets/simulation-engine-v220-agency.js?v=2.2.0"></script>
@@ -1146,6 +1146,166 @@ window.STARTER_CARDS = [
     "archetype": "Duelo de información",
     "experimental": true,
     "manualOnly": true
+  },
+  {
+    "id": "catalog_v3_107",
+    "name": "PARES DE ECO",
+    "description": "Durante tu turno, dos cartas forman un Par si tienen igual valor o igual símbolo. Cobra dos Pares disjuntos juntos (4 cartas) por 1 ficha en total. Reemplaza el cobro normal de Par; cuenta como un solo Par.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Par",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Par",
+    "frequency": "frecuente",
+    "payout": 1,
+    "cardCount": 4
+  },
+  {
+    "id": "catalog_v3_108",
+    "name": "PAR DE SANGRE",
+    "description": "Durante tu turno solo puedes cobrar un Par de igual valor y dos símbolos distintos del mismo color. Cada Par válido vale 2 fichas en lugar de 1.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Par",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Par",
+    "frequency": "raro",
+    "payout": 2,
+    "cardCount": 2
+  },
+  {
+    "id": "catalog_v3_109",
+    "name": "TRÍO DE MARCHA",
+    "description": "Durante tu turno, un Trío puede ser de igual valor o de 3 valores consecutivos del mismo símbolo (As bajo o alto, sin circularidad). Cada Trío válido vale 2 fichas en lugar de 3.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Trío",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Trío",
+    "frequency": "frecuente",
+    "payout": 2,
+    "cardCount": 3
+  },
+  {
+    "id": "catalog_v3_110",
+    "name": "TRÍO DE LOS CIMIENTOS",
+    "description": "Durante tu turno solo puedes cobrar un Trío de igual valor entre 2 y 6. Cada Trío válido vale 7 fichas en lugar de 3.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Trío",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Trío",
+    "frequency": "raro",
+    "payout": 7,
+    "cardCount": 3
+  },
+  {
+    "id": "catalog_v3_111",
+    "name": "ESCALERA QUEBRADA",
+    "description": "Durante tu turno, una Escalera puede tener 5 valores distintos dentro de 6 valores consecutivos (As bajo o alto, sin circularidad). Cada Escalera válida vale 2 fichas en lugar de 5.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Escalera",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Escalera",
+    "frequency": "frecuente",
+    "payout": 2,
+    "cardCount": 5
+  },
+  {
+    "id": "catalog_v3_112",
+    "name": "ESCALERA DE ACERO",
+    "description": "Durante tu turno solo puedes cobrar una Escalera ordinaria si al menos 4 de sus 5 cartas son del mismo color. Cada Escalera válida vale 12 fichas en lugar de 5.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Escalera",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Escalera",
+    "frequency": "raro",
+    "payout": 12,
+    "cardCount": 5
+  },
+  {
+    "id": "catalog_v3_113",
+    "name": "COLOR DE ALIANZA",
+    "description": "Durante tu turno, un Color puede tener 5 cartas del mismo símbolo o 4 de un símbolo y una del otro símbolo del mismo color. Cada Color válido vale 1 ficha en lugar de 5.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Color",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Color",
+    "frequency": "frecuente",
+    "payout": 1,
+    "cardCount": 5
+  },
+  {
+    "id": "catalog_v3_114",
+    "name": "COLOR AUSTERO",
+    "description": "Durante tu turno solo puedes cobrar un Color de un mismo símbolo sin Ases ni Reyes. Cada Color válido vale 14 fichas en lugar de 5.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Color",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Color",
+    "frequency": "raro",
+    "payout": 14,
+    "cardCount": 5
+  },
+  {
+    "id": "catalog_v3_115",
+    "name": "PÓKER HÍBRIDO",
+    "description": "Durante tu turno, un Póker puede ser de 4 cartas de igual valor, o 3 de igual valor con símbolos distintos y una de valor adyacente del cuarto símbolo (As bajo o alto, sin circularidad). Cada Póker válido vale 2 fichas en lugar de 7.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Póker",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Póker",
+    "frequency": "frecuente",
+    "payout": 2,
+    "cardCount": 4
+  },
+  {
+    "id": "catalog_v3_116",
+    "name": "PÓKER DE LOS SEIS",
+    "description": "Durante tu turno solo puedes cobrar un Póker de igual valor entre 2 y 7, con los cuatro símbolos distintos. Cada Póker válido vale 15 fichas en lugar de 7.",
+    "accentColor": "#76FF03",
+    "asset": "",
+    "cardClass": "BATTLE",
+    "type": "HYPER",
+    "archetype": "Frecuencia · Póker",
+    "experimental": true,
+    "manualOnly": true,
+    "comboFamily": "Póker",
+    "frequency": "raro",
+    "payout": 15,
+    "cardCount": 4
   }
 ];
 
@@ -1191,7 +1351,7 @@ window.STARTER_CARDS = [
 
   const APP_VERSION = '2.3.0';
   const RULES_SECTIONS = [
-    {title:'0. Modalidades V2',html:'<p>Blitz Party: mazo general de 84 PWC (28 tipos × 3), sin HyperCards ni encantamientos. Blitz Battle: decks individuales, catálogo completo de 92 cartas (30 experimentales de resolución manual), Hyper Zone. Party permite metas 15, 20 (estándar) o 30. Battle conserva 30. La deuda pendiente se resta para verificar victoria. El color indica clase; el icono indica tipo.</p>'},
+    {title:'0. Modalidades V2',html:'<p>Blitz Party: mazo general de 84 PWC (28 tipos × 3), sin HyperCards ni encantamientos. Blitz Battle: decks individuales, catálogo completo de 102 cartas (40 experimentales), Hyper Zone. Solo una HyperCard modificadora por tipo de combinación activa; 107–116 sustituyen su condición y pago normal durante el turno. Los cobros modificados se validan en Manual Completo; los otros efectos nuevos se resuelven manualmente. Party permite metas 15, 20 (estándar) o 30. Battle conserva 30. La deuda pendiente se resta para verificar victoria. El color indica clase; el icono indica tipo.</p>'},
     {title:"1. Objetivo",html:`<p>Alcanza la meta de fichas y termina la ronda con más fichas que tus rivales.</p>`},
     {title:"2. Preparación",html:`<p>En Party, baraja las 84 PWC en un único mazo y usa la pila de descarte común. En Battle, construye un Power Deck de 20 + 2H a 30 + 2H SuperCards o CounterCards (H = HyperCards, hasta tres) (máximo tres copias de cada carta). Elige hasta tres HyperCards diferentes, con una copia de cada una; no afectan al tamaño del Power Deck. Mano inicial: cuatro Power Cards y siete Poker Cards.</p>`},
     {title:"3. Turno único",html:`<p>Al comienzo, roba Power Cards hasta cuatro, además de las adicionales por efectos. Durante el turno, juega o descarta Power Cards, activa HyperCards y cobra combinaciones libremente, sin reposición inmediata. Al terminar, repón Poker Cards hasta siete en total, incluidas las encantadas, y aplica efectos de fin de turno.</p>`},
@@ -1449,7 +1609,7 @@ window.STARTER_CARDS = [
   }
   function makeAutoEngine(){
     const base=window.POKER_BLITZ_AUTOMATION({getCard,cardType,version:APP_VERSION});
-    return {play:async(config,onProgress)=>{if((config.players||[]).some(usesExpansion))throw Error('Las 30 cartas experimentales V2.3.0 requieren resolución manual. Usa un deck del catálogo anterior para simular.');return base.play({...config,players:(config.players||[]).map(deck=>({
+    return {play:async(config,onProgress)=>{if((config.players||[]).some(usesExpansion))throw Error('Las 40 cartas experimentales V2.3.0 requieren resolución manual. Usa un deck del catálogo anterior para simular.');return base.play({...config,players:(config.players||[]).map(deck=>({
       ...deck,aiPolicy:Object.prototype.hasOwnProperty.call(deck,'aiPolicy')?deck.aiPolicy:trainedPolicy(deck)
     }))},onProgress)}};
   }
@@ -1872,7 +2032,7 @@ window.STARTER_CARDS = [
     const f=state.cards.filter(c=>(c.name+' '+c.description).toLowerCase().includes(libraryQuery.toLowerCase())&&typeMatches(c,libraryTypeFilter));
     if(!selectedCardId||!f.some(c=>c.id===selectedCardId)) selectedCardId=f[0]?.id||null;
     const selected=getCard(selectedCardId);
-    return `<main class="app-shell">${appBar('Mis cartas',{back:true})}<div class="small muted" style="padding:5px 10px">92 cartas oficiales del catálogo · 30 experimentales Battle (077–106) de resolución manual. <a href="catalogo-v230.html">Imprimir catálogo completo</a>.</div><div class="toolbar"><div class="search">${icon('search')}<input id="librarySearch" value="${esc(libraryQuery)}" placeholder="Buscar cartas..."></div><select id="libraryTypeFilter" class="type-filter">${typeFilterOptions(libraryTypeFilter)}</select><button class="btn primary rules-button" data-action="rules">${icon('cards')} Ver reglas</button></div><section class="cards-layout"><div class="card-grid-scroll"><div class="card-grid">${f.length?f.map(c=>`<article class="card-cell ${selectedCardId===c.id?'selected':''}" data-action="select-card" data-id="${c.id}"><div class="card-preview-wrap">${cardHTML(c)}</div><div class="cell-actions"><button data-action="edit-card" data-id="${c.id}" title="Editar">${icon('edit')}</button><button data-action="delete-card" data-id="${c.id}" title="Eliminar">${icon('trash')}</button></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">No hay cartas que coincidan con este filtro.</div>`}</div></div><aside class="panel card-detail">${selected?`<div class="detail-preview-wrap">${cardHTML(selected)}</div><div class="detail-actions two"><button class="btn primary" data-action="edit-card" data-id="${selected.id}">${icon('edit')} Editar</button><button class="btn" data-action="delete-card" data-id="${selected.id}">${icon('trash')} Eliminar</button></div>`:`<div class="empty">Sin cartas</div>`}</aside></section></main>`;
+    return `<main class="app-shell">${appBar('Mis cartas',{back:true})}<div class="small muted" style="padding:5px 10px">102 cartas oficiales del catálogo · 40 experimentales Battle (077–116) · efectos manuales; las 10 reglas de frecuencia validan cobros en modo manual. <a href="catalogo-v230.html">Imprimir catálogo completo</a>.</div><div class="toolbar"><div class="search">${icon('search')}<input id="librarySearch" value="${esc(libraryQuery)}" placeholder="Buscar cartas..."></div><select id="libraryTypeFilter" class="type-filter">${typeFilterOptions(libraryTypeFilter)}</select><button class="btn primary rules-button" data-action="rules">${icon('cards')} Ver reglas</button></div><section class="cards-layout"><div class="card-grid-scroll"><div class="card-grid">${f.length?f.map(c=>`<article class="card-cell ${selectedCardId===c.id?'selected':''}" data-action="select-card" data-id="${c.id}"><div class="card-preview-wrap">${cardHTML(c)}</div><div class="cell-actions"><button data-action="edit-card" data-id="${c.id}" title="Editar">${icon('edit')}</button><button data-action="delete-card" data-id="${c.id}" title="Eliminar">${icon('trash')}</button></div></article>`).join(''):`<div class="empty" style="grid-column:1/-1">No hay cartas que coincidan con este filtro.</div>`}</div></div><aside class="panel card-detail">${selected?`<div class="detail-preview-wrap">${cardHTML(selected)}</div><div class="detail-actions two"><button class="btn primary" data-action="edit-card" data-id="${selected.id}">${icon('edit')} Editar</button><button class="btn" data-action="delete-card" data-id="${selected.id}">${icon('trash')} Eliminar</button></div>`:`<div class="empty">Sin cartas</div>`}</aside></section></main>`;
   }
   function renderDecks(){return `<main class="app-shell">${appBar('Mis decks',{back:true})}<div class="decks-list"><button class="btn primary" data-action="new-deck">${icon('plus')} Nuevo deck</button>${state.decks.length?state.decks.map(d=>`<div class="deck-row" data-action="open-deck" data-id="${d.id}">${deckCharacterHTML(d,'deck-row-avatar')}<div class="grow"><div class="name">${esc(d.name)}</div><div class="muted">${d.cardIds.length} cartas${d.description?' · '+esc(d.description):''}</div><div class="small" style="color:${deckIsLegal(d)?'#067a55':'#a34c00'}">${deckIsLegal(d)?'Deck válido para jugar':('Incompleto: faltan '+Math.max(0,20+2*(d.hyperCardIds||[]).length-d.cardIds.length)+' Power Cards oficiales')}</div>
 ${characterDialogueHTML(d,'','deck-row-dialogue')}</div><button class="icon-btn" data-action="delete-deck" data-id="${d.id}">${icon('trash')}</button></div>`).join(''):`<div class="empty">Todavía no hay decks. Crea uno para organizar tus cartas.</div>`}</div></main>`}
@@ -1962,7 +2122,7 @@ function syncAutoSetup(){
           <select id="auto-mode">${SIMULATION_OPTIONS.map(([key,title])=>`<option value="${key}" ${mode===key?'selected':''}>${title}</option>`).join('')}</select>
           <p class="small muted">${SIMULATION_OPTIONS.find(item=>item[0]===mode)?.[2]||''}</p>
           ${mode==='NEW_DECK'?'<p class="small muted">J1 comienza como proyecto vacío. El generador debe construir un deck legal antes de su primera partida; el resto permanece como rivales.</p>':''}
-          <p class="small muted">La expansión Battle 077–106 todavía no está habilitada para IA. Usa decks de las 62 cartas anteriores. Las partidas se juegan sin intervención. Hasta 50 partidas se conservan los eventos completos; los lotes mayores presentan estadísticas resumidas para controlar la memoria.</p>${incomplete.length?`<p class="small" style="color:#a34c00">${incomplete.length} decks incompletos no participan en la simulación. Puedes completarlos manualmente.</p>`:''}
+          <p class="small muted">La expansión Battle 077–116 todavía no está habilitada para IA. Usa decks de las 62 cartas anteriores. Las partidas se juegan sin intervención. Hasta 50 partidas se conservan los eventos completos; los lotes mayores presentan estadísticas resumidas para controlar la memoria.</p>${incomplete.length?`<p class="small" style="color:#a34c00">${incomplete.length} decks incompletos no participan en la simulación. Puedes completarlos manualmente.</p>`:''}
           <label for="auto-games-count" style="display:block;margin:12px 0 5px;font-weight:bold">Número de partidas (1–1000)</label>
           <input id="auto-games-count" type="number" inputmode="numeric" min="1" max="1000" step="1" value="${autoSetup.gamesCount}" style="width:160px;max-width:100%;padding:10px;border:1px solid #9ca3af;border-radius:8px" aria-describedby="auto-games-hint">
           <p id="auto-games-hint" class="small muted">El contador llega a 1000 partidas principales. Los motores de aprendizaje pueden jugar partidas adicionales de evaluación. Rotamos los asientos y usamos semillas reproducibles.</p>
@@ -2908,6 +3068,8 @@ function syncAutoSetup(){
     if(!cid||s.currentPhase!=='MAIN'||(s.hyperDeniedThisTurn||[]).includes(cid))return;
     if(sim.gameClass==='PARTY'||cid==='catalog_v3_071'&&s.loanDue!=null)return toast('HyperCard no disponible.');
     if((s.usedHyperThisTurn||[]).includes(cid)||s.activeHyper.length>=3)return;
+    const family=id=>({ 'catalog_v3_095':'Escalera','catalog_v3_096':'Par','catalog_v3_107':'Par','catalog_v3_108':'Par','catalog_v3_109':'Trío','catalog_v3_110':'Trío','catalog_v3_111':'Escalera','catalog_v3_112':'Escalera','catalog_v3_113':'Color','catalog_v3_114':'Color','catalog_v3_115':'Póker','catalog_v3_116':'Póker'})[id];
+    if(family(cid)&&s.activeHyper.some(i=>family(s.hand[i])===family(cid)))return toast('Solo una HyperCard modificadora de la misma combinación puede estar activa.');
     if(sim.mode==='ASSISTED'&&!assistedEffects.supported(cid))return toast('Este efecto no está implementado.');
     if(sim.mode==='ASSISTED'){const i=s.hand.length;s.hand.push(cid);s.handOwners.push(d.id);const valid=assistedEffects.canPlay(cid,d.id)&&(!assistedLinks.supported.has(cid.slice(-3))||assistedLinks.eligible(d.id,i));s.hand.pop();s.handOwners.pop();if(!valid)return toast('No se cumplen los requisitos de la HyperCard.');}
     const possibleCounter=sim.decks.some(p=>p.id!==d.id&&(!sim.eligiblePlayers||sim.eligiblePlayers.includes(p.id))&&sim.states[p.id]?.hand?.some((id,i)=>
