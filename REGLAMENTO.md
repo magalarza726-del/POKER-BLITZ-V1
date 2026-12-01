@@ -37,3 +37,6 @@ No modifica reglas ni efectos de V2.1.2. Calibración Battle compara variantes l
 
 ## V2.1.4 — Reglas Antiguas
 Solo se activa si existe al menos una PKC propia no protegida y una PKC en el mazo. Intercambiar toda la mano no protegida requiere suficientes cartas de reemplazo y una PWC. Los reemplazos se roban antes de devolver las cartas entregadas, para evitar recuperarlas durante ese mismo intercambio. No cambia el catálogo ni los decks.
+
+## V2.2.0 — Diversidad estratégica
+Pequeño Torbellino: cada jugador entrega simultáneamente una PKC no protegida al de su derecha si dispone de una. Quien activa la carta elige su propia entrega; las demás son aleatorias. No se generan PKC adicionales. Los cobros conservan 1/3/5/5/7. Némesis conserva sus CounterCards emblemáticas y reduce generación de recursos/cobros directos; Vórtice modifica una Counter y una Hyper. Los demás decks se mantienen. El motor de IA distingue ruta de escalera de ruta de Color y evalúa cartas reveladas por su contribución a la mano.

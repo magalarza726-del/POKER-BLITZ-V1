@@ -62,9 +62,9 @@ def vendorSources = [
 // Se empaquetan junto con las cartas, retratos y el motor del juego.
 tasks.register('prepareOfflineWeb') {
     inputs.file(new File(repoRoot, 'index.html'))
-    inputs.file(new File(repoRoot, 'balance-lab-v214.html'))
-    inputs.file(new File(repoRoot, 'balance-experiments-v214.html'))
-    inputs.file(new File(repoRoot, 'balance-calibration-v214.html'))
+    inputs.file(new File(repoRoot, 'balance-lab-v220.html'))
+    inputs.file(new File(repoRoot, 'balance-experiments-v220.html'))
+    inputs.file(new File(repoRoot, 'balance-calibration-v220.html'))
     inputs.file(webSource)
     inputs.dir(new File(repoRoot, 'presets'))
     inputs.dir(new File(repoRoot, 'assets'))
@@ -185,12 +185,12 @@ tasks.register('prepareOfflineWeb') {
             into generatedWeb
         }
         copy {
-            from new File(repoRoot, 'balance-lab-v214.html')
-            from new File(repoRoot, 'balance-experiments-v214.html')
-            from new File(repoRoot, 'balance-calibration-v214.html')
+            from new File(repoRoot, 'balance-lab-v220.html')
+            from new File(repoRoot, 'balance-experiments-v220.html')
+            from new File(repoRoot, 'balance-calibration-v220.html')
             into generatedWeb
         }
-        ['balance-lab-v214.html','balance-experiments-v214.html','balance-calibration-v214.html'].each { name ->
+        ['balance-lab-v220.html','balance-experiments-v220.html','balance-calibration-v220.html'].each { name ->
             def localLab = new File(generatedWeb, name)
             def content = localLab.getText('UTF-8').replaceFirst('</head>', '<script src="pokerblitz-android.js"></script></head>')
             localLab.setText(content, 'UTF-8')

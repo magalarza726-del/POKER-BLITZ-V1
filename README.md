@@ -1,3 +1,10 @@
+# V2.2.0 — Diversidad estratégica y balance
+
+- Se conserva el catálogo de 62 cartas; Pequeño Torbellino permite elegir la entrega del activador. Los valores de cobro no cambian.
+- Némesis y Vórtice: ajustes de listas, sin retirar las cartas emblemáticas. Sibaris y Midas se mantienen hasta obtener evidencia adicional. Migración preserva decks personalizados.
+- IA: selección contextual de cartas reveladas y separación del valor de escaleras y palos. La calibración masiva de 59.400 duelos (V2.1.3) fue seguida de pruebas en V2.1.4 y prototipos V2.2.0.
+- [Informe de investigación](research/V220-FINDINGS.md) · [validación final](research/v220-release-validation.json).
+
 # V2.1.4 — Corrección de Reglas Antiguas
 
 Se corrige elegibilidad e intercambio de PKC. Ocho regresiones completadas sin incidencias, incluidas cuatro partidas que fallaron con una política de IA experimental. El estudio masivo `Full deck calibration V2.1.3` permanece congelado en el motor previo; sus propuestas deben volver a validarse con V2.1.4 antes de modificar decks. No se añade ninguna carta ni se aplica la política experimental.
