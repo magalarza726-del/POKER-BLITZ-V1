@@ -1,0 +1,198 @@
+[
+  {
+    "mode": "Party",
+    "n": 2,
+    "seed": 17,
+    "rounds": 10,
+    "finished": true,
+    "events": 284,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 2,
+    "seed": 31,
+    "rounds": 13,
+    "finished": true,
+    "events": 319,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 2,
+    "seed": 51,
+    "rounds": 6,
+    "finished": true,
+    "events": 220,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 4,
+    "seed": 17,
+    "rounds": 10,
+    "finished": true,
+    "events": 623,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 4,
+    "seed": 31,
+    "rounds": 5,
+    "finished": true,
+    "events": 336,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 4,
+    "seed": 51,
+    "rounds": 8,
+    "finished": true,
+    "events": 529,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 7,
+    "seed": 17,
+    "rounds": 7,
+    "finished": true,
+    "events": 826,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 7,
+    "seed": 31,
+    "rounds": 5,
+    "finished": true,
+    "events": 601,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 7,
+    "seed": 51,
+    "rounds": 5,
+    "finished": true,
+    "events": 624,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 10,
+    "seed": 17,
+    "rounds": 6,
+    "finished": true,
+    "events": 909,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 10,
+    "seed": 31,
+    "rounds": 4,
+    "finished": true,
+    "events": 800,
+    "inc": []
+  },
+  {
+    "mode": "Party",
+    "n": 10,
+    "seed": 51,
+    "rounds": 5,
+    "finished": true,
+    "events": 861,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99000,
+    "rounds": 12,
+    "finished": true,
+    "events": 418,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99001,
+    "rounds": 9,
+    "finished": true,
+    "events": 386,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99002,
+    "rounds": 5,
+    "finished": true,
+    "events": 259,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99003,
+    "rounds": 9,
+    "finished": true,
+    "events": 280,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99004,
+    "rounds": 6,
+    "finished": true,
+    "events": 264,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99005,
+    "rounds": 12,
+    "finished": true,
+    "events": 506,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99006,
+    "rounds": 12,
+    "finished": true,
+    "events": 551,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99007,
+    "rounds": 9,
+    "finished": true,
+    "events": 372,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99008,
+    "rounds": 10,
+    "finished": true,
+    "events": 389,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99009,
+    "rounds": 11,
+    "finished": true,
+    "events": 358,
+    "inc": []
+  },
+  {
+    "mode": "Battle",
+    "seed": 99010,
+    "rounds": 12,
+    "finished": true,
+    "events": 423,
+    "inc": []
+  }
+]
