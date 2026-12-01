@@ -453,7 +453,7 @@ window.POKER_BLITZ_DEFAULT_DECKS = [
       "catalog_v3_016",
       "catalog_v3_016",
       "catalog_v3_021",
-      "catalog_v3_017",
+      "catalog_v3_070",
       "catalog_v3_017",
       "catalog_v3_026",
       "catalog_v3_031",
@@ -463,7 +463,7 @@ window.POKER_BLITZ_DEFAULT_DECKS = [
       "catalog_v3_033",
       "catalog_v3_034",
       "catalog_v3_034",
-      "catalog_v3_039",
+      "catalog_v3_022",
       "catalog_v3_041",
       "catalog_v3_053",
       "catalog_v3_053",
@@ -484,9 +484,9 @@ window.POKER_BLITZ_DEFAULT_DECKS = [
     "characterFocusX": 50,
     "characterFocusY": 50,
     "hyperCardIds": [
-      "catalog_v3_035",
+      "catalog_v3_001",
       "catalog_v3_025",
-      "catalog_v3_044"
+      "catalog_v3_030"
     ]
   },
   {

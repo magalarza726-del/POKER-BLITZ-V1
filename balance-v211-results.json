@@ -1,0 +1,324 @@
+{
+  "batches": [
+    {
+      "base": 32000,
+      "stats": [
+        {
+          "name": "Sibaris",
+          "wins": 9,
+          "n": 20,
+          "points": 525
+        },
+        {
+          "name": "Midas",
+          "wins": 10,
+          "n": 20,
+          "points": 567
+        },
+        {
+          "name": "Vórtice",
+          "wins": 13,
+          "n": 20,
+          "points": 589
+        },
+        {
+          "name": "Fortuna",
+          "wins": 9,
+          "n": 20,
+          "points": 546
+        },
+        {
+          "name": "Astra",
+          "wins": 8,
+          "n": 20,
+          "points": 544
+        },
+        {
+          "name": "Némesis",
+          "wins": 12,
+          "n": 20,
+          "points": 576
+        },
+        {
+          "name": "Arkan",
+          "wins": 10,
+          "n": 20,
+          "points": 536
+        },
+        {
+          "name": "Aceron",
+          "wins": 10,
+          "n": 20,
+          "points": 540
+        },
+        {
+          "name": "Regulus",
+          "wins": 12,
+          "n": 20,
+          "points": 562
+        },
+        {
+          "name": "Maverick",
+          "wins": 9,
+          "n": 20,
+          "points": 518
+        },
+        {
+          "name": "Soldado de las Mil Batallas - Tier 0",
+          "wins": 8,
+          "n": 20,
+          "points": 534
+        }
+      ],
+      "rounds": 1026,
+      "events": 40972,
+      "issues": [],
+      "finished": 110
+    },
+    {
+      "base": 79000,
+      "stats": [
+        {
+          "name": "Sibaris",
+          "wins": 7,
+          "n": 20,
+          "points": 505
+        },
+        {
+          "name": "Midas",
+          "wins": 11,
+          "n": 20,
+          "points": 537
+        },
+        {
+          "name": "Vórtice",
+          "wins": 16,
+          "n": 20,
+          "points": 633
+        },
+        {
+          "name": "Fortuna",
+          "wins": 10,
+          "n": 20,
+          "points": 555
+        },
+        {
+          "name": "Astra",
+          "wins": 12,
+          "n": 20,
+          "points": 574
+        },
+        {
+          "name": "Némesis",
+          "wins": 13,
+          "n": 20,
+          "points": 589
+        },
+        {
+          "name": "Arkan",
+          "wins": 11,
+          "n": 20,
+          "points": 533
+        },
+        {
+          "name": "Aceron",
+          "wins": 5,
+          "n": 20,
+          "points": 474
+        },
+        {
+          "name": "Regulus",
+          "wins": 10,
+          "n": 20,
+          "points": 589
+        },
+        {
+          "name": "Maverick",
+          "wins": 10,
+          "n": 20,
+          "points": 507
+        },
+        {
+          "name": "Soldado de las Mil Batallas - Tier 0",
+          "wins": 5,
+          "n": 20,
+          "points": 489
+        }
+      ],
+      "rounds": 1013,
+      "events": 40395,
+      "issues": [],
+      "finished": 110
+    }
+  ],
+  "party": [
+    {
+      "goal": 15,
+      "n": 2,
+      "rds": [
+        8,
+        9,
+        6,
+        5,
+        7
+      ],
+      "events": 1072,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 15,
+      "n": 4,
+      "rds": [
+        5,
+        4,
+        6,
+        6,
+        6
+      ],
+      "events": 1674,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 15,
+      "n": 7,
+      "rds": [
+        4,
+        5,
+        4,
+        6,
+        4
+      ],
+      "events": 2675,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 15,
+      "n": 10,
+      "rds": [
+        4,
+        3,
+        4,
+        3,
+        3
+      ],
+      "events": 2865,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 20,
+      "n": 2,
+      "rds": [
+        10,
+        13,
+        6,
+        5,
+        8
+      ],
+      "events": 1265,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 20,
+      "n": 4,
+      "rds": [
+        10,
+        5,
+        8,
+        6,
+        9
+      ],
+      "events": 2404,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 20,
+      "n": 7,
+      "rds": [
+        6,
+        5,
+        5,
+        6,
+        7
+      ],
+      "events": 3488,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 20,
+      "n": 10,
+      "rds": [
+        6,
+        6,
+        5,
+        4,
+        4
+      ],
+      "events": 4373,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 30,
+      "n": 2,
+      "rds": [
+        13,
+        23,
+        15,
+        14,
+        14
+      ],
+      "events": 2017,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 30,
+      "n": 4,
+      "rds": [
+        12,
+        8,
+        10,
+        11,
+        13
+      ],
+      "events": 3571,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 30,
+      "n": 7,
+      "rds": [
+        8,
+        9,
+        7,
+        8,
+        8
+      ],
+      "events": 4650,
+      "issues": [],
+      "done": 5
+    },
+    {
+      "goal": 30,
+      "n": 10,
+      "rds": [
+        8,
+        6,
+        8,
+        7,
+        6
+      ],
+      "events": 6515,
+      "issues": [],
+      "done": 5
+    }
+  ]
+}
