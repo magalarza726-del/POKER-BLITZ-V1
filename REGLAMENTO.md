@@ -1,4 +1,4 @@
-# POKER BLITZ V2.1.1 — Reglamento
+# POKER BLITZ V2.1.2 — Reglamento
 
 ## Modalidades
 - **Blitz Party**: 28 cartas distintas (23 Super, 5 Counter), tres copias de cada una: 84 Power Cards en un único mazo compartido. No hay HyperCards, Hyper Zone ni encantamientos. No se construyen decks.
@@ -28,3 +28,6 @@ El texto oficial de los 62 efectos está en app-v2.1.0.html. Las doce nuevas car
 
 ## V2.1.1
 62 cartas conservadas. Listas oficiales recalibradas de Vórtice, Fortuna, Astra, Arkan, Maverick y Soldado. La Última Palabra usa orden circular en simulación; Secuaz selecciona por fichas y tamaño de mano públicos y puede fallar si no hay carta copiable. Balance Lab informa cobros ordinarios y permite sustituciones controladas y matrices factoriales en Battle. El efecto de una carta depende del deck, controles, rivales y política.
+
+## V2.1.2 — Consistencia
+El mazo compartido se rebaraja únicamente al intentar robar con el mazo vacío. Los intercambios aleatorios múltiples se realizan con cartas distintas de las manos originales. Números Reales permite elegir la carta numérica y la figura, conserva la carta seleccionada al pagar el coste y la protege hasta finalizar el turno. Artimaña/Caballero conservan al menos una carta cobrable al pagar. Las mediciones factoriales solo incluyen semillas con ambos asientos válidos.

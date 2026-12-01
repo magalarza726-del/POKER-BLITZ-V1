@@ -62,8 +62,8 @@ def vendorSources = [
 // Se empaquetan junto con las cartas, retratos y el motor del juego.
 tasks.register('prepareOfflineWeb') {
     inputs.file(new File(repoRoot, 'index.html'))
-    inputs.file(new File(repoRoot, 'balance-lab-v211.html'))
-    inputs.file(new File(repoRoot, 'balance-experiments-v211.html'))
+    inputs.file(new File(repoRoot, 'balance-lab-v212.html'))
+    inputs.file(new File(repoRoot, 'balance-experiments-v212.html'))
     inputs.file(webSource)
     inputs.dir(new File(repoRoot, 'presets'))
     inputs.dir(new File(repoRoot, 'assets'))
@@ -184,8 +184,8 @@ tasks.register('prepareOfflineWeb') {
             into generatedWeb
         }
         copy {
-            from new File(repoRoot, 'balance-lab-v211.html')
-            from new File(repoRoot, 'balance-experiments-v211.html')
+            from new File(repoRoot, 'balance-lab-v212.html')
+            from new File(repoRoot, 'balance-experiments-v212.html')
             into generatedWeb
         }
         new File(generatedWeb, 'index.html').setText(html, 'UTF-8')

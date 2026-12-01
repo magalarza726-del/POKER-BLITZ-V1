@@ -1,3 +1,8 @@
+# V2.1.2 — Correcciones de consistencia
+
+- Barajado Party únicamente al robar; intercambio sin reemplazo; selección y protección de Números Reales; costes de cobro; restauración de efectos pendientes al deshacer; telemetría de negaciones; bloques factoriales emparejados por semilla y asiento.
+- Se mantienen 62 cartas, 11 decks y las metas de V2.1.1. Resultados de regresión: `balance-v212-regression.json`.
+
 # V2.1.1 — Calibración y experimentos
 
 - 62 cartas, dos modos, seis decks revisados; conservación de construcciones personalizadas.
