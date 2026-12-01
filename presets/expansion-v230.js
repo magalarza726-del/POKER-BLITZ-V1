@@ -1,4 +1,4 @@
-/* V2.3.0 Battle: 40 cartas experimentales. Resolución manual, excepto validación de cobros de 107–116 en modo manual. No habilitadas para IA/Asistido. */
+/* V2.3.1: revisión de expansión Battle; manualAutomation indica efectos implementados en Manual Completo, no IA/Asistido. */
 window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_077",
@@ -135,19 +135,20 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_088",
     "name": "LA MANO IMPOSIBLE",
-    "description": "La primera vez que cobres un Póker durante este turno, cobra 4 fichas adicionales.",
+    "description": "La primera vez que cobres un Póker de 4 cartas del mismo valor durante este turno, cobra 4 fichas adicionales. Un Póker alternativo con valores distintos no activa esta recompensa.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
     "type": "HYPER",
     "archetype": "Póker",
     "experimental": true,
-    "manualOnly": true
+    "manualOnly": true,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_089",
     "name": "RED DE INFORMANTES",
-    "description": "La primera vez que un efecto tuyo te permita examinar al menos 2 cartas no públicas de la mano de un rival durante este turno, cobra 2 fichas después de resolver ese efecto. Mirar el mazo no cuenta.",
+    "description": "La primera vez que un efecto tuyo te permita examinar al menos 2 cartas no públicas distintas de la mano de un rival durante este turno, cobra 2 fichas después de resolverlo. Mirar el mazo, cartas públicas o copiar sin examinar no cuenta.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -159,7 +160,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_090",
     "name": "DOSSIER CLASIFICADO",
-    "description": "Examina hasta 3 Poker Cards no protegidas al azar de un rival y declara uno de sus valores. Si ese rival cobra ese valor en una combinación antes del inicio de tu próximo turno, cobra 2 fichas una sola vez. Máximo un dossier pendiente por jugador.",
+    "description": "Examina hasta 3 Poker Cards no protegidas al azar de un rival y declara públicamente un valor observado. Si ese rival cobra ese valor antes del inicio de tu próximo turno, cobra 2 fichas una sola vez. Máximo un dossier pendiente por jugador.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -171,7 +172,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_091",
     "name": "SONDEO DE INTENCIONES",
-    "description": "Examina hasta 3 Power Cards no activas al azar de un rival. Si al menos 2 son del mismo tipo (Super o Counter), roba 2 Poker Cards. No retires ni reveles públicamente esas cartas.",
+    "description": "Antes de examinar, declara Super o Counter. Examina hasta 3 Power Cards no activas al azar de un rival; roba 1 Poker Card por coincidencia con el tipo declarado (máximo 2). Máximo una vez por turno.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -195,26 +196,28 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_093",
     "name": "JURAMENTO DEL SILENCIO",
-    "description": "Si no has activado SuperCards ni CounterCards desde el inicio de tu turno anterior hasta el fin de este turno, cobra 4 fichas al finalizarlo. No se aplica en tu primer turno. Las HyperCards sí están permitidas.",
+    "description": "Si no activaste SuperCards ni CounterCards desde el inicio de tu turno anterior hasta el fin del actual, cobra 4 fichas al finalizarlo. Las activaciones negadas cuentan. No se aplica en tu primer turno. Las HyperCards están permitidas.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
     "type": "HYPER",
     "archetype": "Silencio",
     "experimental": true,
-    "manualOnly": true
+    "manualOnly": true,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_094",
     "name": "EL ERMITAÑO",
-    "description": "Si esta es la única HyperCard que has activado durante este turno y conservas al menos 4 SuperCards o CounterCards en tu mano al finalizarlo, roba 3 Poker Cards después de la reposición normal.",
+    "description": "Si esta es la única HyperCard que activaste durante este turno y conservas al menos 4 SuperCards o CounterCards en mano al finalizarlo, roba hasta 3 Poker Cards después de la reposición normal.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
     "type": "HYPER",
     "archetype": "Conservación",
     "experimental": true,
-    "manualOnly": true
+    "manualOnly": true,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_095",
@@ -226,7 +229,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "type": "HYPER",
     "archetype": "Escaleras",
     "experimental": true,
-    "manualOnly": true
+    "manualOnly": true,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_096",
@@ -238,12 +242,13 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "type": "HYPER",
     "archetype": "Pares",
     "experimental": true,
-    "manualOnly": true
+    "manualOnly": true,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_097",
     "name": "CAMBIO DE MONEDA",
-    "description": "Paga 3 fichas. Examina hasta las 8 primeras Poker Cards del mazo; roba una de tu elección y devuelve las demás al fondo en su orden original. Máximo una vez por turno.",
+    "description": "Paga 2 fichas. Examina hasta las 8 primeras Poker Cards del mazo; conserva hasta 2 de tu elección y devuelve las restantes al fondo en su orden original. Máximo una vez por turno.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -291,7 +296,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_101",
     "name": "SALVAMENTO",
-    "description": "Cuando un mismo efecto rival descarte al menos 2 de tus Poker Cards, recupera una de esas cartas a tu elección antes de mezclarlas con el mazo. Las demás se descartan normalmente.",
+    "description": "Cuando un mismo efecto rival descarte al menos 2 de tus Poker Cards, recupera una de las cartas realmente descartadas, a tu elección, antes de devolverlas al mazo. Las demás se descartan normalmente.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -339,7 +344,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_105",
     "name": "ÚLTIMA APUESTA",
-    "description": "Cuando un rival alcance por primera vez la meta de fichas de la partida durante su turno, si aún debes jugar en esta ronda, roba 3 Poker Cards. No modifica la meta ni el cierre de ronda.",
+    "description": "Cuando un rival alcance por primera vez la meta de fichas netas de la partida durante su turno, si aún debes jugar en esta ronda, roba hasta 3 Poker Cards. No modifica la meta ni el cierre de ronda.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -351,7 +356,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_106",
     "name": "REPARTO INVERSO",
-    "description": "Elige un rival. Cada uno elige en secreto 1 Poker Card no protegida y la revela simultáneamente. El jugador con menor valor recibe ambas cartas (A=1, J=11, Q=12, K=13); en empate cada uno conserva la suya. Máximo una vez por turno.",
+    "description": "Elige un rival si ambos tienen alguna Poker Card no protegida. Cada uno elige en secreto 1 y la revela simultáneamente. El jugador con menor valor recibe ambas (A=1, J=11, Q=12, K=13); en empate cada uno conserva la suya. Máximo una vez por turno.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -363,7 +368,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
   {
     "id": "catalog_v3_107",
     "name": "PARES DE ECO",
-    "description": "Durante tu turno, dos cartas forman un Par si tienen igual valor o igual símbolo. Cobra dos Pares disjuntos juntos (4 cartas) por 1 ficha en total. Reemplaza el cobro normal de Par; cuenta como un solo Par.",
+    "description": "Dos cartas forman un Par si tienen igual valor o símbolo. Cobra dos Pares disjuntos juntos (4 cartas) por 1 ficha; cuenta como un solo Par. La primera vez que lo cobres este turno, roba 1 Poker Card inmediatamente.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -374,12 +379,13 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Par",
     "frequency": "frecuente",
     "payout": 1,
-    "cardCount": 4
+    "cardCount": 4,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_108",
     "name": "PAR DE SANGRE",
-    "description": "Durante tu turno solo puedes cobrar un Par de igual valor y dos símbolos distintos del mismo color. Cada Par válido vale 2 fichas en lugar de 1.",
+    "description": "Durante tu turno solo puedes cobrar un Par de igual valor y dos símbolos distintos del mismo color. Cada Par válido vale 3 fichas en lugar de 1.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -389,8 +395,9 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "manualOnly": true,
     "comboFamily": "Par",
     "frequency": "raro",
-    "payout": 2,
-    "cardCount": 2
+    "payout": 3,
+    "cardCount": 2,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_109",
@@ -406,12 +413,13 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Trío",
     "frequency": "frecuente",
     "payout": 2,
-    "cardCount": 3
+    "cardCount": 3,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_110",
     "name": "TRÍO DE LOS CIMIENTOS",
-    "description": "Durante tu turno solo puedes cobrar un Trío de igual valor entre 2 y 6. Cada Trío válido vale 7 fichas en lugar de 3.",
+    "description": "Durante tu turno solo puedes cobrar un Trío de igual valor entre 2 y 6. Cada Trío válido vale 8 fichas en lugar de 3.",
     "accentColor": "#76FF03",
     "asset": "",
     "cardClass": "BATTLE",
@@ -421,8 +429,9 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "manualOnly": true,
     "comboFamily": "Trío",
     "frequency": "raro",
-    "payout": 7,
-    "cardCount": 3
+    "payout": 8,
+    "cardCount": 3,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_111",
@@ -438,7 +447,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Escalera",
     "frequency": "frecuente",
     "payout": 2,
-    "cardCount": 5
+    "cardCount": 5,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_112",
@@ -454,7 +464,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Escalera",
     "frequency": "raro",
     "payout": 12,
-    "cardCount": 5
+    "cardCount": 5,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_113",
@@ -470,7 +481,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Color",
     "frequency": "frecuente",
     "payout": 1,
-    "cardCount": 5
+    "cardCount": 5,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_114",
@@ -486,7 +498,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Color",
     "frequency": "raro",
     "payout": 14,
-    "cardCount": 5
+    "cardCount": 5,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_115",
@@ -502,7 +515,8 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Póker",
     "frequency": "frecuente",
     "payout": 2,
-    "cardCount": 4
+    "cardCount": 4,
+    "manualAutomation": "implemented"
   },
   {
     "id": "catalog_v3_116",
@@ -518,6 +532,7 @@ window.POKER_BLITZ_EXPANSION_V230 = [
     "comboFamily": "Póker",
     "frequency": "raro",
     "payout": 15,
-    "cardCount": 4
+    "cardCount": 4,
+    "manualAutomation": "implemented"
   }
 ];
