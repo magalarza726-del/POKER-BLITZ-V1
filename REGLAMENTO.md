@@ -34,3 +34,6 @@ El mazo compartido se rebaraja únicamente al intentar robar con el mazo vacío.
 
 ## V2.1.3 — Investigación de balance
 No modifica reglas ni efectos de V2.1.2. Calibración Battle compara variantes legales con idéntico tamaño y tipos, preserva cartas bloqueadas y separa las semillas de entrenamiento y validación. El objetivo es reducir la distancia al 50% de victorias frente a los rivales seleccionados. Una variante importada es un deck nuevo; ninguna lista oficial se sustituye automáticamente.
+
+## V2.1.4 — Reglas Antiguas
+Solo se activa si existe al menos una PKC propia no protegida y una PKC en el mazo. Intercambiar toda la mano no protegida requiere suficientes cartas de reemplazo y una PWC. Los reemplazos se roban antes de devolver las cartas entregadas, para evitar recuperarlas durante ese mismo intercambio. No cambia el catálogo ni los decks.

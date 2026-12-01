@@ -1,3 +1,7 @@
+# V2.1.4 — Corrección de Reglas Antiguas
+
+Se corrige elegibilidad e intercambio de PKC. Ocho regresiones completadas sin incidencias, incluidas cuatro partidas que fallaron con una política de IA experimental. El estudio masivo `Full deck calibration V2.1.3` permanece congelado en el motor previo; sus propuestas deben volver a validarse con V2.1.4 antes de modificar decks. No se añade ninguna carta ni se aplica la política experimental.
+
 # V2.1.3 — Calibración automatizada
 
 - [Calibración](balance-calibration-v213.html): variantes legales de Battle, cartas bloqueadas, Hyper opcional, objetivo de equilibrio y entrenamiento/validación separados. Exporta CSV, informe JSON y una variante importable sin sobrescribir decks.
