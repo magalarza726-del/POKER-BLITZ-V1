@@ -1,0 +1,59 @@
+name: Full deck calibration V2.1.3
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research/full-calibration-config.json'
+      - '.github/workflows/full-deck-calibration.yml'
+permissions:
+  contents: read
+concurrency:
+  group: poker-blitz-full-calibration
+  cancel-in-progress: false
+jobs:
+  calibrate:
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        deck: [0,1,2,3,4,5,6,7,8,9,10]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Calibrate deck with isolated holdout
+        run: node android/tools/full_calibration.js ${{ matrix.deck }} result-${{ matrix.deck }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: calibration-deck-${{ matrix.deck }}
+          path: result-${{ matrix.deck }}.json
+          if-no-files-found: error
+          retention-days: 90
+  aggregate:
+    if: always()
+    needs: calibrate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: calibration-deck-*
+          path: results
+          merge-multiple: true
+      - name: Aggregate verified reports
+        run: node android/tools/summarize_calibration.js results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: full-calibration-summary
+          path: |
+            calibration-summary.json
+            calibration-summary.md
+            results/
+          if-no-files-found: error
+          retention-days: 90
