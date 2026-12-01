@@ -1,3 +1,10 @@
+# V2.1.1 — Calibración y experimentos
+
+- 62 cartas, dos modos, seis decks revisados; conservación de construcciones personalizadas.
+- [Balance Lab](balance-lab-v211.html) y [Experimentos](balance-experiments-v211.html): métricas de cobros, sustitución individual, factorial de dos cartas y matrices de hasta ocho candidatas de un tipo.
+- 220 duelos Battle y 60 partidas Party completados, sin incidencias registradas en los ensayos finales. [Datos](balance-v211-results.json) y [alcance](BALANCE-V211.md).
+- Reglas y pruebas humanas pendientes se documentan en el protocolo de playtest; no se presenta una medida empírica de diversión.
+
 # V2.1.0 — Balance Update
 
 - Party: metas 15/20/30; Battle: 30. 62 cartas conservadas; 43 textos revisados, decks oficiales actualizados, migración no destructiva de decks personalizados; Fortuna calibrada con una segunda muestra de duelos.

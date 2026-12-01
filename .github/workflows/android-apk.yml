@@ -7,6 +7,7 @@ on:
     paths:
       - 'android/**'
       - 'app-v*.html'
+      - 'balance-*.html'
       - 'index.html'
       - 'assets/**'
       - 'presets/**'
@@ -15,6 +16,7 @@ on:
     paths:
       - 'android/**'
       - 'app-v*.html'
+      - 'balance-*.html'
       - 'index.html'
       - 'assets/**'
       - 'presets/**'
@@ -64,7 +66,7 @@ jobs:
       - name: Publicar APK para descargar
         uses: actions/upload-artifact@v4
         with:
-          name: Poker-Blitz-V2-Offline-APK
+          name: Poker-Blitz-V2.1.1-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
