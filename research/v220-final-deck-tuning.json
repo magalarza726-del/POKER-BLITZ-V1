@@ -1,0 +1,2307 @@
+[
+  {
+    "k": 0,
+    "name": "original",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_018",
+        "catalog_v3_018",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_010",
+        "catalog_v3_031",
+        "catalog_v3_031",
+        "catalog_v3_034",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_018",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_073",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "w": 24,
+    "n": 40,
+    "margin": 117,
+    "inc": [],
+    "by": {
+      "1": {
+        "w": 1,
+        "n": 4
+      },
+      "2": {
+        "w": 0,
+        "n": 4
+      },
+      "3": {
+        "w": 2,
+        "n": 4
+      },
+      "4": {
+        "w": 3,
+        "n": 4
+      },
+      "5": {
+        "w": 3,
+        "n": 4
+      },
+      "6": {
+        "w": 2,
+        "n": 4
+      },
+      "7": {
+        "w": 3,
+        "n": 4
+      },
+      "8": {
+        "w": 4,
+        "n": 4
+      },
+      "9": {
+        "w": 4,
+        "n": 4
+      },
+      "10": {
+        "w": 2,
+        "n": 4
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 1430001,
+        "rev": 0,
+        "win": 0,
+        "margin": -10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1430001,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1440001,
+        "rev": 0,
+        "win": 0,
+        "margin": -10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1440001,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430002,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430002,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440002,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440002,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430003,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430003,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440003,
+        "rev": 0,
+        "win": 1,
+        "margin": 19,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440003,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430004,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430004,
+        "rev": 1,
+        "win": 1,
+        "margin": 15,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440004,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440004,
+        "rev": 1,
+        "win": 0,
+        "margin": -1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430005,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430005,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440005,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440005,
+        "rev": 1,
+        "win": 1,
+        "margin": 14,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430006,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430006,
+        "rev": 1,
+        "win": 0,
+        "margin": -1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440006,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440006,
+        "rev": 1,
+        "win": 0,
+        "margin": -13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430007,
+        "rev": 0,
+        "win": 1,
+        "margin": 2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430007,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440007,
+        "rev": 0,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440007,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430008,
+        "rev": 0,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430008,
+        "rev": 1,
+        "win": 1,
+        "margin": 19,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440008,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440008,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430009,
+        "rev": 0,
+        "win": 1,
+        "margin": 14,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430009,
+        "rev": 1,
+        "win": 1,
+        "margin": 23,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440009,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440009,
+        "rev": 1,
+        "win": 1,
+        "margin": 26,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430010,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430010,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440010,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440010,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "finished": true,
+        "inc": []
+      }
+    ],
+    "loss": 0.16249999999999998
+  },
+  {
+    "k": 0,
+    "name": "selección",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_021",
+        "catalog_v3_018",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_010",
+        "catalog_v3_031",
+        "catalog_v3_031",
+        "catalog_v3_034",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_018",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_070",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "w": 15,
+    "n": 40,
+    "margin": 32,
+    "inc": [],
+    "by": {
+      "1": {
+        "w": 0,
+        "n": 4
+      },
+      "2": {
+        "w": 0,
+        "n": 4
+      },
+      "3": {
+        "w": 3,
+        "n": 4
+      },
+      "4": {
+        "w": 1,
+        "n": 4
+      },
+      "5": {
+        "w": 1,
+        "n": 4
+      },
+      "6": {
+        "w": 2,
+        "n": 4
+      },
+      "7": {
+        "w": 0,
+        "n": 4
+      },
+      "8": {
+        "w": 4,
+        "n": 4
+      },
+      "9": {
+        "w": 2,
+        "n": 4
+      },
+      "10": {
+        "w": 2,
+        "n": 4
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 1430001,
+        "rev": 0,
+        "win": 0,
+        "margin": -10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1430001,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1440001,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 1440001,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430002,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430002,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440002,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440002,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430003,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430003,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440003,
+        "rev": 0,
+        "win": 1,
+        "margin": 16,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440003,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430004,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430004,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440004,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440004,
+        "rev": 1,
+        "win": 0,
+        "margin": -1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430005,
+        "rev": 0,
+        "win": 0,
+        "margin": -16,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430005,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440005,
+        "rev": 0,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440005,
+        "rev": 1,
+        "win": 1,
+        "margin": 14,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430006,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430006,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440006,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440006,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430007,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430007,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440007,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440007,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430008,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430008,
+        "rev": 1,
+        "win": 1,
+        "margin": 20,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440008,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440008,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430009,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430009,
+        "rev": 1,
+        "win": 1,
+        "margin": 32,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440009,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440009,
+        "rev": 1,
+        "win": 1,
+        "margin": 26,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430010,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430010,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440010,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440010,
+        "rev": 1,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      }
+    ],
+    "loss": 0.19375
+  },
+  {
+    "k": 1,
+    "name": "original",
+    "deck": {
+      "id": "eea16f18-8f87-4cb4-b30d-d6d0741154f5",
+      "name": "Midas, El Maestro de Fichas",
+      "cardIds": [
+        "catalog_v3_004",
+        "catalog_v3_004",
+        "catalog_v3_006",
+        "catalog_v3_007",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_031",
+        "catalog_v3_052",
+        "catalog_v3_031",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_036",
+        "catalog_v3_041",
+        "catalog_v3_041",
+        "catalog_v3_053",
+        "catalog_v3_053",
+        "catalog_v3_023",
+        "catalog_v3_055",
+        "catalog_v3_055",
+        "catalog_v3_017",
+        "catalog_v3_017",
+        "catalog_v3_010",
+        "catalog_v3_011",
+        "catalog_v3_057",
+        "catalog_v3_011",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_034",
+        "catalog_v3_052",
+        "catalog_v3_074",
+        "catalog_v3_076"
+      ],
+      "iconCardId": null,
+      "description": "Manipula, roba y genera fichas; convierte recursos en ventaja económica.",
+      "characterImage": "assets/poker_character_midas.webp",
+      "characterScale": 1,
+      "characterFocusX": 48.35898374899839,
+      "characterFocusY": 34.787571810286856,
+      "hyperCardIds": [
+        "catalog_v3_035",
+        "catalog_v3_029"
+      ]
+    },
+    "w": 31,
+    "n": 40,
+    "margin": 301,
+    "inc": [],
+    "by": {
+      "0": {
+        "w": 4,
+        "n": 4
+      },
+      "2": {
+        "w": 1,
+        "n": 4
+      },
+      "3": {
+        "w": 4,
+        "n": 4
+      },
+      "4": {
+        "w": 4,
+        "n": 4
+      },
+      "5": {
+        "w": 4,
+        "n": 4
+      },
+      "6": {
+        "w": 3,
+        "n": 4
+      },
+      "7": {
+        "w": 2,
+        "n": 4
+      },
+      "8": {
+        "w": 3,
+        "n": 4
+      },
+      "9": {
+        "w": 3,
+        "n": 4
+      },
+      "10": {
+        "w": 3,
+        "n": 4
+      }
+    },
+    "rows": [
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 0,
+        "win": 1,
+        "margin": 12,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 0,
+        "win": 1,
+        "margin": 8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 1,
+        "win": 1,
+        "margin": 11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 0,
+        "win": 1,
+        "margin": 23,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 1,
+        "win": 1,
+        "margin": 28,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 0,
+        "win": 1,
+        "margin": 31,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 0,
+        "win": 1,
+        "margin": 11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 1,
+        "win": 1,
+        "margin": 9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 0,
+        "win": 1,
+        "margin": 26,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 0,
+        "win": 1,
+        "margin": 17,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 1,
+        "win": 1,
+        "margin": 12,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 0,
+        "win": 1,
+        "margin": 23,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 0,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      }
+    ],
+    "loss": 0.35625
+  },
+  {
+    "k": 1,
+    "name": "economía",
+    "deck": {
+      "id": "eea16f18-8f87-4cb4-b30d-d6d0741154f5",
+      "name": "Midas, El Maestro de Fichas",
+      "cardIds": [
+        "catalog_v3_004",
+        "catalog_v3_004",
+        "catalog_v3_006",
+        "catalog_v3_070",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_031",
+        "catalog_v3_052",
+        "catalog_v3_031",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_036",
+        "catalog_v3_069",
+        "catalog_v3_066",
+        "catalog_v3_053",
+        "catalog_v3_053",
+        "catalog_v3_023",
+        "catalog_v3_055",
+        "catalog_v3_055",
+        "catalog_v3_017",
+        "catalog_v3_017",
+        "catalog_v3_010",
+        "catalog_v3_011",
+        "catalog_v3_057",
+        "catalog_v3_011",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_034",
+        "catalog_v3_052",
+        "catalog_v3_074",
+        "catalog_v3_076"
+      ],
+      "iconCardId": null,
+      "description": "Manipula, roba y genera fichas; convierte recursos en ventaja económica.",
+      "characterImage": "assets/poker_character_midas.webp",
+      "characterScale": 1,
+      "characterFocusX": 48.35898374899839,
+      "characterFocusY": 34.787571810286856,
+      "hyperCardIds": [
+        "catalog_v3_035",
+        "catalog_v3_029"
+      ]
+    },
+    "w": 34,
+    "n": 40,
+    "margin": 314,
+    "inc": [],
+    "by": {
+      "0": {
+        "w": 4,
+        "n": 4
+      },
+      "2": {
+        "w": 3,
+        "n": 4
+      },
+      "3": {
+        "w": 4,
+        "n": 4
+      },
+      "4": {
+        "w": 3,
+        "n": 4
+      },
+      "5": {
+        "w": 3,
+        "n": 4
+      },
+      "6": {
+        "w": 3,
+        "n": 4
+      },
+      "7": {
+        "w": 4,
+        "n": 4
+      },
+      "8": {
+        "w": 4,
+        "n": 4
+      },
+      "9": {
+        "w": 3,
+        "n": 4
+      },
+      "10": {
+        "w": 3,
+        "n": 4
+      }
+    },
+    "rows": [
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 0,
+        "win": 1,
+        "margin": 19,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 1,
+        "win": 1,
+        "margin": 11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 0,
+        "win": 1,
+        "margin": 16,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 1,
+        "win": 1,
+        "margin": 25,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 0,
+        "win": 1,
+        "margin": 26,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 1,
+        "win": 0,
+        "margin": -9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 0,
+        "win": 1,
+        "margin": 11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 0,
+        "win": 1,
+        "margin": 17,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 0,
+        "win": 1,
+        "margin": 16,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 1,
+        "win": 1,
+        "margin": 9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 0,
+        "win": 1,
+        "margin": 19,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 1,
+        "win": 1,
+        "margin": 24,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 0,
+        "win": 1,
+        "margin": 20,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 1,
+        "win": 1,
+        "margin": 18,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 1,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      }
+    ],
+    "loss": 0.4375
+  },
+  {
+    "k": 1,
+    "name": "apuesta",
+    "deck": {
+      "id": "eea16f18-8f87-4cb4-b30d-d6d0741154f5",
+      "name": "Midas, El Maestro de Fichas",
+      "cardIds": [
+        "catalog_v3_004",
+        "catalog_v3_004",
+        "catalog_v3_006",
+        "catalog_v3_007",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_009",
+        "catalog_v3_066",
+        "catalog_v3_052",
+        "catalog_v3_031",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_036",
+        "catalog_v3_069",
+        "catalog_v3_069",
+        "catalog_v3_053",
+        "catalog_v3_053",
+        "catalog_v3_023",
+        "catalog_v3_055",
+        "catalog_v3_055",
+        "catalog_v3_017",
+        "catalog_v3_017",
+        "catalog_v3_010",
+        "catalog_v3_011",
+        "catalog_v3_057",
+        "catalog_v3_011",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_034",
+        "catalog_v3_052",
+        "catalog_v3_074",
+        "catalog_v3_076"
+      ],
+      "iconCardId": null,
+      "description": "Manipula, roba y genera fichas; convierte recursos en ventaja económica.",
+      "characterImage": "assets/poker_character_midas.webp",
+      "characterScale": 1,
+      "characterFocusX": 48.35898374899839,
+      "characterFocusY": 34.787571810286856,
+      "hyperCardIds": [
+        "catalog_v3_035",
+        "catalog_v3_029"
+      ]
+    },
+    "w": 31,
+    "n": 40,
+    "margin": 279,
+    "inc": [],
+    "by": {
+      "0": {
+        "w": 3,
+        "n": 4
+      },
+      "2": {
+        "w": 1,
+        "n": 4
+      },
+      "3": {
+        "w": 2,
+        "n": 4
+      },
+      "4": {
+        "w": 4,
+        "n": 4
+      },
+      "5": {
+        "w": 4,
+        "n": 4
+      },
+      "6": {
+        "w": 4,
+        "n": 4
+      },
+      "7": {
+        "w": 3,
+        "n": 4
+      },
+      "8": {
+        "w": 4,
+        "n": 4
+      },
+      "9": {
+        "w": 3,
+        "n": 4
+      },
+      "10": {
+        "w": 3,
+        "n": 4
+      }
+    },
+    "rows": [
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 0,
+        "win": 1,
+        "margin": 1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1430101,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 0,
+        "seed": 1440101,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1430103,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 1440103,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1430104,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 1440104,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 0,
+        "win": 1,
+        "margin": 16,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1430105,
+        "rev": 1,
+        "win": 1,
+        "margin": 12,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 1440105,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 0,
+        "win": 1,
+        "margin": 18,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1430106,
+        "rev": 1,
+        "win": 1,
+        "margin": 17,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 0,
+        "win": 1,
+        "margin": 23,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 1440106,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 0,
+        "win": 1,
+        "margin": 15,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1430107,
+        "rev": 1,
+        "win": 1,
+        "margin": 9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 0,
+        "win": 1,
+        "margin": 26,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 1440107,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1430108,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 0,
+        "win": 1,
+        "margin": 8,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 1440108,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1430109,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 0,
+        "win": 1,
+        "margin": 19,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 1440109,
+        "rev": 1,
+        "win": 1,
+        "margin": 17,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 0,
+        "win": 1,
+        "margin": 11,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1430110,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 0,
+        "win": 1,
+        "margin": 18,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 1440110,
+        "rev": 1,
+        "win": 0,
+        "margin": -1,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1430111,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "finished": true,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 1440111,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "finished": true,
+        "inc": []
+      }
+    ],
+    "loss": 0.35625
+  }
+]
