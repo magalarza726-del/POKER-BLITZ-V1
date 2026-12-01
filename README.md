@@ -1,3 +1,9 @@
+# V2.1.0 — Balance Update
+
+- Party: metas 15/20/30; Battle: 30. 62 cartas conservadas; 43 textos revisados, decks oficiales actualizados, migración no destructiva de decks personalizados.
+- Motor de IA revisado, prioridad circular de respuestas automáticas, victoria neta de deuda, costos y cobros de HyperCards ajustados.
+- [Balance Lab](balance-lab-v21.html) con indicadores por carta, partidas reproducibles y CSV. Las oportunidades se cuentan por evaluación, no por carta única; resultados no prueban causalidad.
+
 # V2.0.0 — Blitz Party y Blitz Battle
 
 - Party: mazo compartido de 84 PWC, 28 tipos, sin HyperCards. Battle: Deck Builder y Hyper Zone, catálogo de 62 cartas.

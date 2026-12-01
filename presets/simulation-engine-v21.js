@@ -47,12 +47,12 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
   const rngShuffle=a=>rng.shuffle(a),random=n=>rng.int(n);
   const game={gameClass:partyMode?'PARTY':'BATTLE',mode:'ASSISTED',autoMode:true,decks:players,states:{},histories:{},pokerDrawPile:sourceDeck(config.pokerDeckCount||1,rng),round:1,
    turnIndex:0,activeIndex:0,goal:target,assistedPending:[],linkedEvents:[],finished:false};
-  const startedAt=Date.now(),incidents=[],counts={};let eventCount=0;
+  const startedAt=Date.now(),incidents=[],counts={},telemetry={};const metric=(id,k,n=1)=>{if(!id)return;const t=telemetry[id]??={seen:0,opportunities:0,announced:0,denied:0,discarded:0,resolutionLogs:0};t[k]=(t[k]||0)+n;};let eventCount=0;
   const issue=x=>{if(incidents.length<40)incidents.push(String(x))};
   function log(pid,action,detail='',card=null){
    if(!game.histories[pid])game.histories[pid]=[];
    eventCount++;
-   const st=game.states[pid];
+   const st=game.states[pid];if(card?.id){if(action==='Usar Power Card'||action==='CounterCard')metric(card.id,'announced');if(action==='Efecto negado'||action==='HyperCard bloqueada')metric(card.id,'denied');if(['Efecto asistido','Efecto vinculado'].includes(action))metric(card.id,'resolutionLogs');if(action==='Descarte táctico voluntario'||action==='Descartar Power Card')metric(card.id,'discarded');}
    if(!config.summaryOnly)game.histories[pid].push({at:Date.now(),round:game.round,action,detail,cardName:card?.name||'',cardDescription:card?.description||'',state:st?{chips:st.chips,poker:st.pokerHand.length,power:st.hand.length-st.activeHyper.length,hyper:st.activeHyper.length}:null});
    if(['Efecto asistido','Efecto vinculado','Entendí la referencia'].includes(action)){const id=card?.id;if(id)counts[id]=(counts[id]||0)+1;}
   }
@@ -73,6 +73,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    const pokerHand=game.pokerDrawPile.splice(0,Math.min(initialPoker,game.pokerDrawPile.length));
    game.states[p.id]={initialCards:p.cardIds.length,hand,handOwners:hand.map(()=>p.id),drawPile:list,drawOwners:list.map(()=>p.id),
     pokerHand,activeHyper:[],hyperReserve:rush?[]:[...new Set((p.hyperCardIds||[]).filter(id=>cardType(getCard(id))==='HYPER'))].slice(0,3),hyperActivationsThisTurn:0,usedHyperThisTurn:[],chips:0,chargeReplacement:0,turnsTaken:0,currentPhase:'MAIN',powerHandLimit:Infinity,pokerLimit:7,dieBase:null,dieModifier:0};
+   for(const id of hand)metric(id,'seen');for(const id of game.states[p.id].hyperReserve)metric(id,'seen');
    log(p.id,'Reparto inicial',`${initialPower} Power Cards, ${pokerHand.length} Poker Cards. IA ${difficulty[p.difficulty]||difficulty.intermediate}.`);
   }
   if(partyMode){game.sharedOwners=game.sharedPower.map(()=>players[0].id);for(const st of Object.values(game.states)){Object.defineProperty(st,'drawPile',{get(){if(!game.sharedPower.length&&game.sharedDiscard.length){game.sharedPower=rng.shuffle(game.sharedDiscard.splice(0));game.sharedOwners=game.sharedPower.map(()=>players[0].id);}return game.sharedPower;},set(v){game.sharedPower=v;},enumerable:true});Object.defineProperty(st,'drawOwners',{get(){return game.sharedOwners;},set(v){game.sharedOwners=v;},enumerable:true});}}
@@ -105,7 +106,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     
     const j=random(s.drawPile.length),id=s.drawPile.splice(j,1)[0],own=s.drawOwners.splice(j,1)[0]||pid;
     s.hand.push(id);s.handOwners.push(own);done++;
-    log(pid,'Robar Power Card',getCard(id)?.name||id,getCard(id));
+    metric(id,'seen');log(pid,'Robar Power Card',getCard(id)?.name||id,getCard(id));
    }
    return done;
   }
@@ -244,6 +245,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    if(!candidates.length)return null;
    if(p.difficulty==='beginner')return candidates[random(candidates.length)];
    const pid=p.id,s=get(pid),cards=s.pokerHand,ranks=ranksOf(cards),plan=planFor(p);
+   if(linked?.kind==='sabueso-quantity')return plan.aces<3&&candidates.includes('two')?'two':'one';
    if(linked?.kind==='hyper-quantity'){
     const max=Number(linked.maxCost||0),hand=get(p.id).pokerHand,bySuit=ranksOf(hand).suits;
     const strongest=Math.max(0,...Object.values(bySuit)),rankGroups=ranksOf(hand).ranks;
@@ -292,7 +294,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    return (p.difficulty==='expert'?pick[0]:pick[Math.min(pick.length-1,random(2))]).id;
   }
   function autoModal(){
-   for(let i=0;modal&&i<28;i++){
+   for(let i=0;modal&&i<100;i++){
     if(modal.type==='assisted-target'){
      const ids=[...fx.modalMarkup().matchAll(/data-action="assist-target" data-player="([^"]+)"/g)].map(x=>x[1]);
      if(!ids.length){issue('Sin rivales válidos en selección asistida.');modal=null;break}
@@ -483,7 +485,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    if(c==='043')return s.pokerHand.filter(c=>!links.protectedCard(pid,c)).length>=1&&comboList(pid).some(x=>x.points>=3);
    if(c==='003')return s.hand.some((x,i)=>i!==index&&!s.activeHyper.includes(i)&&
      ['014','015','018','019','020','036'].includes(code(x)));
-   if(c==='049')return mainPayoutAvailable(pid);
+   if(c==='049')return mainPayoutAvailable(pid)||s.hand.some(x=>['069','074'].includes(code(x))&&fx.canPlay(x,pid));
    if(c==='071')return s.loanDue==null&&(s.chips>=24||s.chips<2&&s.hand.some(x=>['031','074'].includes(code(x))));
    if(c==='072')return comboList(pid).length>0;
    return true;
@@ -497,7 +499,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     if(c==='003'&&kind!=='HYPER')continue; // Manipulador belongs to HyperZone.
     if(kind==='HYPER'&&!hyperMakesSense(p.id,id,i,plan))continue;
     if(c==='007'&&!(s.usedHyperThisTurn||[]).length)continue;
-    if(c==='035'&&s.pokerHand.length<6)continue;
+    if(c==='035'&&s.pokerHand.length<2)continue;
     // Avoid activating a HyperCard simply because it is available; require real payoff.
     if(c==='046'&&plan.aces<2&&!['040','045','047'].some(plan.available)&&!['040','045','047'].some(plan.inDeck))continue;
     if(c==='062'&&plan.faces<2&&!['023','057','061','063'].some(plan.available)&&!['023','057','061','063'].some(plan.inDeck))continue;
@@ -524,7 +526,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
        }
       }
     }
-    if(!available.length)return null;
+    for(const item of available)metric(item.id,'opportunities');if(!available.length)return null;
     // Type I can probe different action orders while still obeying real
     // effect eligibility. Orders never override canPlay, phases or costs.
     const practice=soloTraining&&Array.isArray(config.trainingScenario?.orderCodes)
@@ -607,11 +609,11 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
    fx.finishChain();autoModal();game.chain=null;log(p.id,'Usar Power Card',getCard(id)?.name||id,getCard(id));return true;
   }
   function comboList(pid,handOverride=null){
-   const s=get(pid),hand=handOverride||s.pokerHand,active=s.activeHyper.map(i=>s.hand[i]),results=[],max=Math.min(14,hand.length);
+   const s=get(pid),hand=handOverride||s.pokerHand,active=s.activeHyper.map(i=>s.hand[i]),results=[],max=hand.length;
    for(let count=2;count<=5&&count<=max;count++){
     let checked=0;
     function visit(start,inds){
-     if(checked>4500)return;
+     if(checked>20000)return;
      if(inds.length===count){checked++;const cards=inds.map(i=>hand[i]);
       for(const name of count===2?['Par']:count===3?['Trío']:count===4?['Póker']:['Escalera','Color']){
        const points=links.score(pid,name,cards,active);if(points)results.push({name,inds:[...inds],points});
@@ -677,7 +679,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
     slots.sort((a,b)=>scoreCard(p.id,a.id)-scoreCard(p.id,b.id));
     if(slots.length&&scoreCard(p.id,slots[0].id)<(p.difficulty==='expert'?3.5:p.difficulty==='intermediate'?3.0:2.0)){
      const it=manual.take(p.id,slots[0].i);
-     if(it){manual.giveBack(it.cardId,it.ownerId);log(p.id,'Descarte táctico voluntario','Descartó voluntariamente una Power Card poco útil; conservó el resto del plan '+plan.goal+'.');}
+     if(it){manual.giveBack(it.cardId,it.ownerId);log(p.id,'Descarte táctico voluntario','Descartó voluntariamente una Power Card poco útil; conservó el resto del plan '+plan.goal+'.',getCard(it.cardId));}
     }
    }
   }
@@ -721,7 +723,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
      const choice=selectAction(p);if(!choice)break;
      if(choice.kind==='HYPER'||choice.kind==='HYPER_RESERVE'){
        game.pendingHyperActivationCardId=choice.id;
-       const reactors=players.slice(game.turnIndex+1).concat(players.slice(0,game.turnIndex)).filter(x=>!game.eligiblePlayers||game.eligiblePlayers.includes(x.id)).map(x=>({player:x,choice:chooseCounter(x.id,p.id,choice.id)})).filter(x=>x.choice);
+       let afterHyper=null;const reactors=players.slice(game.turnIndex+1).concat(players.slice(0,game.turnIndex)).filter(x=>!game.eligiblePlayers||game.eligiblePlayers.includes(x.id)).map(x=>({player:x,choice:chooseCounter(x.id,p.id,choice.id)})).filter(x=>x.choice);
        delete game.pendingHyperActivationCardId;
        if(reactors.length){
          const {player:counterPlayer,choice:counter}=reactors[0];
@@ -736,8 +738,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
              log(p.id,'HyperCard bloqueada','Agujero Negro anuló '+getCard(choice.id)?.name+'. Activación no consumida.');
              s.hyperDeniedThisTurn??=[];s.hyperDeniedThisTurn.push(choice.id);continue;
            }
-           fx.enqueue({cardId:response.cardId,playerId:counterPlayer.id,triggerPlayerId:p.id,triggerCardId:choice.id});
-           fx.finishChain();autoModal();
+           const counterItem={cardId:response.cardId,playerId:counterPlayer.id,triggerPlayerId:p.id,triggerCardId:choice.id};if(code(response.cardId)==='006')afterHyper=counterItem;else{fx.enqueue(counterItem);fx.finishChain();autoModal();}
          }
        }
        if(choice.kind==='HYPER_RESERVE'){
@@ -745,7 +746,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
          if(!id)break;choice.i=s.hand.length;s.hand.push(id);s.handOwners.push(p.id);
        }
       const historyBefore=(game.histories[p.id]||[]).length;
-      fx.activate(choice.i);autoModal();
+      fx.activate(choice.i);autoModal();if(afterHyper){fx.enqueue(afterHyper);fx.finishChain();autoModal();}
       const activationLogged=s.usedHyperThisTurn.includes(choice.id)||(game.histories[p.id]||[]).slice(historyBefore).some(ev=>
         ev.cardName===(getCard(choice.id)?.name||'')&&/HyperCard activada (realmente|con vínculo)/i.test(ev.detail));
       if(!activationLogged){
@@ -753,7 +754,7 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
          break;
        }
        s.hyperActivationsThisTurn=(s.hyperActivationsThisTurn||0)+1;(s.usedHyperThisTurn??=[]).push(choice.id);
-      log(p.id,'HyperCard activada',getCard(choice.id)?.name||choice.id);
+      metric(choice.id,'announced');log(p.id,'HyperCard activada',getCard(choice.id)?.name||choice.id,getCard(choice.id));
      }else if(!playCard(p,choice.i))break;
       if(s.pokerHand.length>=5)charge(p);
      }
@@ -785,8 +786,8 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
      }
    }
    if(tieContenders&&tieRounds>=3){
-     const top=Math.max(...tieContenders.map(id=>get(id).chips));
-     finalWinners=tieContenders.filter(id=>get(id).chips===top);
+     const top=Math.max(...tieContenders.map(id=>get(id).chips-(get(id).loanBalance||0)));
+     finalWinners=tieContenders.filter(id=>get(id).chips-(get(id).loanBalance||0)===top);
      game.finished=true;outcome='Empate total tras 3 rondas adicionales';break;
    }
    onProgress?.({round,maxRounds,events:eventCount});
@@ -798,8 +799,8 @@ window.POKER_BLITZ_AUTOMATION=function buildPokerBlitzAuto(context){
   const result={seed:config.seed,version:context.version||'1.19.8',mode:soloTraining?'AI_SOLO_TRAIN':'AUTO_SIM',battleMode:partyMode?'PARTY':rush?'RUSH':'BLITZ',goal:target,
    rounds,startedAt,endedAt,durationMs:endedAt-startedAt,pokerDeckCount:config.pokerDeckCount||1,finished:game.finished,
    outcome,cancelled:!!config.cancel?.cancelled,winnerIds:finalWinners.length?finalWinners:ranking.filter(p=>get(p.id).chips-(get(p.id).loanBalance||0)===top).map(x=>x.id),
-   incidents,effectCounts:counts,eventsCount:totals,
-   players:ranking.map(p=>({id:p.id,participantId:p.participantId,seat:p.seat,name:p.name,deckId:p.sourceDeckId,difficulty:p.difficulty,style:p.style,chips:get(p.id).chips,
+   incidents,effectCounts:counts,cardTelemetry:telemetry,eventsCount:totals,
+   players:ranking.map(p=>({id:p.id,participantId:p.participantId,seat:p.seat,name:p.name,deckId:p.sourceDeckId,difficulty:p.difficulty,style:p.style,chips:get(p.id).chips,netChips:get(p.id).chips-(get(p.id).loanBalance||0),
     events:config.summaryOnly?[]:game.histories[p.id],pokerHand:get(p.id).pokerHand.length,powerHand:get(p.id).hand.length-get(p.id).activeHyper.length,
     activeHyper:get(p.id).activeHyper.length,deckLeft:get(p.id).drawPile.length}))
   };

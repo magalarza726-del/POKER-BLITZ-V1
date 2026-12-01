@@ -168,7 +168,8 @@ window.POKER_BLITZ_MANUAL_RULES = function createManualRules(ctx){
   function resolveChain(){
     const sim=get(),chain=sim?.chain;if(!chain)return;if(chain.chargeEvent){sim.chain=null;sim.activeIndex=sim.turnIndex;ctx.render();return;}
     const denied=new Set();
-    for(let i=chain.stack.length-1;i>=0;i--){
+    const order=chain.stack.length===2&&['catalog_v3_006','catalog_v3_010'].includes(chain.stack[1].cardId)?[0,1]:Array.from({length:chain.stack.length},(_,i)=>chain.stack.length-1-i);
+    for(const i of order){
       const item=chain.stack[i],c=ctx.card(item.cardId);
       if(!denied.has(i)&&item.cardId==='catalog_v3_033'&&i>0)denied.add(i-1);
       if(denied.has(i))ctx.log(item.playerId,'Efecto negado',c?.name+' fue cancelada por la cadena.',c);

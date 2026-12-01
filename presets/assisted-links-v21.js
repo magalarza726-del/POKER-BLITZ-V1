@@ -48,7 +48,7 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
     game().pokerDrawPile=ctx.shuffle(game().pokerDrawPile);
   }
   function detach(pid,b,why,returnCard){
-    const s=state(pid);s.assistedBindings=bonds(pid).filter(x=>x.token!==b.token);
+    const s=state(pid);s.assistedBindings=bonds(pid).filter(x=>x.token!==b.token);if(b.type==='040')for(const c of s.pokerHand.filter(c=>b.targets.includes(c.id))){if(c.originalRank!==undefined){c.rank=c.originalRank;delete c.originalRank;}}
     if(b.virtualId){for(const player of game().decks){const hand=state(player.id).pokerHand,i=hand.findIndex(c=>c.id===b.virtualId);if(i>=0)hand.splice(i,1);}}
     if(returnCard&&s.activeHyper.includes(b.index)&&s.hand[b.index]===b.cardId){
       const x=ctx.manual().take(pid,b.index);if(x)ctx.manual().giveBack(x.cardId,x.ownerId);
@@ -115,28 +115,21 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
   function wildRank(pid,c){return c?.virtualPower?.type==='JOKER'||refs(pid,c).some(b=>['029','035'].includes(b.type))}
   function wildSuit(pid,c){return c?.virtualPower?.type==='JOKER'||refs(pid,c).some(b=>['030','035'].includes(b.type))}
   function score(pid,kind,cards,actives){
-    const point={Par:1,'Trío':3,Escalera:5,Color:5,'Póker':7}[kind],required={Par:2,'Trío':3,Escalera:5,Color:5,'Póker':4}[kind];
-    if(!point||cards.length!==required||cards.some(x=>!x))return 0;
+    const points={Par:1,'Trío':3,Escalera:5,Color:5,'Póker':7}[kind],required={Par:2,'Trío':3,Escalera:5,Color:5,'Póker':4}[kind];
+    if(!points||cards.length!==required||cards.some(c=>!c))return 0;
+    const ranks=['A','2','3','4','5','6','7','8','9','10','J','Q','K'],suits=['S','H','D','C'];
+    const needA=actives.includes('catalog_v3_046'),needR=actives.includes('catalog_v3_062');
+    const rankB=cards.map(c=>refs(pid,c).find(b=>b.type==='029')?.token),suitB=cards.map(c=>refs(pid,c).find(b=>b.type==='030')?.token);
+    const distinct=(values,tokens)=>values.every((v,i)=>!tokens[i]||values.every((u,j)=>j===i||tokens[i]!==tokens[j]||u!==v));
     const wr=cards.map(c=>wildRank(pid,c)),ws=cards.map(c=>wildSuit(pid,c));
-    // Two cards linked to the SAME effect cannot declare an equal adopted value or suit.
-    const sameBindingCount=t=>bonds(pid).some(b=>b.type===t&&b.targets.filter(id=>cards.some(c=>c.id===id)).length>1);
-    if(['Par','Trío','Póker'].includes(kind)&&sameBindingCount('029'))return 0;
-    if(kind==='Color'&&sameBindingCount('030'))return 0;
-    if(actives.includes('catalog_v3_046')&&!cards.some((c,i)=>wr[i]||c.rank==='A'))return 0;
-    if(actives.includes('catalog_v3_062')&&!cards.some((c,i)=>wr[i]||['J','Q','K'].includes(c.rank)))return 0;
-    let valid=false;
-    if(['Par','Trío','Póker'].includes(kind)){
-      valid=['A','2','3','4','5','6','7','8','9','10','J','Q','K'].some(rank=>cards.every((c,i)=>wr[i]||c.rank===rank));
-    }else if(kind==='Color'){
-      valid=['S','H','D','C'].some(suit=>cards.every((c,i)=>ws[i]||c.suit===suit));
-    }else{
-      for(let low=1;low<=10&&!valid;low++){
-        const seq=Array.from({length:5},(_,i)=>low+i===1||low+i===14?'A':String(low+i));
-        function canAssign(i,used){if(i===5)return true;for(let j=0;j<5;j++)if(!(used&(1<<j))&&(wr[i]||cards[i].rank===seq[j])&&canAssign(i+1,used|(1<<j)))return true;return false}
-        valid=canAssign(0,0);
-      }
-    }
-    return valid?point:0;
+    let rankOK=false;
+    const accept=values=>distinct(values,rankB)&&(!needA||values.includes('A'))&&(!needR||values.some(v=>['J','Q','K'].includes(v)));
+    if(['Par','Trío','Póker'].includes(kind))rankOK=ranks.some(v=>cards.every((c,i)=>wr[i]||c.rank===v)&&accept(cards.map(()=>v)));
+    else if(kind==='Escalera')for(let low=1;low<=10&&!rankOK;low++){const seq=Array.from({length:5},(_,i)=>low+i===1||low+i===14?'A':String(low+i)).map(x=>({'11':'J','12':'Q','13':'K'}[x]||x));function dfs(i,used,out){if(i===5)return accept(out);for(let j=0;j<5;j++)if(!(used&(1<<j))&&(wr[i]||cards[i].rank===seq[j])&&dfs(i+1,used|(1<<j),[...out,seq[j]]))return true;return false;}rankOK=dfs(0,0,[]);}
+    else {function dfs(i,out){if(i===cards.length)return accept(out);for(const v of wr[i]?ranks:[cards[i].rank])if(dfs(i+1,[...out,v]))return true;return false;}rankOK=dfs(0,[]);}
+    if(!rankOK)return 0;
+    if(kind==='Color')return suits.some(v=>cards.every((c,i)=>ws[i]||c.suit===v)&&distinct(cards.map(()=>v),suitB))?points:0;
+    return points;
   }
   function schedule(e){game().linkedEvents??=[];game().linkedEvents.push(e)}
   function onCharge(pid,spent,points=0){
@@ -184,7 +177,7 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
     pending={kind:'ability',pid,index,selected:[]};ctx.setModal({type:'linked-picker'});ctx.render();
   }
   function sabueso(item){
-    const st=state(item.playerId),n=st.pokerHand.filter(c=>!virtual(c)&&!protectedCard(item.playerId,c)).length;pending={kind:'sabueso',item,pid:item.playerId,needed:item.free?1:Math.min(2,n),selected:[]};if(!n){if(!item.copied)ctx.manual().giveBack(item.cardId,item.ownerId);pending=null;ctx.afterSelection?.();return;}ctx.setModal({type:'linked-picker'});ctx.render();
+    const st=state(item.playerId),n=st.pokerHand.filter(c=>!virtual(c)&&!protectedCard(item.playerId,c)).length;pending={kind:item.free&&n>=3?'sabueso-quantity':'sabueso',item,pid:item.playerId,needed:item.free?1:Math.min(2,n),selected:[]};if(!n){if(!item.copied)ctx.manual().giveBack(item.cardId,item.ownerId);pending=null;ctx.afterSelection?.();return;}ctx.setModal({type:'linked-picker'});ctx.render();
   }
   function option(id){
     if(!pending)return;
@@ -223,6 +216,7 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
       if(p.selectedPower.length>=p.needed){p.kind='hyper';p.selected=[];}
       ctx.render();return;
     }
+    if(p.kind==='sabueso-quantity'){if(!['one','two'].includes(id))return;p.needed=id==='two'?2:1;p.kind='sabueso';ctx.render();return;}
     if(p.kind==='sabueso'){
       const chosen=s.pokerHand.find(c=>c.id===id&&!virtual(c)&&!protectedCard(p.pid,c)&&!p.selected.includes(c.id));
       if(!chosen)return;
@@ -230,6 +224,7 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
       if(p.selected.length<p.needed){ctx.render();return;}
       const targets=p.selected.map(cid=>s.pokerHand.find(c=>c.id===cid&&!virtual(c)&&!protectedCard(p.pid,c)));
       if(targets.some(c=>!c)){p.selected=[];ctx.toast('La selección cambió: elige dos Poker Cards de nuevo.');ctx.render();return;}
+      if(p.item.free&&targets.length===2){const eligible=s.pokerHand.filter(c=>!targets.includes(c)&&!virtual(c)&&!protectedCard(p.pid,c));const pay=eligible.sort((a,b)=>(ctx.choosePokerPayment?.(p.pid,a)||0)-(ctx.choosePokerPayment?.(p.pid,b)||0))[0];if(!pay){p.selected=[];ctx.render();return;}s.pokerHand.splice(s.pokerHand.indexOf(pay),1);recyclePoker(p.pid,[pay]);}
       for(const c of targets){
         c.originalRank??=c.rank;
         c.rank='A'; // El palo y el símbolo original no se modifican.
@@ -259,6 +254,7 @@ window.POKER_BLITZ_ASSISTED_LINKS=function linkedEngine(ctx){
   function modalMarkup(){
     if(!pending)return'';
     const p=pending,name=p.type==='029'?'El Simbionte':'Cambio de Color';
+    if(p.kind==='sabueso-quantity')return '<div class="modal-backdrop"><div class="modal"><h2>Sabueso de Ases</h2><button class="btn" data-action="linked-option" data-id="one">Encantar 1 gratis</button><button class="btn" data-action="linked-option" data-id="two">Encantar 2 (paga 1 PKC)</button></div></div>';
     if(p.kind==='hyper-quantity'){
       const options=Array.from({length:p.maxCost},(_,i)=>i+1);
       return '<div class="modal-backdrop"><div class="modal"><div class="modal-head"><h2>'+name+' · Coste</h2></div>'+
