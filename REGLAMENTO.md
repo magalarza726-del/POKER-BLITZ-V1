@@ -23,3 +23,5 @@ El texto oficial de los 62 efectos está en app-v2.1.0.html. Las doce nuevas car
 - Gran Inversor: máximo dos bonificaciones por turno. Coleccionista: dos tipos de cobro. Tierra: cobro mínimo de 3 fichas. Los costos de comodines y los efectos individuales están en el catálogo.
 - La resolución de Tiro por la Culata y Operación Táctica se produce después de la SuperCard. Agujero Negro bloquea la HyperCard anunciada por el resto del turno.
 - Balance Lab: simulaciones reproducibles, métricas observacionales y exportación CSV. No sustituye pruebas con personas.
+
+- Descarte voluntario múltiple durante la Main Phase. Balance Lab está disponible desde simulaciones, también en los archivos offline de Android.

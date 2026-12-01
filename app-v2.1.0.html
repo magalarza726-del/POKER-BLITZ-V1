@@ -1124,6 +1124,7 @@ window.STARTER_CARDS = [
   }
 
   function render(){
+    if(sim?.afterHyperCounter&&!modal){flushHyperCounter();return;}
     // Al jugar o seleccionar cartas se reconstruye el DOM; preservar el scroll
     // horizontal de cada zona y de cada jugador evita saltos al principio.
     if(screen==='simulator'&&sim){
@@ -1766,14 +1767,14 @@ function syncAutoSetup(){
        </div>
      </div>
     </div></div></section>
-   <div class="blitz-actionbar"><div class="blitz-selected-summary">${selectedPoker.length?`${selectedPoker.length} carta${selectedPoker.length===1?'':'s'} seleccionada${selectedPoker.length===1?'':'s'} · <strong>${comboLabel}</strong>`:'Selecciona cartas con un clic; doble clic para ampliarlas'}</div><div class="blitz-bulk-actions">${manualPayouts}${selectedPoker.length?`<button class="primary" data-action="charge-combo" data-combo="AUTO" ${!ok||!detected?'disabled':''}>Cobrar</button><button data-action="discard-selected-poker" ${!ok?'disabled':''}>Descartar</button><button ${sim.gameClass==='PARTY'?'hidden':''} data-action="enchant-selected-poker" ${!ok||!canEnchant||!selectedPoker.some(i=>!bound.has(s.pokerHand[i].id))?'disabled':''} title="Encantar con HyperCard activa en Prueba Manual Completa">Encantar</button>${canDisenchant?`<button data-action="disenchant-selected-poker" ${!ok?'disabled':''}>Desencantar</button>`:''}<button data-action="clear-poker-selection">Cancelar</button>`:''}</div></div>
+   <div class="blitz-actionbar"><div class="blitz-selected-summary">${selectedPoker.length?`${selectedPoker.length} carta${selectedPoker.length===1?'':'s'} seleccionada${selectedPoker.length===1?'':'s'} · <strong>${comboLabel}</strong>`:'Selecciona cartas con un clic; doble clic para ampliarlas'}</div><div class="blitz-bulk-actions">${manualPayouts}<button data-action="bulk-power" ${ok?'':'disabled'}>Descartar PWC…</button>${selectedPoker.length?`<button class="primary" data-action="charge-combo" data-combo="AUTO" ${!ok||!detected?'disabled':''}>Cobrar</button><button data-action="discard-selected-poker" ${!ok?'disabled':''}>Descartar</button><button ${sim.gameClass==='PARTY'?'hidden':''} data-action="enchant-selected-poker" ${!ok||!canEnchant||!selectedPoker.some(i=>!bound.has(s.pokerHand[i].id))?'disabled':''} title="Encantar con HyperCard activa en Prueba Manual Completa">Encantar</button>${canDisenchant?`<button data-action="disenchant-selected-poker" ${!ok?'disabled':''}>Desencantar</button>`:''}<button data-action="clear-poker-selection">Cancelar</button>`:''}</div></div>
    ${responding?`<div class="blitz-pending">J${turnOwner.playerNumber}: respuesta de CounterCards pendiente. ${playableCounterPlayers().length?'Cambia al rival indicado con ! para responder.':'Ningún rival tiene una CounterCard elegible.'}<button data-action="counter-pass">Nadie responde · Continuar</button></div>`:''}
    ${sim.finished?`<div style="background:#111;padding:8px;color:#fff">${esc(sim.result||'Fin de partida')}</div>`:''}
   </section>
  </main>`;
 }
   function renderRules(){
-    return `<main class="app-shell rules-shell">${appBar('Reglamento oficial',{back:true})}<section class="rules-wrap"><div class="rules-hero panel"><div><div class="eyebrow">POKER BLITZ</div><h2>Reglamento Oficial</h2><p>Edición base · Documento de reglas</p></div><div class="rules-version">Web v${APP_VERSION}</div></div><div class="rules-grid">${RULES_SECTIONS.map((r,i)=>`<article class="rule-card panel"><div class="rule-number">${String(i+1).padStart(2,'0')}</div><div class="rule-body"><h3>${r.title}</h3>${r.html}</div></article>`).join('')}</div><div class="rules-note">Convención de robo: cuando una carta dice «robar una carta» sin indicar el tipo, se refiere siempre a una Poker Card. Mano inicial: 4 Power Cards; la Power Hand no tiene límite máximo. Máximo: 3 HyperCards activas por jugador.</div></section></main>`;
+    return `<main class="app-shell rules-shell">${appBar('Reglamento oficial',{back:true})}<section class="rules-wrap"><div class="rules-hero panel"><div><div class="eyebrow">POKER BLITZ</div><h2>Reglamento Oficial</h2><p>Edición V2.1 · Balance Update</p></div><div class="rules-version">Web v${APP_VERSION}</div></div><div class="rules-grid">${RULES_SECTIONS.map((r,i)=>`<article class="rule-card panel"><div class="rule-number">${String(i+1).padStart(2,'0')}</div><div class="rule-body"><h3>${r.title}</h3>${r.html}</div></article>`).join('')}</div><div class="rules-note">Convención de robo: cuando una carta dice «robar una carta» sin indicar el tipo, se refiere siempre a una Poker Card. Mano inicial: 4 Power Cards; la Power Hand no tiene límite máximo. Máximo: 3 HyperCards activas por jugador.</div></section></main>`;
   }
 
   function renderSettings(){const m=state.randomizationSettings.mode;return `<main class="app-shell">${appBar('Configuración',{back:true})}<section class="settings-wrap">${renderTestBackgroundChoices()}<div class="panel pad"><h2 style="font-size:23px;margin:0">Cartas iniciales</h2><p class="small muted">La mano inicial oficial es de 4 Power Cards, sin límite máximo de Power Hand. Los efectos y robos pueden incrementar la mano.</p><div class="hand-size-options"><div class="hand-size-btn selected"><strong>4</strong><span>Power Cards · regla oficial fija</span></div></div></div><div class="panel pad"><h2 style="font-size:23px;margin:0">Randomización del deck</h2><p class="small muted">Este ajuste controla cómo se baraja el deck antes de repartir y cómo se vuelven a mezclar las cartas consumidas.</p>${settingOpt('FAST','1. Rápido','Una mezcla estándar. Es la opción más veloz y suficiente para pruebas rápidas.',m)}${settingOpt('MIXED','2. Mezcla intensa','Hace tres pasadas de mezcla y un corte aleatorio. Da una sensación de barajado más agresiva.',m)}${settingOpt('SECURE','3. Seguro','Usa crypto.getRandomValues y Fisher–Yates. Es la opción más impredecible de las tres.',m)}</div><div class="note">Nota: una mezcla Fisher–Yates correcta ya puede producir una distribución uniforme. El modo Seguro mejora sobre todo la impredecibilidad del generador aleatorio.</div></section></main>`}
@@ -1908,6 +1909,7 @@ function syncAutoSetup(){
   }
 
   function renderModal(){
+    if(modal?.type==='bulk-power'){const {s}=currentSim();return `<div class="modal-backdrop"><div class="modal"><div class="modal-head"><h2>Descartar varias Power Cards</h2><button class="btn" data-action="close-modal">Cerrar</button></div><div class="modal-content">${s.hand.map((id,i)=>s.activeHyper.includes(i)?'':`<button class="btn ${modal.selected.includes(i)?'primary':''}" data-action="bulk-power-toggle" data-index="${i}">${modal.selected.includes(i)?'✓ ':''}${esc(getCard(id)?.name||id)}</button>`).join(' ')}<p>${modal.selected.length} seleccionadas</p><button class="btn primary" data-action="bulk-power-confirm" ${modal.selected.length?'':'disabled'}>Descartar selección</button></div></div></div>`;}
     if(modal?.type==='hyper-cut'){const st=sim.states[modal.pending.actorId];return `<div class="modal-backdrop"><div class="modal"><h2>Cortocircuito: elige una HyperCard activa</h2><div class="modal-content">${st.activeHyper.map(i=>`<button class="btn primary" data-action="cut-hyper" data-index="${i}">${esc(getCard(st.hand[i]).name)}</button>`).join('')}</div></div></div>`;}
     if(modal?.type==='linked-picker')return assistedLinks.modalMarkup();
     if(['assisted-target','assisted-choice'].includes(modal?.type))return assistedEffects.modalMarkup();
@@ -2521,15 +2523,21 @@ function syncAutoSetup(){
     assistedScore:(pid,kind,cards,hyper)=>assistedLinks?.score(pid,kind,cards,hyper),
     assistedChargeBonus:(pid,cards,type,points)=>assistedLinks?.onCharge(pid,cards,points)});
   assistedEffects=window.POKER_BLITZ_ASSISTED_EFFECTS({sim:()=>sim,card:getCard,shuffle,log:logSim,toast,render,drawPoker:drawPokerOne,pushUndo,manual:()=>manualRules,links:()=>assistedLinks,random:randomInt,type:cardType,setModal:v=>{modal=v},modal:()=>modal,esc});
-  assistedLinks=window.POKER_BLITZ_ASSISTED_LINKS({sim:()=>sim,card:getCard,shuffle,log:logSim,toast,render,drawPoker:drawPokerOne,pushUndo,manual:()=>manualRules,random:randomInt,recalc:pid=>assistedEffects.recalc(pid),setModal:v=>{modal=v},esc,afterSelection:()=>assistedEffects?.afterSelection(),
+  assistedLinks=window.POKER_BLITZ_ASSISTED_LINKS({sim:()=>sim,card:getCard,shuffle,log:logSim,toast,render,drawPoker:drawPokerOne,pushUndo,manual:()=>manualRules,random:randomInt,recalc:pid=>assistedEffects.recalc(pid),setModal:v=>{modal=v},esc,afterSelection:()=>{assistedEffects?.afterSelection();flushHyperCounter();},
     drawPower:(pid,n,ignoreLimit=false)=>{const st=sim.states[pid];let moved=0;manualRules.own(pid);for(let i=0;i<n&&st.drawPile.length;i++){/* Power Hand sin máximo. */const pos=randomInt(st.drawPile.length),cid=st.drawPile.splice(pos,1)[0],own=st.drawOwners.splice(pos,1)[0];st.hand.push(cid);st.handOwners.push(own||pid);moved++;}return moved},
     discardPower:(pid,n)=>{const st=sim.states[pid];let moved=0;for(let k=0;k<n;k++){const choices=st.hand.map((id,i)=>i).filter(i=>!st.activeHyper.includes(i));if(!choices.length)break;const out=manualRules.take(pid,choices[0]);manualRules.giveBack(out.cardId,out.ownerId);moved++;}return moved}});
+  function flushHyperCounter(){
+    if(!sim?.afterHyperCounter||modal)return;
+    const item=sim.afterHyperCounter;delete sim.afterHyperCounter;
+    assistedEffects.enqueue(item);assistedEffects.finishChain();
+  }
   function activateReservedHyper(at,responded=false){
     const {d,s}=currentSim(),cid=s.hyperReserve?.[at];
     if(!cid||s.currentPhase!=='MAIN'||(s.hyperDeniedThisTurn||[]).includes(cid))return;
     if(sim.gameClass==='PARTY'||cid==='catalog_v3_071'&&s.loanDue!=null)return toast('HyperCard no disponible.');
     if((s.usedHyperThisTurn||[]).includes(cid)||s.activeHyper.length>=3)return;
     if(sim.mode==='ASSISTED'&&!assistedEffects.supported(cid))return toast('Este efecto no está implementado.');
+    if(sim.mode==='ASSISTED'){const i=s.hand.length;s.hand.push(cid);s.handOwners.push(d.id);const valid=assistedEffects.canPlay(cid,d.id)&&(!assistedLinks.supported.has(cid.slice(-3))||assistedLinks.eligible(d.id,i));s.hand.pop();s.handOwners.pop();if(!valid)return toast('No se cumplen los requisitos de la HyperCard.');}
     const possibleCounter=sim.decks.some(p=>p.id!==d.id&&sim.states[p.id]?.hand?.some((id,i)=>
       !sim.states[p.id].activeHyper.includes(i)&&(['catalog_v3_052','catalog_v3_006'].includes(id)||id==='catalog_v3_075'&&s.activeHyper.length>0)));
     if(!responded&&possibleCounter){
@@ -2569,14 +2577,10 @@ function syncAutoSetup(){
       logSim(pending.actorId,'HyperCard bloqueada',sim.result,getCard(pending.cardId));render();return;
     }
     if(cardId==='catalog_v3_075'){modal={type:'hyper-cut',pending};render();return;}
-    if(cardId==='catalog_v3_006'){
-      const allowed=actor.pokerHand.map((c,i)=>i).filter(i=>!(actor.manualEnchantedIds||[]).includes(c.id)&&
-        (sim.mode!=='ASSISTED'||!assistedLinks?.protectedCard(pending.actorId,c)));
-      if(allowed.length){const ix=allowed[randomInt(allowed.length)],gone=actor.pokerHand.splice(ix,1)[0];
-        if(sim.mode==='ASSISTED')assistedLinks.onPokerOut(pending.actorId,[gone]);
-        else sim.pokerDrawPile=shuffle([...sim.pokerDrawPile,gone]);
-        logSim(pending.actorId,'Tiro por la Culata','Descartó 1 Poker Card por la CounterCard del rival.',getCard(cardId));
-      }
+    if(cardId==='catalog_v3_006'&&sim.mode==='ASSISTED'){
+      activateReservedHyper(pending.at,true);
+      sim.afterHyperCounter={cardId,playerId,triggerPlayerId:pending.actorId,triggerCardId:pending.cardId};
+      flushHyperCounter();return;
     }
     activateReservedHyper(pending.at,true);
   }
@@ -2718,6 +2722,9 @@ function syncAutoSetup(){
     else if(a==='discard-poker-card'){const {d,s}=currentSim(),i=+el.dataset.index;if(!Array.isArray(s.pokerHand)||i<0||i>=s.pokerHand.length)return;if(s.manualEnchantedIds?.includes(s.pokerHand[i].id)||sim.mode==='ASSISTED'&&assistedLinks?.protectedCard(d.id,s.pokerHand[i])){toast('Una PKC encantada está protegida: desencántala o cóbrala primero.');return}pushUndo(d.id,'Descartar Poker Card');const [card]=s.pokerHand.splice(i,1);if(sim.mode==='ASSISTED')assistedLinks.onPokerOut(d.id,[card]);else sim.pokerDrawPile=shuffle([...(sim.pokerDrawPile||[]),card]);sim.handView='POKER';testSetup.handView='POKER';sim.result=`Poker Card descartada: ${card.rank}`;sim.chargeSelection=[];logSim(d.id,'Descartar Poker Card',`Se descartó ${card.rank} de ${card.suit} y volvió al Poker Deck.`);render()}
     else if(a==='draw-select'){const deckId=modal?.deckId,s=sim?.states?.[deckId];if(!s)return;const pos=s.drawPile.indexOf(id);if(pos<0)return;pushUndo(deckId,'Robar viendo Deck');manualRules.own(deckId);const [cid]=s.drawPile.splice(pos,1),[owner]=s.drawOwners.splice(pos,1),c=getCard(cid);s.hand.push(cid);s.handOwners.push(owner||deckId);sim.result=c?'Elegiste del Deck: '+c.name:'Carta elegida del Deck';logSim(deckId,'Robar viendo Deck','Se observó el deck y se seleccionó exactamente 1 Power Card.',c);modal=null;render()}
     else if(a==='use-card'){const {d}=currentSim();manualRules.useCard(d.id,+el.dataset.index)}
+    else if(a==='bulk-power'){if(!manualRules.canAct())return;modal={type:'bulk-power',selected:[]};render()}
+    else if(a==='bulk-power-toggle'&&modal?.type==='bulk-power'){const i=Number(el.dataset.index);modal.selected=modal.selected.includes(i)?modal.selected.filter(x=>x!==i):[...modal.selected,i];render()}
+    else if(a==='bulk-power-confirm'&&modal?.type==='bulk-power'){if(!manualRules.canAct())return;const {d,s}=currentSim(),ids=modal.selected.filter(i=>s.hand[i]&&!s.activeHyper.includes(i)).sort((x,y)=>y-x);if(!ids.length)return;pushUndo(d.id,'Descarte múltiple de Power Cards');for(const i of ids){const it=manualRules.take(d.id,i);if(it){manualRules.giveBack(it.cardId,it.ownerId);logSim(d.id,'Descartar Power Card',getCard(it.cardId)?.name||it.cardId,getCard(it.cardId));}}modal=null;render()}
     else if(a==='discard-card'){const {d,s}=currentSim(),i=+el.dataset.index,c=getCard(s.hand[i]);if(!c||!['MAIN','END'].includes(s.currentPhase))return;pushUndo(d.id,'Descartar '+cardTypeLabel(c));const wasActive=cardType(c)==='HYPER'&&s.activeHyper.includes(i),item=manualRules.take(d.id,i);if(!item)return;manualRules.giveBack(item.cardId,item.ownerId);logSim(d.id,'Descartar '+cardTypeLabel(c),(wasActive?'HyperCard activa':'Power Card')+' devuelta al deck de su propietario.',c);render()}
     else if(a==='assist-old-rules'){assistedLinks.ability(+el.dataset.index)}
     else if(a==='activate-hyper-reserve'){activateReservedHyper(Number(el.dataset.index));}

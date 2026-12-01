@@ -1,6 +1,6 @@
 # V2.1.0 — Balance Update
 
-- Party: metas 15/20/30; Battle: 30. 62 cartas conservadas; 43 textos revisados, decks oficiales actualizados, migración no destructiva de decks personalizados.
+- Party: metas 15/20/30; Battle: 30. 62 cartas conservadas; 43 textos revisados, decks oficiales actualizados, migración no destructiva de decks personalizados; Fortuna calibrada con una segunda muestra de duelos.
 - Motor de IA revisado, prioridad circular de respuestas automáticas, victoria neta de deuda, costos y cobros de HyperCards ajustados.
 - [Balance Lab](balance-lab-v21.html) con indicadores por carta, partidas reproducibles y CSV. Las oportunidades se cuentan por evaluación, no por carta única; resultados no prueban causalidad.
 

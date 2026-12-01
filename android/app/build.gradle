@@ -62,6 +62,7 @@ def vendorSources = [
 // Se empaquetan junto con las cartas, retratos y el motor del juego.
 tasks.register('prepareOfflineWeb') {
     inputs.file(new File(repoRoot, 'index.html'))
+    inputs.file(new File(repoRoot, 'balance-lab-v21.html'))
     inputs.file(webSource)
     inputs.dir(new File(repoRoot, 'presets'))
     inputs.dir(new File(repoRoot, 'assets'))
@@ -179,6 +180,10 @@ tasks.register('prepareOfflineWeb') {
 
         copy {
             from file('src/main/res/drawable-nodpi/poker_blitz_logo.webp')
+            into generatedWeb
+        }
+        copy {
+            from new File(repoRoot, 'balance-lab-v21.html')
             into generatedWeb
         }
         new File(generatedWeb, 'index.html').setText(html, 'UTF-8')
