@@ -1,0 +1,1907 @@
+{
+  "version": "2.1.3",
+  "policy": {
+    "cards": {
+      "001": 2,
+      "025": 2,
+      "017": 2.8,
+      "055": 2.2,
+      "020": 1.5,
+      "021": 2.2,
+      "066": 1.2
+    }
+  },
+  "seedFormula": "202600+i*101+j; both seats",
+  "stats": [
+    {
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "w": 4,
+      "n": 20
+    },
+    {
+      "name": "Midas, El Maestro de Fichas",
+      "w": 9,
+      "n": 20
+    },
+    {
+      "name": "Vórtice, El Torbellino Bandido",
+      "w": 9,
+      "n": 20
+    },
+    {
+      "name": "Fortuna, El Manipulador del Destino",
+      "w": 11,
+      "n": 20
+    },
+    {
+      "name": "Astra, La Bruja de las Reliquias",
+      "w": 13,
+      "n": 20
+    },
+    {
+      "name": "Némesis, El Guardián del Contrajuego",
+      "w": 12,
+      "n": 20
+    },
+    {
+      "name": "Arkan, El Mago de Artilugios",
+      "w": 11,
+      "n": 20
+    },
+    {
+      "name": "Aceron, El Maldito de los Ases",
+      "w": 7,
+      "n": 20
+    },
+    {
+      "name": "Regulus, El Caballero Real",
+      "w": 8,
+      "n": 20
+    },
+    {
+      "name": "Maverick, El Forajido de las Cartas - Tier 1",
+      "w": 16,
+      "n": 20
+    },
+    {
+      "name": "Soldado de las Mil Batallas - Tier 0",
+      "w": 10,
+      "n": 20
+    }
+  ],
+  "telemetry": {
+    "catalog_v3_016": {
+      "seen": 493,
+      "opportunities": 899,
+      "announced": 489,
+      "denied": 48,
+      "discarded": 0,
+      "resolutionLogs": 956
+    },
+    "catalog_v3_031": {
+      "seen": 395,
+      "opportunities": 1041,
+      "announced": 249,
+      "denied": 12,
+      "discarded": 16,
+      "resolutionLogs": 242
+    },
+    "catalog_v3_026": {
+      "seen": 220,
+      "opportunities": 535,
+      "announced": 38,
+      "denied": 0,
+      "discarded": 20,
+      "resolutionLogs": 41
+    },
+    "catalog_v3_010": {
+      "seen": 292,
+      "opportunities": 0,
+      "announced": 139,
+      "denied": 0,
+      "discarded": 19,
+      "resolutionLogs": 139
+    },
+    "catalog_v3_025": {
+      "seen": 80,
+      "opportunities": 2385,
+      "announced": 676,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 680
+    },
+    "catalog_v3_029": {
+      "seen": 100,
+      "opportunities": 1073,
+      "announced": 798,
+      "denied": 8,
+      "discarded": 0,
+      "resolutionLogs": 1580
+    },
+    "catalog_v3_036": {
+      "seen": 72,
+      "opportunities": 245,
+      "announced": 58,
+      "denied": 3,
+      "discarded": 0,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_074": {
+      "seen": 75,
+      "opportunities": 508,
+      "announced": 32,
+      "denied": 1,
+      "discarded": 17,
+      "resolutionLogs": 32
+    },
+    "catalog_v3_011": {
+      "seen": 299,
+      "opportunities": 979,
+      "announced": 171,
+      "denied": 9,
+      "discarded": 25,
+      "resolutionLogs": 175
+    },
+    "catalog_v3_035": {
+      "seen": 40,
+      "opportunities": 970,
+      "announced": 198,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 396
+    },
+    "catalog_v3_073": {
+      "seen": 85,
+      "opportunities": 230,
+      "announced": 48,
+      "denied": 3,
+      "discarded": 7,
+      "resolutionLogs": 47
+    },
+    "catalog_v3_053": {
+      "seen": 552,
+      "opportunities": 1355,
+      "announced": 538,
+      "denied": 33,
+      "discarded": 8,
+      "resolutionLogs": 529
+    },
+    "catalog_v3_032": {
+      "seen": 425,
+      "opportunities": 1460,
+      "announced": 261,
+      "denied": 9,
+      "discarded": 30,
+      "resolutionLogs": 257
+    },
+    "catalog_v3_009": {
+      "seen": 99,
+      "opportunities": 193,
+      "announced": 71,
+      "denied": 7,
+      "discarded": 6,
+      "resolutionLogs": 70
+    },
+    "catalog_v3_076": {
+      "seen": 21,
+      "opportunities": 31,
+      "announced": 4,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 4
+    },
+    "catalog_v3_057": {
+      "seen": 119,
+      "opportunities": 296,
+      "announced": 65,
+      "denied": 4,
+      "discarded": 7,
+      "resolutionLogs": 61
+    },
+    "catalog_v3_041": {
+      "seen": 304,
+      "opportunities": 362,
+      "announced": 153,
+      "denied": 11,
+      "discarded": 46,
+      "resolutionLogs": 144
+    },
+    "catalog_v3_033": {
+      "seen": 326,
+      "opportunities": 0,
+      "announced": 223,
+      "denied": 0,
+      "discarded": 24,
+      "resolutionLogs": 223
+    },
+    "catalog_v3_039": {
+      "seen": 339,
+      "opportunities": 743,
+      "announced": 258,
+      "denied": 6,
+      "discarded": 7,
+      "resolutionLogs": 524
+    },
+    "catalog_v3_034": {
+      "seen": 406,
+      "opportunities": 0,
+      "announced": 212,
+      "denied": 0,
+      "discarded": 77,
+      "resolutionLogs": 212
+    },
+    "catalog_v3_004": {
+      "seen": 217,
+      "opportunities": 0,
+      "announced": 35,
+      "denied": 0,
+      "discarded": 61,
+      "resolutionLogs": 70
+    },
+    "catalog_v3_012": {
+      "seen": 156,
+      "opportunities": 474,
+      "announced": 27,
+      "denied": 1,
+      "discarded": 16,
+      "resolutionLogs": 53
+    },
+    "catalog_v3_007": {
+      "seen": 135,
+      "opportunities": 87,
+      "announced": 56,
+      "denied": 6,
+      "discarded": 4,
+      "resolutionLogs": 50
+    },
+    "catalog_v3_052": {
+      "seen": 109,
+      "opportunities": 0,
+      "announced": 18,
+      "denied": 0,
+      "discarded": 4,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_023": {
+      "seen": 87,
+      "opportunities": 139,
+      "announced": 62,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 61
+    },
+    "catalog_v3_017": {
+      "seen": 171,
+      "opportunities": 200,
+      "announced": 143,
+      "denied": 0,
+      "discarded": 6,
+      "resolutionLogs": 143
+    },
+    "catalog_v3_018": {
+      "seen": 141,
+      "opportunities": 407,
+      "announced": 63,
+      "denied": 0,
+      "discarded": 7,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_055": {
+      "seen": 103,
+      "opportunities": 251,
+      "announced": 54,
+      "denied": 2,
+      "discarded": 13,
+      "resolutionLogs": 48
+    },
+    "catalog_v3_013": {
+      "seen": 242,
+      "opportunities": 514,
+      "announced": 190,
+      "denied": 16,
+      "discarded": 4,
+      "resolutionLogs": 323
+    },
+    "catalog_v3_006": {
+      "seen": 133,
+      "opportunities": 0,
+      "announced": 61,
+      "denied": 0,
+      "discarded": 31,
+      "resolutionLogs": 61
+    },
+    "catalog_v3_022": {
+      "seen": 93,
+      "opportunities": 429,
+      "announced": 68,
+      "denied": 2,
+      "discarded": 4,
+      "resolutionLogs": 14
+    },
+    "catalog_v3_072": {
+      "seen": 80,
+      "opportunities": 1144,
+      "announced": 533,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 532
+    },
+    "catalog_v3_015": {
+      "seen": 53,
+      "opportunities": 154,
+      "announced": 31,
+      "denied": 2,
+      "discarded": 3,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_070": {
+      "seen": 259,
+      "opportunities": 856,
+      "announced": 194,
+      "denied": 9,
+      "discarded": 12,
+      "resolutionLogs": 189
+    },
+    "catalog_v3_021": {
+      "seen": 71,
+      "opportunities": 389,
+      "announced": 0,
+      "denied": 0,
+      "discarded": 13,
+      "resolutionLogs": 1
+    },
+    "catalog_v3_065": {
+      "seen": 126,
+      "opportunities": 388,
+      "announced": 94,
+      "denied": 3,
+      "discarded": 7,
+      "resolutionLogs": 63
+    },
+    "catalog_v3_003": {
+      "seen": 20,
+      "opportunities": 125,
+      "announced": 117,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 205
+    },
+    "catalog_v3_049": {
+      "seen": 20,
+      "opportunities": 398,
+      "announced": 39,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 73
+    },
+    "catalog_v3_054": {
+      "seen": 237,
+      "opportunities": 552,
+      "announced": 217,
+      "denied": 13,
+      "discarded": 7,
+      "resolutionLogs": 216
+    },
+    "catalog_v3_069": {
+      "seen": 159,
+      "opportunities": 405,
+      "announced": 118,
+      "denied": 2,
+      "discarded": 5,
+      "resolutionLogs": 118
+    },
+    "catalog_v3_014": {
+      "seen": 102,
+      "opportunities": 273,
+      "announced": 75,
+      "denied": 2,
+      "discarded": 2,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_037": {
+      "seen": 40,
+      "opportunities": 193,
+      "announced": 25,
+      "denied": 0,
+      "discarded": 8,
+      "resolutionLogs": 51
+    },
+    "catalog_v3_030": {
+      "seen": 40,
+      "opportunities": 250,
+      "announced": 247,
+      "denied": 3,
+      "discarded": 0,
+      "resolutionLogs": 488
+    },
+    "catalog_v3_044": {
+      "seen": 40,
+      "opportunities": 1209,
+      "announced": 327,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 684
+    },
+    "catalog_v3_020": {
+      "seen": 20,
+      "opportunities": 99,
+      "announced": 19,
+      "denied": 0,
+      "discarded": 1,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_066": {
+      "seen": 40,
+      "opportunities": 154,
+      "announced": 33,
+      "denied": 0,
+      "discarded": 3,
+      "resolutionLogs": 33
+    },
+    "catalog_v3_056": {
+      "seen": 61,
+      "opportunities": 178,
+      "announced": 45,
+      "denied": 2,
+      "discarded": 5,
+      "resolutionLogs": 48
+    },
+    "catalog_v3_019": {
+      "seen": 76,
+      "opportunities": 236,
+      "announced": 73,
+      "denied": 7,
+      "discarded": 2,
+      "resolutionLogs": 0
+    },
+    "catalog_v3_043": {
+      "seen": 60,
+      "opportunities": 270,
+      "announced": 80,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 167
+    },
+    "catalog_v3_042": {
+      "seen": 20,
+      "opportunities": 774,
+      "announced": 136,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 290
+    },
+    "catalog_v3_045": {
+      "seen": 48,
+      "opportunities": 22,
+      "announced": 21,
+      "denied": 0,
+      "discarded": 6,
+      "resolutionLogs": 21
+    },
+    "catalog_v3_046": {
+      "seen": 20,
+      "opportunities": 161,
+      "announced": 112,
+      "denied": 1,
+      "discarded": 0,
+      "resolutionLogs": 333
+    },
+    "catalog_v3_047": {
+      "seen": 48,
+      "opportunities": 93,
+      "announced": 30,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 60
+    },
+    "catalog_v3_040": {
+      "seen": 82,
+      "opportunities": 149,
+      "announced": 76,
+      "denied": 4,
+      "discarded": 0,
+      "resolutionLogs": 211
+    },
+    "catalog_v3_001": {
+      "seen": 40,
+      "opportunities": 1395,
+      "announced": 332,
+      "denied": 2,
+      "discarded": 0,
+      "resolutionLogs": 986
+    },
+    "catalog_v3_062": {
+      "seen": 20,
+      "opportunities": 149,
+      "announced": 114,
+      "denied": 0,
+      "discarded": 0,
+      "resolutionLogs": 342
+    },
+    "catalog_v3_063": {
+      "seen": 53,
+      "opportunities": 89,
+      "announced": 53,
+      "denied": 5,
+      "discarded": 0,
+      "resolutionLogs": 48
+    },
+    "catalog_v3_061": {
+      "seen": 51,
+      "opportunities": 31,
+      "announced": 28,
+      "denied": 0,
+      "discarded": 18,
+      "resolutionLogs": 30
+    }
+  },
+  "rows": [
+    {
+      "ix": [
+        0,
+        1
+      ],
+      "seed": 202601,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "0"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        0
+      ],
+      "seed": 202601,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        2
+      ],
+      "seed": 202602,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        0
+      ],
+      "seed": 202602,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        3
+      ],
+      "seed": 202603,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        0
+      ],
+      "seed": 202603,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "0"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        4
+      ],
+      "seed": 202604,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        0
+      ],
+      "seed": 202604,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        5
+      ],
+      "seed": 202605,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        0
+      ],
+      "seed": 202605,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        6
+      ],
+      "seed": 202606,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        0
+      ],
+      "seed": 202606,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        7
+      ],
+      "seed": 202607,
+      "rounds": 14,
+      "finished": true,
+      "winner": [
+        "0"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        0
+      ],
+      "seed": 202607,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        8
+      ],
+      "seed": 202608,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        0
+      ],
+      "seed": 202608,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "0"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        9
+      ],
+      "seed": 202609,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        0
+      ],
+      "seed": 202609,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        0,
+        10
+      ],
+      "seed": 202610,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        0
+      ],
+      "seed": 202610,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        2
+      ],
+      "seed": 202703,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        1
+      ],
+      "seed": 202703,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        3
+      ],
+      "seed": 202704,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        1
+      ],
+      "seed": 202704,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        4
+      ],
+      "seed": 202705,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        1
+      ],
+      "seed": 202705,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        5
+      ],
+      "seed": 202706,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        1
+      ],
+      "seed": 202706,
+      "rounds": 13,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        6
+      ],
+      "seed": 202707,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        1
+      ],
+      "seed": 202707,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        7
+      ],
+      "seed": 202708,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        1
+      ],
+      "seed": 202708,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        8
+      ],
+      "seed": 202709,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        1
+      ],
+      "seed": 202709,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        9
+      ],
+      "seed": 202710,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        1
+      ],
+      "seed": 202710,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        1,
+        10
+      ],
+      "seed": 202711,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        1
+      ],
+      "seed": 202711,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "1"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        3
+      ],
+      "seed": 202805,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        2
+      ],
+      "seed": 202805,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        4
+      ],
+      "seed": 202806,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        2
+      ],
+      "seed": 202806,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        5
+      ],
+      "seed": 202807,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        2
+      ],
+      "seed": 202807,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        6
+      ],
+      "seed": 202808,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        2
+      ],
+      "seed": 202808,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        7
+      ],
+      "seed": 202809,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        2
+      ],
+      "seed": 202809,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        8
+      ],
+      "seed": 202810,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        2
+      ],
+      "seed": 202810,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        9
+      ],
+      "seed": 202811,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        2
+      ],
+      "seed": 202811,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "2"
+      ]
+    },
+    {
+      "ix": [
+        2,
+        10
+      ],
+      "seed": 202812,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        2
+      ],
+      "seed": 202812,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        4
+      ],
+      "seed": 202907,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        3
+      ],
+      "seed": 202907,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        5
+      ],
+      "seed": 202908,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        3
+      ],
+      "seed": 202908,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        6
+      ],
+      "seed": 202909,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        3
+      ],
+      "seed": 202909,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        7
+      ],
+      "seed": 202910,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        3
+      ],
+      "seed": 202910,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        8
+      ],
+      "seed": 202911,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        3
+      ],
+      "seed": 202911,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "3"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        9
+      ],
+      "seed": 202912,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        3
+      ],
+      "seed": 202912,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        3,
+        10
+      ],
+      "seed": 202913,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        3
+      ],
+      "seed": 202913,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        5
+      ],
+      "seed": 203009,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        4
+      ],
+      "seed": 203009,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        6
+      ],
+      "seed": 203010,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        4
+      ],
+      "seed": 203010,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        7
+      ],
+      "seed": 203011,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        4
+      ],
+      "seed": 203011,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        8
+      ],
+      "seed": 203012,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        4
+      ],
+      "seed": 203012,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        9
+      ],
+      "seed": 203013,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        4
+      ],
+      "seed": 203013,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        4,
+        10
+      ],
+      "seed": 203014,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        4
+      ],
+      "seed": 203014,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "4"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        6
+      ],
+      "seed": 203111,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        5
+      ],
+      "seed": 203111,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        7
+      ],
+      "seed": 203112,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        5
+      ],
+      "seed": 203112,
+      "rounds": 13,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        8
+      ],
+      "seed": 203113,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        5
+      ],
+      "seed": 203113,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        9
+      ],
+      "seed": 203114,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        5
+      ],
+      "seed": 203114,
+      "rounds": 13,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        5,
+        10
+      ],
+      "seed": 203115,
+      "rounds": 4,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        5
+      ],
+      "seed": 203115,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "5"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        7
+      ],
+      "seed": 203213,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        6
+      ],
+      "seed": 203213,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        8
+      ],
+      "seed": 203214,
+      "rounds": 10,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        6
+      ],
+      "seed": 203214,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        9
+      ],
+      "seed": 203215,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        6
+      ],
+      "seed": 203215,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        6,
+        10
+      ],
+      "seed": 203216,
+      "rounds": 11,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        6
+      ],
+      "seed": 203216,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "6"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        8
+      ],
+      "seed": 203315,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "7"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        7
+      ],
+      "seed": 203315,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        9
+      ],
+      "seed": 203316,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        7
+      ],
+      "seed": 203316,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        7,
+        10
+      ],
+      "seed": 203317,
+      "rounds": 12,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        7
+      ],
+      "seed": 203317,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        9
+      ],
+      "seed": 203417,
+      "rounds": 6,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        8
+      ],
+      "seed": 203417,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    },
+    {
+      "ix": [
+        8,
+        10
+      ],
+      "seed": 203418,
+      "rounds": 7,
+      "finished": true,
+      "winner": [
+        "8"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        8
+      ],
+      "seed": 203418,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        9,
+        10
+      ],
+      "seed": 203519,
+      "rounds": 9,
+      "finished": true,
+      "winner": [
+        "10"
+      ]
+    },
+    {
+      "ix": [
+        10,
+        9
+      ],
+      "seed": 203519,
+      "rounds": 8,
+      "finished": true,
+      "winner": [
+        "9"
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "ix": [
+        8,
+        2
+      ],
+      "seed": 202810,
+      "inc": [
+        "No hay Poker Cards suficientes para intercambiar."
+      ],
+      "finished": true
+    },
+    {
+      "ix": [
+        4,
+        9
+      ],
+      "seed": 203013,
+      "inc": [
+        "No hay Poker Cards suficientes para intercambiar."
+      ],
+      "finished": true
+    },
+    {
+      "ix": [
+        5,
+        9
+      ],
+      "seed": 203114,
+      "inc": [
+        "No hay Poker Cards suficientes para intercambiar."
+      ],
+      "finished": true
+    },
+    {
+      "ix": [
+        9,
+        6
+      ],
+      "seed": 203215,
+      "inc": [
+        "No hay Poker Cards suficientes para intercambiar."
+      ],
+      "finished": true
+    }
+  ],
+  "events": 42983
+}
