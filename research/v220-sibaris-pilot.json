@@ -1,0 +1,2642 @@
+[
+  {
+    "label": "baseline",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_018",
+        "catalog_v3_018",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_010",
+        "catalog_v3_031",
+        "catalog_v3_031",
+        "catalog_v3_034",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_018",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_073",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "wins": 21,
+    "margin": 11,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 86,
+        "chips": 430,
+        "cards": 430
+      },
+      "Par": {
+        "count": 463,
+        "chips": 463,
+        "cards": 926
+      },
+      "Color": {
+        "count": 162,
+        "chips": 810,
+        "cards": 810
+      },
+      "Trío": {
+        "count": 103,
+        "chips": 309,
+        "cards": 309
+      },
+      "Póker": {
+        "count": 7,
+        "chips": 49,
+        "cards": 28
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "rounds": 15,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 0,
+        "margin": -14,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -12,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 0,
+        "margin": -17,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 0,
+        "margin": -12,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 1,
+        "margin": 12,
+        "rounds": 16,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 0,
+        "margin": -24,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 1,
+        "margin": 11,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 1,
+        "margin": 26,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 1,
+        "margin": 15,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 1,
+        "margin": 15,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -28,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 1,
+        "margin": 18,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "rounds": 18,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 1,
+        "margin": 12,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 1,
+        "margin": 20,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 1,
+        "margin": 11,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 9,
+        "inc": []
+      }
+    ]
+  },
+  {
+    "label": "selection",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_018",
+        "catalog_v3_018",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_010",
+        "catalog_v3_031",
+        "catalog_v3_031",
+        "catalog_v3_034",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_018",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_073",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "wins": 17,
+    "margin": -69,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 80,
+        "chips": 400,
+        "cards": 400
+      },
+      "Par": {
+        "count": 479,
+        "chips": 479,
+        "cards": 958
+      },
+      "Color": {
+        "count": 173,
+        "chips": 865,
+        "cards": 865
+      },
+      "Trío": {
+        "count": 100,
+        "chips": 300,
+        "cards": 300
+      },
+      "Póker": {
+        "count": 7,
+        "chips": 49,
+        "cards": 28
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "rounds": 15,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 0,
+        "margin": -27,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 0,
+        "margin": -12,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 1,
+        "margin": 12,
+        "rounds": 16,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 0,
+        "margin": -24,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 0,
+        "margin": -8,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 1,
+        "margin": 15,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 1,
+        "margin": 15,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -28,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 1,
+        "margin": 18,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "rounds": 18,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 1,
+        "margin": 12,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 1,
+        "margin": 11,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 9,
+        "inc": []
+      }
+    ]
+  },
+  {
+    "label": "thematic",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_013",
+        "catalog_v3_013",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_070",
+        "catalog_v3_070",
+        "catalog_v3_010",
+        "catalog_v3_053",
+        "catalog_v3_031",
+        "catalog_v3_069",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_041",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_041",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_069",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "wins": 10,
+    "margin": -162,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 59,
+        "chips": 295,
+        "cards": 295
+      },
+      "Par": {
+        "count": 459,
+        "chips": 459,
+        "cards": 918
+      },
+      "Color": {
+        "count": 169,
+        "chips": 845,
+        "cards": 845
+      },
+      "Trío": {
+        "count": 98,
+        "chips": 294,
+        "cards": 294
+      },
+      "Póker": {
+        "count": 11,
+        "chips": 77,
+        "cards": 44
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -8,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -14,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 1,
+        "margin": 14,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 0,
+        "margin": -14,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -3,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 0,
+        "margin": -18,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 0,
+        "margin": -4,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 1,
+        "margin": 18,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 0,
+        "margin": -15,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 0,
+        "margin": -2,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 0,
+        "margin": -8,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 0,
+        "margin": -7,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -14,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 0,
+        "margin": -16,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -17,
+        "rounds": 9,
+        "inc": []
+      }
+    ]
+  },
+  {
+    "label": "collector",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_013",
+        "catalog_v3_013",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_070",
+        "catalog_v3_070",
+        "catalog_v3_010",
+        "catalog_v3_053",
+        "catalog_v3_031",
+        "catalog_v3_069",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_041",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_041",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_069",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_029",
+        "catalog_v3_072"
+      ]
+    },
+    "wins": 16,
+    "margin": -100,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 67,
+        "chips": 335,
+        "cards": 335
+      },
+      "Par": {
+        "count": 388,
+        "chips": 388,
+        "cards": 776
+      },
+      "Color": {
+        "count": 160,
+        "chips": 800,
+        "cards": 800
+      },
+      "Trío": {
+        "count": 101,
+        "chips": 303,
+        "cards": 303
+      },
+      "Póker": {
+        "count": 5,
+        "chips": 35,
+        "cards": 20
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 0,
+        "margin": -18,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 1,
+        "margin": 6,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -4,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 0,
+        "margin": -7,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 1,
+        "margin": 15,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 1,
+        "margin": 17,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 1,
+        "margin": 10,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -25,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "rounds": 15,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 1,
+        "margin": 8,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 0,
+        "margin": -1,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 1,
+        "margin": 8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 0,
+        "margin": -14,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 0,
+        "margin": -5,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 0,
+        "margin": -17,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 1,
+        "margin": 4,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 8,
+        "inc": []
+      }
+    ]
+  },
+  {
+    "label": "joker",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_013",
+        "catalog_v3_013",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_070",
+        "catalog_v3_070",
+        "catalog_v3_010",
+        "catalog_v3_053",
+        "catalog_v3_031",
+        "catalog_v3_069",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_041",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_041",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_069",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_029",
+        "catalog_v3_035"
+      ]
+    },
+    "wins": 14,
+    "margin": -168,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 73,
+        "chips": 365,
+        "cards": 365
+      },
+      "Par": {
+        "count": 469,
+        "chips": 469,
+        "cards": 938
+      },
+      "Color": {
+        "count": 157,
+        "chips": 785,
+        "cards": 785
+      },
+      "Trío": {
+        "count": 125,
+        "chips": 375,
+        "cards": 375
+      },
+      "Póker": {
+        "count": 5,
+        "chips": 35,
+        "cards": 20
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 1,
+        "margin": 4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -3,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 1,
+        "margin": 5,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 1,
+        "margin": 5,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 0,
+        "margin": -19,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 0,
+        "margin": -22,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 0,
+        "margin": -14,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -15,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 0,
+        "margin": -14,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 1,
+        "margin": 4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 1,
+        "margin": 4,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 0,
+        "margin": -21,
+        "rounds": 6,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 0,
+        "margin": -14,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -11,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 1,
+        "margin": 2,
+        "rounds": 7,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 0,
+        "margin": -6,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 1,
+        "margin": 6,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 10,
+        "inc": []
+      }
+    ]
+  },
+  {
+    "label": "color4-only",
+    "deck": {
+      "id": "176d41b7-62cc-48fe-8736-b4834f748218",
+      "name": "Sibaris, El Ladrón de las Cartas",
+      "cardIds": [
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_016",
+        "catalog_v3_018",
+        "catalog_v3_018",
+        "catalog_v3_022",
+        "catalog_v3_026",
+        "catalog_v3_032",
+        "catalog_v3_032",
+        "catalog_v3_010",
+        "catalog_v3_031",
+        "catalog_v3_031",
+        "catalog_v3_034",
+        "catalog_v3_034",
+        "catalog_v3_013",
+        "catalog_v3_033",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_039",
+        "catalog_v3_053",
+        "catalog_v3_012",
+        "catalog_v3_053",
+        "catalog_v3_026",
+        "catalog_v3_026",
+        "catalog_v3_018",
+        "catalog_v3_033",
+        "catalog_v3_033",
+        "catalog_v3_073",
+        "catalog_v3_065"
+      ],
+      "iconCardId": null,
+      "description": "Robo amplio de Poker Cards para encontrar combinaciones rápidamente.",
+      "characterImage": "assets/poker_character_sibaris.webp",
+      "characterScale": 1,
+      "characterFocusX": 49.298719965834216,
+      "characterFocusY": 9.302273513679019,
+      "hyperCardIds": [
+        "catalog_v3_025",
+        "catalog_v3_029"
+      ]
+    },
+    "wins": 17,
+    "margin": -48,
+    "inc": 0,
+    "combos": {
+      "Escalera": {
+        "count": 99,
+        "chips": 495,
+        "cards": 495
+      },
+      "Par": {
+        "count": 536,
+        "chips": 536,
+        "cards": 1072
+      },
+      "Color": {
+        "count": 177,
+        "chips": 708,
+        "cards": 885
+      },
+      "Trío": {
+        "count": 101,
+        "chips": 303,
+        "cards": 303
+      },
+      "Póker": {
+        "count": 8,
+        "chips": 56,
+        "cards": 32
+      }
+    },
+    "rows": [
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 900001,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "rounds": 15,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 1,
+        "seed": 910001,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 0,
+        "win": 0,
+        "margin": -12,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 900002,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 0,
+        "win": 0,
+        "margin": -9,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 2,
+        "seed": 910002,
+        "rev": 1,
+        "win": 0,
+        "margin": -15,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 900003,
+        "rev": 1,
+        "win": 1,
+        "margin": 11,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 0,
+        "win": 1,
+        "margin": 10,
+        "rounds": 16,
+        "inc": []
+      },
+      {
+        "j": 3,
+        "seed": 910003,
+        "rev": 1,
+        "win": 1,
+        "margin": 3,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 0,
+        "win": 0,
+        "margin": -20,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 900004,
+        "rev": 1,
+        "win": 0,
+        "margin": -6,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 0,
+        "win": 0,
+        "margin": -2,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 4,
+        "seed": 910004,
+        "rev": 1,
+        "win": 1,
+        "margin": 26,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 900005,
+        "rev": 1,
+        "win": 1,
+        "margin": 17,
+        "rounds": 15,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 0,
+        "win": 0,
+        "margin": -18,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 5,
+        "seed": 910005,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 0,
+        "win": 1,
+        "margin": 8,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 900006,
+        "rev": 1,
+        "win": 0,
+        "margin": -8,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 0,
+        "win": 0,
+        "margin": -1,
+        "rounds": 18,
+        "inc": []
+      },
+      {
+        "j": 6,
+        "seed": 910006,
+        "rev": 1,
+        "win": 1,
+        "margin": 7,
+        "rounds": 17,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "rounds": 13,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 900007,
+        "rev": 1,
+        "win": 0,
+        "margin": -14,
+        "rounds": 14,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "rounds": 17,
+        "inc": []
+      },
+      {
+        "j": 7,
+        "seed": 910007,
+        "rev": 1,
+        "win": 0,
+        "margin": -4,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 0,
+        "win": 1,
+        "margin": 13,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 900008,
+        "rev": 1,
+        "win": 0,
+        "margin": -12,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 0,
+        "win": 1,
+        "margin": 9,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 8,
+        "seed": 910008,
+        "rev": 1,
+        "win": 0,
+        "margin": -11,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 0,
+        "win": 0,
+        "margin": -13,
+        "rounds": 11,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 900009,
+        "rev": 1,
+        "win": 1,
+        "margin": 13,
+        "rounds": 8,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 0,
+        "win": 1,
+        "margin": 3,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 9,
+        "seed": 910009,
+        "rev": 1,
+        "win": 0,
+        "margin": -3,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 0,
+        "win": 1,
+        "margin": 7,
+        "rounds": 10,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 900010,
+        "rev": 1,
+        "win": 0,
+        "margin": -5,
+        "rounds": 12,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 0,
+        "win": 1,
+        "margin": 2,
+        "rounds": 9,
+        "inc": []
+      },
+      {
+        "j": 10,
+        "seed": 910010,
+        "rev": 1,
+        "win": 0,
+        "margin": -10,
+        "rounds": 9,
+        "inc": []
+      }
+    ]
+  }
+]
