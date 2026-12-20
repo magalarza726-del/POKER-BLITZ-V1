@@ -63,10 +63,14 @@ jobs:
         run: node android/tools/check_v2_rules.js
       - name: Verificar modalidades Party y Battle en Chrome
         run: python3 android/tools/check_v2_ui.py
+      - name: Identificar versión web empaquetada
+        id: webversion
+        run: |
+          python3 -c 'import re; from pathlib import Path; print("version="+re.search(r"app-v([0-9]+\.[0-9]+\.[0-9]+)\.html", Path("index.html").read_text()).group(1))' >> "$GITHUB_OUTPUT"
       - name: Publicar APK para descargar
         uses: actions/upload-artifact@v4
         with:
-          name: Poker-Blitz-V2.2.0-Offline-APK
+          name: Poker-Blitz-V${{ steps.webversion.outputs.version }}-Offline-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
