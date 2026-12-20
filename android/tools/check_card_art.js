@@ -11,8 +11,21 @@ const catalog=html.match(/window\.STARTER_CARDS\s*=\s*(\[[\s\S]*?\n\]);/);
 assert(catalog,'Official card catalog missing from published HTML');
 const cards=JSON.parse(catalog[1]);
 const ids=cards.map(c=>c.id);const originalIds=ids.filter(id=>Number(id.slice(-3))<=64);
-assert.equal(cards.length,62,'The catalog must contain exactly 62 official cards');
-assert.equal(new Set(ids).size,62,'Duplicate official card id');
+// Keep strong regression coverage for the official 62-card core plus the
+// experimental Battle expansion; only the original 50 have individual artwork.
+const baselineHTML=fs.readFileSync(path.join(root,'app-v2.2.0.html'),'utf8');
+const baseline=JSON.parse(baselineHTML.match(/window\.STARTER_CARDS\s*=\s*(\[[\s\S]*?\n\]);/)[1]);
+assert.equal(baseline.length,62,'The V2.2.0 core must contain 62 cards');
+assert.equal(cards.length,102,'The V2.3.1 catalog must contain exactly 102 cards');
+assert.equal(new Set(ids).size,102,'Duplicate catalog card id');
+assert.deepEqual(cards.slice(0,62),baseline,'The original 62 cards must remain unchanged');
+const expansionSource=fs.readFileSync(path.join(root,'presets','expansion-v230.js'),'utf8');
+const expansion=JSON.parse(expansionSource.match(/window\.POKER_BLITZ_EXPANSION_V230\s*=\s*(\[[\s\S]*?\n\]);/)[1]);
+assert.equal(expansion.length,40,'Expected 40 experimental Battle cards');
+assert.deepEqual(cards.slice(62),expansion,'HTML and expansion source catalogs must match');
+assert.deepEqual(expansion.map(c=>c.id),Array.from({length:40},(_,i)=>'catalog_v3_'+String(i+77).padStart(3,'0')));
+assert(expansion.every(c=>c.experimental===true&&c.manualOnly===true&&c.cardClass==='BATTLE'),'Experimental cards must remain manual Battle-only');
+assert.equal(originalIds.length,50,'Expected 50 original illustrated cards');
 assert(html.includes('class="pb-original-card-art"'),'Original individual card image element missing');
 assert(html.includes('assets/cards/${card.id}.webp'),'Card image source must be derived from its official ID');
 assert(!html.includes('class="pb-art-sheet"'),'The old sprite-sheet renderer must be disabled');
